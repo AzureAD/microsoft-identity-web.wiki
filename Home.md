@@ -73,7 +73,7 @@ Date | Release | Blog post| Main features
 *(Next/In progress)* | [See milestones](https://github.com/AzureAD/microsoft-identity-web/milestones) | |
 *Releases* | [All releases](https://github.com/AzureAD/microsoft-identity-web/releases) |   |
 
-For previous, or intermediate releases, see [releases](https://github.com/AzureAD/microsoft-identity-web/releases). See also [Semantic versioning - API change management](Semantic-versioning-and-API-management) to understand changes in Microsoft Identity Web public API, and [Microsoft Identity Web Release Cadence](microsoft-identity-web-release-cadence) to understand when Microsoft Identity Web is released.
+For previous, or intermediate releases, see [releases](https://github.com/AzureAD/microsoft-identity-web/releases). See also [Semantic versioning - API change management](Semantic-versioning-and-API-management) to understand changes in Microsoft Identity Web public API, and [Microsoft Identity Web Release Cadence](Release-Cadence) to understand when Microsoft Identity Web is released.
 
 ## Samples
 
