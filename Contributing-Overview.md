@@ -18,7 +18,7 @@ If you need to contribute to a different branch, please contact us first (open a
 
 All details after this point are standard - make sure your commits have nice messages, and prefer rebase to merge.
 
-In case of doubt, open an issue in the [issue tracker][https://github.com/AzureAD/microsoft-identity-web/issues/new/choose].
+In case of doubt, open an issue in the [issue tracker](https://github.com/AzureAD/microsoft-identity-web/issues/new/choose).
 
 Especially do so if you plan to work on a major change in functionality.  Nothing is more
 frustrating than seeing your hard work go to waste because your vision
