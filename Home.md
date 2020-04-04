@@ -1,4 +1,4 @@
-[Microsoft Identity Web](https://www.nuget.org/packages/Microsoft.Identity.Web) is a library which contains a set of reusable classes used in conjunction with ASP .NET Core for integrating with the [Microsoft identity platform](https://docs.microsoft.com/en-us/azure/active-directory/develop/) (formley *Azure AD v2.0 endpoint*) and [AAD B2C](https://docs.microsoft.com/en-us/azure/active-directory-b2c/).
+[Microsoft Identity Web](https://www.nuget.org/packages/Microsoft.Identity.Web) is a library which contains a set of reusable classes used in conjunction with ASP .NET Core for integrating with the [Microsoft identity platform](https://docs.microsoft.com/en-us/azure/active-directory/develop/) (formerly *Azure AD v2.0 endpoint*) and [AAD B2C](https://docs.microsoft.com/en-us/azure/active-directory-b2c/).
 
 This library is for specific usage with:
 
@@ -21,7 +21,7 @@ This library is for specific usage with:
 
 Microsoft Identity Web provides the glue between ASP.NET core middleware and MSAL to bring a clearer, more robust developer experience, which also leverages the power of the Microsoft identity platform (formerly Azure AD v2.0 endpoint), and leverages OpenId Connect middleware, which means developers can develop applications which allow several identity providers, including integration with B2C.
 
-Microsoft Identity Web also does issuer validation, making sure the issuing authority inside the token (either an id_token or access token) matches the issuing authority defined by the home tenantId, which exists at `https://{tenant-id}/v2.0/.well-known/openid-configuration`.
+Microsoft Identity Web also does issuer validation, making sure the issuing authority inside the token (either an `id_token` or access token) matches the issuing authority defined by the home tenant ID, which exists at `https://{tenant-id}/v2.0/.well-known/openid-configuration`.
 
 Microsoft Identity Web also leverages [Microsoft Authentication Library (MSAL)](https://github.com/azuread/microsoft-authentication-library-for-dotnet), which will fetch the tokens and provides token cache extensibility.
 
@@ -33,23 +33,23 @@ and creating a Web App from an ASP.NET core template, the application is targeti
 
 ### ASP .NET Core Web API Template
 
-Try the new experience for yourself:
+Follow these steps to try the new experience for yourself!
 
-Build the NuGet package containing the .NET Core template
+Build the NuGet package containing the .NET Core template:
 
 ```Shell
 cd ProjectTemplates
 msbuild /t:pack
 ```
 
-Install the template
+Install the template:
 ```Shell
 cd bin
 cd Debug
 dotnet new -i Microsoft.IdentityPlatform.Templates.0.1.0.nupkg
 ```
 
-test the template
+Test the template:
 ```Shell
 mkdir test
 cd test
@@ -57,9 +57,12 @@ dotnet new webapi2 --auth SingleOrg
 msbuild 
 ```
 
-You can also test B2C `dotnet new webapi2 --auth IndividualB2C`
+You can also test B2C:
+```Shell
+dotnet new webapi2 --auth IndividualB2C
+```
 
-To uninstall the template, get back to `ProjectTemplates\bin\Debug` and run:
+To uninstall the template, navigate back to `ProjectTemplates\bin\Debug` and run:
 
 ```Shell
 dotnet new -u Microsoft.IdentityPlatform.Templates
@@ -79,7 +82,7 @@ For previous, or intermediate releases, see [releases](https://github.com/AzureA
 
 ### Web App Samples
 
-To see Microsoft Identity Web in action, or learn how to sign-in users with a Web App and call a protected Web Api, use this incremental tutorial on ASP .NET Core Web Apps which signs-in users (including in your org, many orgs, orgs + personal accounts, sovereign clouds) and calls Web APIs (including Microsoft Graph), while leveraging Microsoft Identity Web. [See the incremental tutorial](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2)
+To see Microsoft Identity Web in action, or learn how to sign-in users with a Web App and call a protected Web Api, use this incremental tutorial on ASP .NET Core Web Apps which signs-in users (including in your org, many orgs, orgs + personal accounts, sovereign clouds) and calls Web APIs (including Microsoft Graph), while leveraging Microsoft Identity Web. [See the incremental tutorial.](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2)
 
 - [Web App which signs in users](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2/tree/master/1-WebApp-OIDC)
 - [Web App which signs in users and calls Graph](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2/tree/master/2-WebApp-graph-user)
