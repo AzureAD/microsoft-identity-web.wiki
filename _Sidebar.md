@@ -8,7 +8,7 @@
 #### Web Apps
 - [Signing-in Users](sign-in-users)
 - [Calling protected Web APIs](call-protected-web-apis)
-- [Web App Samples](web-apps-samples)
+- [Web App Samples](web-app-samples)
 - [Web APP Template](web-app-template)
 
 #### Web APIs / daemon apps
