@@ -22,8 +22,8 @@
 ### News
 
 ### Contribute
-- [Overview]()
-  - [Build & test](h)
-- [Submit Bugs and Feature Requests]()
+- [Overview](Contributing-Overview)
+  - [Build & test](build-and-test)
+- [Submit Bugs and Feature Requests](Submit-bugs-and-feature-requests)
 
 ### Other resources
