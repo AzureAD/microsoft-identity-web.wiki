@@ -1,0 +1,6 @@
+To see Microsoft Identity Web in action, or learn how to sign-in users with a Web App and call a protected Web Api, use this incremental tutorial on ASP .NET Core Web Apps which signs-in users (including in your org, many orgs, orgs + personal accounts, sovereign clouds) and calls Web APIs (including Microsoft Graph), while leveraging Microsoft Identity Web. [See the incremental tutorial](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2)
+
+- [Web App which signs in users](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2/tree/master/1-WebApp-OIDC)
+- [Web App which signs in users and calls Graph](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2/tree/master/2-WebApp-graph-user)
+- [Web App which signs in users and calls multiple Web APIs](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2/tree/master/3-WebApp-multi-APIs)
+- See the [incremental tutorial](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2) for even more samples, including B2C.
