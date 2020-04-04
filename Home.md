@@ -8,8 +8,8 @@ This library is for specific usage with:
 
  [Conceptual documentation](#conceptual-documentation)
   - [Getting started with Microsoft Identity Web](#getting-started-with-microsoft-identity-web)
-    - [Details on signing-in users with a Web App](#web-apps) - coming soon
-    - [Details on calling protected Web APIs](#web-apis) - coming soon
+    - [Details on signing-in users with a Web App](web-apps) - coming soon
+    - [Details on calling protected Web APIs](web-apis) - coming soon
     - [Details on token cache serialization](#token-cache-serialization) - coming soon
     - [Create a ASP .NET Core Web API template with Microsoft Identity Web](#template)
 - [Roadmap](#roadmap)
