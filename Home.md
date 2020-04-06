@@ -21,8 +21,6 @@ This library is for specific usage with:
 
 Microsoft Identity Web provides the glue between ASP.NET core middleware and MSAL to bring a clearer, more robust developer experience, which also leverages the power of the Microsoft identity platform (formerly Azure AD v2.0 endpoint), and leverages OpenId Connect middleware, which means developers can develop applications which allow several identity providers, including integration with B2C.
 
-Microsoft Identity Web also does issuer validation, making sure the issuing authority inside the token (either an `id_token` or access token) matches the issuing authority defined by the home tenant ID, which exists at `https://{tenant-id}/v2.0/.well-known/openid-configuration`.
-
 Microsoft Identity Web also leverages [Microsoft Authentication Library (MSAL)](https://github.com/azuread/microsoft-authentication-library-for-dotnet), which will fetch the tokens and provides token cache extensibility.
 
 Today, without Microsoft Identity Web, when doing
