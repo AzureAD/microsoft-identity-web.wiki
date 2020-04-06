@@ -23,7 +23,7 @@ public class Startup
 }
 ```
 
-...with this code:
+...to use the `AuthenticationBuilder`, with this code:
 
 ```CSharp
 using Microsoft.Identity.Web;
@@ -36,6 +36,24 @@ public class Startup
    ...
       services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
                 .AddSignIn(Configuration);
+   ...
+  }
+  ...
+}
+```
+
+or, if you want to use the services directly, use this code:
+
+```CSharp
+using Microsoft.Identity.Web;
+
+public class Startup
+{
+  ...
+  public void ConfigureServices(IServiceCollection services)
+  {
+   ...
+      services.AddSignIn(Configuration);
    ...
   }
   ...
@@ -68,7 +86,7 @@ public class Startup
   {
    ...
    services.AddSignIn(Configuration);
-   services.AddWebAppCallsProtectedWebApi(Configuration, new string[] { scopesToRequest })
+           .AddWebAppCallsProtectedWebApi(Configuration, new string[] { scopesToRequest })
            .AddInMemoryTokenCaches();
    ...
   }
