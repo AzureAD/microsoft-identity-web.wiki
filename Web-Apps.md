@@ -1,1 +1,123 @@
-- content coming soon -
+Currently, ASP.NET Core web app templates (`dot net new mvc -auth`) create web apps that sign in users with the Azure AD v1.0 endpoint, allowing users to sign in with their organizational accounts (also called *Work or school accounts*).
+
+This library adds `ServiceCollection` extension methods for use in the ASP.NET Core web app **Startup.cs** file. These extension methods enable the web app to sign in users with the Microsoft identity platform and, optionally, enable the web app to call APIs on behalf of the signed-in user.
+
+### Web apps that sign in users - Startup.cs
+
+To enable users to sign in with the Microsoft identity platform, replace this code in your web application's *Startup.cs* file:
+
+```CSharp
+using Microsoft.Identity.Web;
+
+public class Startup
+{
+  ...
+  public void ConfigureServices(IServiceCollection services)
+  {
+   ...
+   services.AddAuthentication(AzureADDefaults.AuthenticationScheme)
+           .AddAzureAD(options => Configuration.Bind("AzureAd", options));
+   ...
+  }
+  ...
+}
+```
+
+...with this code:
+
+```CSharp
+using Microsoft.Identity.Web;
+
+public class Startup
+{
+  ...
+  public void ConfigureServices(IServiceCollection services)
+  {
+   ...
+      services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
+                .AddSignIn(Configuration);
+   ...
+  }
+  ...
+}
+```
+
+This method adds authentication with the Microsoft identity platform. This includes validating the token in all scenarios (single- and multi-tenant applications) in the Azure public and national clouds.
+
+See also:
+
+- [ASP.NET Core Web app incremental tutorial](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2/tree/master/1-WebApp-OIDC/1-1-MyOrg) chapter 1.1, *Sign in users in your organization*
+- [Web App that signs-in users](https://docs.microsoft.com/azure/active-directory/develop/scenario-web-app-sign-user-overview) scenario overview in the Microsoft identity platform documentation, and related articles
+
+### Web apps that sign in users and call web APIs on behalf of the signed-in user - Startup.cs
+
+If you want your web app to call web APIs, add the `.AddWebAppCallsProtectedWebApi()` line, and then choose a token cache implementation, for example `.AddInMemoryTokenCaches()`:
+
+![WebAppExtensionMethods](https://user-images.githubusercontent.com/19942418/78518090-407bfa80-7774-11ea-8969-e8b9305efabb.png)
+
+```CSharp
+using Microsoft.Identity.Web;
+
+public class Startup
+{
+ const string scopesToRequest = "user.read";
+  ...
+  public void ConfigureServices(IServiceCollection services)
+  {
+   ...
+   services.AddSignIn(Configuration);
+   services.AddWebAppCallsProtectedWebApi(Configuration, new string[] { scopesToRequest })
+           .AddInMemoryTokenCaches();
+   ...
+  }
+  ...
+}
+```
+
+By default, `AddSignIn` gets the configuration from the "AzureAD" section of the configuration files. It has
+several parameters you can change.
+
+The proposed token cache serialization is in memory. You can also use the session cache, or various distributed caches.
+
+### Web app controller
+
+For your web app to call web APIs on behalf of the signed-in user, add a parameter of type `ITokenAcquisition` to the constructor of your controller (the `ITokenAcquisition` service will be injected by dependency injection by ASP.NET Core).
+
+![ITokenAcquisition](https://user-images.githubusercontent.com/19942418/78518063-162a3d00-7774-11ea-9866-9bf94f4435de.png)
+
+```CSharp
+using Microsoft.Identity.Web;
+
+[Authorize]
+public class HomeController : Controller
+{
+  readonly ITokenAcquisition tokenAcquisition;
+
+  public HomeController(ITokenAcquisition tokenAcquisition)
+  {
+   this.tokenAcquisition = tokenAcquisition;
+  }
+  ...
+```
+
+Then, in your controller actions, call `ITokenAcquisition.GetAccessTokenForUserAsync`, passing the scopes for which to request a token. The other methods of ITokenAcquisition are used from the `AddWebAppCallsProtectedWebApi()` method and similar methods for web APIs (see below).
+
+```CSharp
+[Authorize]
+public class HomeController : Controller
+{
+  readonly ITokenAcquisition tokenAcquisition;
+  ...
+  [AuthorizeForScopes(Scopes = new[] { "user.read" })]
+  public async Task<IActionResult> Action()
+  {
+   string[] scopes = new []{"user.read"};
+   string token = await tokenAcquisition.GetAccessTokenForUserAsync(scopes);
+   ...
+   // call the downstream API with the bearer token in the Authorize header
+  }
+```
+
+The controller action is decorated with the `AuthorizeForScopesAttribute` which enables it to process the `MsalUiRequiredException` that could be thrown by the service implementing `ITokenAcquisition.GetAccessTokenOnBehalfOfUserAsync`. The web app can then interact with the user and ask them to consent to the scopes, or re-sign in if needed.
+
+![AuthorizeForScopes](https://user-images.githubusercontent.com/19942418/78518130-6d301200-7774-11ea-93a5-0184e097c2cf.png)
