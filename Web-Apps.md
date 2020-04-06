@@ -142,3 +142,20 @@ public class HomeController : Controller
 The controller action is decorated with the `AuthorizeForScopesAttribute` which enables it to process the `MsalUiRequiredException` that could be thrown by the service implementing `ITokenAcquisition.GetAccessTokenOnBehalfOfUserAsync`. The web app can then interact with the user and ask them to consent to the scopes, or re-sign in if needed.
 
 ![AuthorizeForScopes](https://user-images.githubusercontent.com/19942418/78518130-6d301200-7774-11ea-93a5-0184e097c2cf.png)
+
+If your application wants to call a web API on behalf of itself (not of behalf of a user)
+
+```CSharp
+[Authorize]
+public class HomeController : Controller
+{
+  readonly ITokenAcquisition tokenAcquisition;
+  ...
+  public async Task<IActionResult> Action()
+  {
+   string[] scopes = new []{"users.read.all"};
+   string token = await tokenAcquisition.GetAccessTokenForAppAsync(scopes);
+   ...
+   // call the downstream API with the bearer token in the Authorize header
+  }
+```
