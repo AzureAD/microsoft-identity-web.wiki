@@ -53,7 +53,9 @@ See also:
 
 If you want your web app to call web APIs, add the `.AddWebAppCallsProtectedWebApi()` line, and then choose a token cache implementation, for example `.AddInMemoryTokenCaches()`:
 
-![WebAppExtensionMethods](https://user-images.githubusercontent.com/19942418/78518090-407bfa80-7774-11ea-8969-e8b9305efabb.png)
+![WebAppBuilderExtensionsMethods](https://user-images.githubusercontent.com/19942418/78593320-4b2da280-77fb-11ea-9c65-7a7714cc6514.png)
+
+![WebAppServiceExtensionsMethods](https://user-images.githubusercontent.com/19942418/78593166-0b66bb00-77fb-11ea-8e97-411651142627.png)
 
 ```CSharp
 using Microsoft.Identity.Web;
