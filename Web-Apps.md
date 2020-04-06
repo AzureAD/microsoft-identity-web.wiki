@@ -35,7 +35,7 @@ public class Startup
   {
    ...
       services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
-                .AddSignIn(Configuration);
+              .AddSignIn(Configuration);
    ...
   }
   ...
@@ -85,8 +85,9 @@ public class Startup
   public void ConfigureServices(IServiceCollection services)
   {
    ...
-   services.AddSignIn(Configuration);
-           .AddWebAppCallsProtectedWebApi(Configuration, new string[] { scopesToRequest })
+   services.AddSignIn(Configuration)
+           .AddWebAppCallsProtectedWebApi(Configuration,
+                                          new string[] { scopesToRequest })
            .AddInMemoryTokenCaches();
    ...
   }
