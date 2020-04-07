@@ -6,6 +6,20 @@ The Microsoft Identity Web library also enables web APIs to work with the Micros
 
 ### Protected web APIs - Startup.cs
 
+Assuming you have a similar configuration in `appsettings.json`:
+
+```
+{
+  "AzureAd": {
+    "Instance": "https://login.microsoftonline.com/",
+    "Domain": "msidentitysamplestesting.onmicrosoft.com",
+    "TenantId": "7f58f645-c190-4ce5-9de4-e2b7acd2a6ab",
+    "ClientId": "a4c2469b-cf84-4145-8f5f-cb7bacf814bc"
+  },
+...
+}
+```
+
 To enable the web API to accept tokens emitted by the Microsoft identity platform, replace this code in your web API's *Startup.cs* file:
 
 ```CSharp
