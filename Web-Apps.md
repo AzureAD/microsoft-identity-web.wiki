@@ -4,6 +4,24 @@ This library adds `ServiceCollection` extension methods for use in the ASP.NET C
 
 ### Web apps that sign in users - Startup.cs
 
+Assuming you have a similar configuration in `appsettings.json` to enable the web app:
+```Json
+{
+  "AzureAd": {
+    "Instance": "https://login.microsoftonline.com/",
+    "Domain": "msidentitysamplestesting.onmicrosoft.com",
+    "TenantId": "7f58f645-c190-4ce5-9de4-e2b7acd2a6ab",
+    "ClientId": "86699d80-dd21-476a-bcd1-7c1a3d471f75",
+    "CallbackPath": "/signin-oidc",
+    "SignedOutCallbackPath ": "/signout-callback-oidc",
+
+    // To call an API
+    "ClientSecret": "[Copy the client secret added to the app from the Azure portal]"
+  },
+...
+}
+```
+
 To enable users to sign in with the Microsoft identity platform, replace this code in your web application's *Startup.cs* file:
 
 ```CSharp
