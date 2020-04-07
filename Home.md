@@ -11,7 +11,7 @@ This library is for specific usage with:
     - [Details on signing-in users with a Web App](web-apps)
     - [Details on calling protected Web APIs](web-apis)
     - [Details on token cache serialization](token-cache-extensibility)
-    - [Create a ASP .NET Core Web API template with Microsoft Identity Web](#template)
+    - [Create a ASP .NET Core Web API template with Microsoft Identity Web](#ASP-.NET-Core-Web-API-Template)
 - [Roadmap](#roadmap)
 - [Samples](#samples)
 
