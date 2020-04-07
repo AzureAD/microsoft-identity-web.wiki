@@ -2,8 +2,8 @@
 
 This library is for specific usage with:
 
-- [Web applications](#web-apps), which sign in users and, optionally, call web APIs
-- [Protected web APIs](#web-apis), which optionally call protected downstream web APIs
+- [Web applications](web-apps), which sign in users and, optionally, call web APIs
+- [Protected web APIs](web-apis), which optionally call protected downstream web APIs
 
 
  [Conceptual documentation](#conceptual-documentation)
