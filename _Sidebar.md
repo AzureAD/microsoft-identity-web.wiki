@@ -16,6 +16,7 @@
 - [Web API troubleshooting](web-api-troubleshooting)
 
 ### Advanced topics
+- [Customization](customization)
 
 ### News
 
