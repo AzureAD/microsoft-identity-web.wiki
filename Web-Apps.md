@@ -5,7 +5,7 @@ This library adds `ServiceCollection` extension methods for use in the ASP.NET C
 ### Web apps that sign in users - Startup.cs
 
 Assuming you have a similar configuration in `appsettings.json` to enable the web app:
-```Json
+```
 {
   "AzureAd": {
     "Instance": "https://login.microsoftonline.com/",
