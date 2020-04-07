@@ -3,7 +3,7 @@
 - [Why use Microsoft Identity Web?](Microsoft-Identity-Web-basics)
 - [Web Apps](web-apps)
 - [Web APIs](web-apis)
-- [Token Cache Extensibility](token-cache-extensibility)
+- [Token Cache Serialization](token-cache-serialization)
 
 #### Web Apps
 - [Web Apps](web-apps)
