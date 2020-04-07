@@ -10,7 +10,7 @@ This library is for specific usage with:
   - [Getting started with Microsoft Identity Web](#getting-started-with-microsoft-identity-web)
     - [Details on signing-in users with a Web App](web-apps)
     - [Details on calling protected Web APIs](web-apis)
-    - [Details on token cache serialization](#token-cache-serialization) - coming soon
+    - [Details on token cache serialization](token-cache-extensibility)
     - [Create a ASP .NET Core Web API template with Microsoft Identity Web](#template)
 - [Roadmap](#roadmap)
 - [Samples](#samples)
