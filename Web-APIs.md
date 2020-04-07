@@ -1,1 +1,140 @@
-- content coming soon -
+The Microsoft Identity Web library also enables web APIs to work with the Microsoft identity platform, enabling them to process access tokens for both work and school and Microsoft personal accounts, as well as B2C.
+
+![WebApiServiceCollectionExtensions](https://user-images.githubusercontent.com/19942418/78593183-128dc900-77fb-11ea-9c39-0d23c3d8399e.png)
+
+![WebApiAuthentionBuilderExtensions](https://user-images.githubusercontent.com/19942418/78593281-3c46f000-77fb-11ea-81d2-17dff33f721e.png)
+
+### Protected web APIs - Startup.cs
+
+To enable the web API to accept tokens emitted by the Microsoft identity platform, replace this code in your web API's *Startup.cs* file:
+
+```CSharp
+using Microsoft.Identity.Web;
+
+public class Startup
+{
+  ...
+  public void ConfigureServices(IServiceCollection services)
+  {
+   ...
+   services.AddAuthentication(AzureADDefaults.AuthenticationScheme)
+           .AddAzureAdBearer(options => Configuration.Bind("AzureAd", options));
+   ...
+  }
+  ...
+}
+```
+
+...with this code, using the `AuthenticationBuilder`:
+
+```CSharp
+using Microsoft.Identity.Web;
+
+public class Startup
+{
+  ...
+  public void ConfigureServices(IServiceCollection services)
+  {
+   ...
+   services.AddAuthentication(AzureADDefaults.AuthenticationScheme)
+           .AddProtectedWebApi(Configuration);
+   ...
+  }
+  ...
+}
+```
+
+or with this code, using the services directly:
+
+```CSharp
+using Microsoft.Identity.Web;
+
+public class Startup
+{
+  ...
+  public void ConfigureServices(IServiceCollection services)
+  {
+   ...
+      services.AddProtectedWebApi(Configuration);
+   ...
+  }
+  ...
+}
+```
+
+This method enables your web API to be protected using the Microsoft identity platform. This includes validating the token in all scenarios (single- and multi-tenant applications) in the Azure public and national clouds.
+
+See also:
+
+- [ASP.NET Core Web API incremental tutorial](https://github.com/Azure-Samples/active-directory-dotnet-native-aspnetcore-v2) chapter 1.1, [Protect the web API](https://github.com/Azure-Samples/active-directory-dotnet-native-aspnetcore-v2/tree/master/1.%20Desktop%20app%20calls%20Web%20API)
+- [Protected web API](https://docs.microsoft.com/azure/active-directory/develop/scenario-protected-web-api-overview) scenario overview in the Microsoft identity platform documentation, and related articles
+
+### Protected web APIs that call downstream APIs on behalf of a user - Startup.cs
+
+If you want your web API to, moreover, call downstream web APIs, add the `.AddProtectedWebApiCallsProtectedWebApi()` line, and then choose a token cache implementation, for example `.AddInMemoryTokenCaches()`:
+
+```CSharp
+using Microsoft.Identity.Web;
+
+public class Startup
+{
+  ...
+  public void ConfigureServices(IServiceCollection services)
+  {
+   ...
+   services.AddProtectedWebApi(Configuration)
+           .AddProtectedWebApiCallsProtectedWebApi()
+           .AddInMemoryTokenCaches();
+   ...
+  }
+  ...
+}
+```
+
+As with web apps, you can choose various token cache implementations.
+
+If you're certain that your web API will need some specific scopes, you can optionally pass them as arguments to `AddProtectedWebApiCallsProtectedWebApi`.
+
+### Web API controller
+
+To enable your web API to call downstream APIs:
+
+- Add (as in web apps) a parameter of type `ITokenAcquisition` to the constructor of your controller. The `ITokenAcquisition` service will be injected by dependency injection by ASP.NET Core.
+- In your controller actions, verify that the token contains the scopes expected by the action. To do so, call the `VerifyUserHasAnyAcceptedScope` extension method on the `HttpContext`.
+
+  <img alt="ScopesRequiredHttpContextExtensions" src="https://user-images.githubusercontent.com/13203188/64253176-f9e3ca80-cf1c-11e9-8fe9-df06cee11c25.png" width="80%"/>
+
+- In your controller actions, call `ITokenAcquisition.GetAccessTokenForUserAsync`, passing the scopes for which to request a token.
+
+The following code snippet shows how to combine these steps:
+
+```CSharp
+[Authorize]
+public class HomeController : Controller
+{
+  readonly ITokenAcquisition tokenAcquisition;
+
+  static string[] scopeRequiredByAPI = new string[] { "access_as_user" };
+  ...
+  public async Task<IActionResult> Action()
+  {
+   HttpContext.VerifyUserHasAnyAcceptedScope(scopeRequiredByAPI);
+   string[] scopes = new []{"user.read"};
+   try
+   {
+      string accessToken = await _tokenAcquisition.GetAccessTokenOnBehalfOfUser(scopes);
+      // call the downstream API with the bearer token in the Authorize header
+    }
+    catch (MsalUiRequiredException ex)
+    {
+      _tokenAcquisition.ReplyForbiddenWithWwwAuthenticateHeader(HttpContext, scopes, ex);
+    }
+   ...
+  }
+```
+
+#### Handle conditional access
+
+When your web API tries to get a token for the downstream API, the token acquisition service may throw a `MsalUiRequiredException`. The `MsalUiRequiredException` indicates that the user on the client calling the web API needs to perform additional actions, for example, multi-factor authentication.
+
+Given that the web API isn't capable of performing such interaction itself, the exception needs to be passed to the client. To propagate the exception back to the client, catch the exception and call the `ITokenAcquisition.ReplyForbiddenWithWwwAuthenticateHeader` method.
