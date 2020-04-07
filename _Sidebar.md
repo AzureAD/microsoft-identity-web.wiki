@@ -6,11 +6,13 @@
 - [Token Cache Extensibility](token-cache-extensibility)
 
 #### Web Apps
+- [Web Apps](web-apps)
 - [Web App Samples](web-app-samples)
 - [Web APP Template](web-app-template)
 - [Web APP troubleshooting](web-app-troubleshooting)
 
 #### Web APIs / daemon apps
+- [Web APIs](web-apis)
 - [Web API Samples](web-api-samples)
 - [Web API Template](web-api-template)
 - [Web API troubleshooting](web-api-troubleshooting)
