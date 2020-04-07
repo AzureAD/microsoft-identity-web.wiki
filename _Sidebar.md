@@ -17,6 +17,7 @@
 
 ### Advanced topics
 - [Customization](customization)
+- [Utility Classes](utility-classes)
 
 ### News
 
