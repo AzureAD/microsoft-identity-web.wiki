@@ -26,3 +26,4 @@
 - [Submit Bugs and Feature Requests](Submit-bugs-and-feature-requests)
 
 ### Other resources
+[Related MSAL.NET Documentation](related-msal-net-documentation)
