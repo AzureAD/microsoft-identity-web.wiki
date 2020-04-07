@@ -8,14 +8,12 @@
 #### Web Apps
 - [Web App Samples](web-app-samples)
 - [Web APP Template](web-app-template)
+- [Web APP troubleshooting](web-app-troubleshooting)
 
 #### Web APIs / daemon apps
 - [Web API Samples](web-api-samples)
 - [Web API Template](web-api-template)
-
-### Troubleshooting your web app or web API
-- [Web app](web-app-troubleshooting)
-- [Web API](web-api-troubleshooting)
+- [Web API troubleshooting](web-api-troubleshooting)
 
 ### Advanced topics
 
