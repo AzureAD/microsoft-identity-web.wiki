@@ -1,4 +1,4 @@
-Build the NuGet package containing the .NET Core template:
+## Build the NuGet package containing the .NET Core template:
 
 ```Shell
 cd ProjectTemplates
@@ -9,12 +9,12 @@ Install the template:
 ```Shell
 cd bin
 cd Debug
-dotnet new -i Microsoft.IdentityPlatform.Templates.0.1.0.nupkg
+dotnet new -i Microsoft.Identity.Web.ProjectTemplates.0.1.0.nupkg
 ```
 
-Test the template:
+## Test the mvc template:
 ```Shell
-mkdir test
+mkdir mvc2
 cd test
 dotnet new mvc2 --auth SingleOrg
 msbuild 
@@ -31,8 +31,32 @@ You can also test:
   dotnet new mvc2 --auth IndividualB2C
   ```
 
-To uninstall the template, navigate back to `ProjectTemplates\bin\Debug` and run:
+## Test the razor template:
+
+Test Razor web app (Microsoft identity platform, Razor, Multiple Orgs)
 
 ```Shell
-dotnet new -u Microsoft.IdentityPlatform.Templates
+mkdir webapp-multi-org
+cd webapp-multi-org
+dotnet new webapp2 --auth MultiOrg
+msbuild
+```
+
+REM Test Web app (Azure AD B2C)
+
+```Shell
+echo " Test Web app Razor, Azure AD B2C)"
+mkdir webapp-b2c
+cd webapp-b2c
+dotnet new webapp2 --auth  IndividualB2C
+msbuild
+cd ..
+```
+
+## To uninstall the templates
+
+Navigate back to `ProjectTemplates\bin\Debug` and run:
+
+```Shell
+dotnet new -u Microsoft.Identity.Web.ProjectTemplates
 ```
