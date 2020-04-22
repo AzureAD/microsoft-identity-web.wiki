@@ -2,50 +2,73 @@
 
 ```Shell
 cd ProjectTemplates
+msbuild /t:restore
 msbuild /t:pack
 ```
-
-Install the template:
+## Install the templates in dotnet core
 ```Shell
 cd bin
 cd Debug
 dotnet new -i Microsoft.Identity.Web.ProjectTemplates.0.1.0.nupkg
 ```
 
-## Test the mvc template:
+## Use the Web app MVC template
+
+Web MVC app (Microsoft identity platform, Single Org)
+
 ```Shell
-mkdir mvc2
-cd test
+mkdir mvcwebapp
+cd mvcwebapp
 dotnet new mvc2 --auth SingleOrg
-msbuild 
+msbuild
+cd ..
 ```
 
-You can also test:
-- A multi-tenant web apps:
-  ```Shell
-  dotnet new mvc2 --auth MultiOrg
-  ```
+Web MVC app (Microsoft identity platform, Multiple Orgs)
 
-- An Azure AD B2C web app:
-  ```Shell
-  dotnet new mvc2 --auth IndividualB2C
-  ```
+```Shell
+mkdir mvcwebapp-multi-org
+cd mvcwebapp-multi-org
+dotnet new mvc2 --auth MultiOrg
+msbuild
+cd ..
+```
 
-## Test the razor template:
+Web MVC app (Azure AD B2C)
 
-Test Razor web app (Microsoft identity platform, Razor, Multiple Orgs)
+```Shell
+mkdir mvcwebapp-b2c
+cd mvcwebapp-b2c
+dotnet new mvc2 --auth  IndividualB2C
+msbuild
+cd ..
+```
+
+## Use the Web app Razor template
+
+Razor Web app (Microsoft identity platform, Single Org)
+
+```Shell
+mkdir webapp
+cd webapp
+dotnet new webapp2 --auth SingleOrg
+msbuild
+cd ..
+```
+
+Razor Web app (Microsoft identity platform, Multiple Orgs)"
 
 ```Shell
 mkdir webapp-multi-org
 cd webapp-multi-org
 dotnet new webapp2 --auth MultiOrg
 msbuild
+cd ..
 ```
 
-REM Test Web app (Azure AD B2C)
+Razor Web app Azure AD B2C
 
 ```Shell
-echo " Test Web app Razor, Azure AD B2C)"
 mkdir webapp-b2c
 cd webapp-b2c
 dotnet new webapp2 --auth  IndividualB2C
@@ -53,7 +76,7 @@ msbuild
 cd ..
 ```
 
-## To uninstall the templates
+## (optional) Uninstall the templates
 
 Navigate back to `ProjectTemplates\bin\Debug` and run:
 
