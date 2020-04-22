@@ -73,6 +73,7 @@ Date | Release | Blog post| Main features
 *(Not Started)* | *Microsoft Identity Web vFuture* | |
 *(Next/In progress)* | [See milestones](https://github.com/AzureAD/microsoft-identity-web/milestones) | |
 *Releases* | [All releases](https://github.com/AzureAD/microsoft-identity-web/releases) |   |
+April 22th, 2020 | [0.1.1-preview](https://github.com/AzureAD/microsoft-identity-web/releases/tag/0.1.1-preview) | **0.1.1-preview** | Surface `ClaimsConstants` class and bug fixes. See [release notes](https://github.com/AzureAD/microsoft-identity-web/releases/tag/0.1.1-preview) for details.
 April 13th, 2020 | [0.1.0-preview](https://github.com/AzureAD/microsoft-identity-web/releases/tag/0.1.0-preview) | [Documentation](https://github.com/AzureAD/microsoft-identity-web/wiki) | First preview NuGet package
 
 For previous, or intermediate releases, see [releases](https://github.com/AzureAD/microsoft-identity-web/releases). See also [Semantic versioning - API change management](Semantic-versioning-and-API-management) to understand changes in Microsoft Identity Web public API, and [Microsoft Identity Web Release Cadence](Release-Cadence) to understand when Microsoft Identity Web is released.
