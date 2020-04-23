@@ -40,14 +40,14 @@ Audience: users to sign-in:
 
 | Application   | Audience                                     | Dotnet new command                     |
 |---------------|----------------------------------------------|----------------------------------------|
-| Web API       | AAD - single tenant      | dotnet new webapi2 -auth SingleAuth    |
-| Web API       | B2C             | dotnet new webapi2 -auth IndividualB2C |
-| Razor Web app | AAD - single tenant      | dotnet new webapp2 -auth SingleOrg     |
-| Razor Web app | AAD + MSA | dotnet new webapp2 -auth MultiOrg      |
-| Razor Web app | B2C              | dotnet new webapp2 -auth IndividualB2C |
-| MVC Web app | AAD - single tenant      | dotnet new mvc2 -auth SingleOrg     |
-| MVC Web app | AAD + MSA | dotnet new mvc2 -auth MultiOrg      |
-| MVC Web app | B2C             | dotnet new mvc2 -auth IndividualB2C |
+| Web API       | AAD - single tenant      | `dotnet new webapi2 --auth SingleAuth`    |
+| Web API       | B2C             | `dotnet new webapi2 --auth IndividualB2C` |
+| Razor Web app | AAD - single tenant      | `dotnet new webapp2 --auth SingleOrg`     |
+| Razor Web app | AAD + MSA | `dotnet new webapp2 --auth MultiOrg`      |
+| Razor Web app | B2C              | `dotnet new webapp2 --auth IndividualB2C` |
+| MVC Web app | AAD - single tenant      | `dotnet new mvc2 --auth SingleOrg`     |
+| MVC Web app | AAD + MSA | `dotnet new mvc2 --auth MultiOrg`      |
+| MVC Web app | B2C             | `dotnet new mvc2 --auth IndividualB2C` |
 
 For details see [Web app templates](web-app-template) and [Web API templates](web-api-template)
 
