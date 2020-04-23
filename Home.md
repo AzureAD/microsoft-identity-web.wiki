@@ -31,18 +31,23 @@ and creating a Web App from an ASP.NET core template, the application is targeti
 
 ### ASP .NET Core Web app and Web API project templates
 
-You can create new web apps and web APIs using the Microsoft identity platform (formerly Azure AD v2.0) or Azure AD B2C, and leveraging Microsoft.Identity.Web using the following `dotnet new` commands.
+You can create new web apps and web APIs using the Microsoft identity platform (formerly Azure AD v2.0) or Azure AD B2C, and leveraging Microsoft.Identity.Web. For this, use the following `dotnet new` commands.
+
+Audience: users to sign-in:
+- AAD = Work or School accounts
+- MSA = Personal Microsoft accounts
+- B2C = Social accounts or local accounts (Azure AD B2C)
 
 | Application   | Audience                                     | Dotnet new command                     |
 |---------------|----------------------------------------------|----------------------------------------|
-| Web API       | work or school accounts - single tenant      | dotnet new webapi2 -auth SingleAuth    |
-| Web API       | Social or local identities (B2C)             | dotnet new webapi2 -auth IndividualB2C |
-| Razor Web app | work or school accounts - single tenant      | dotnet new webapp2 -auth SingleOrg     |
-| Razor Web app | work or school accounts or personal accounts | dotnet new webapp2 -auth MultiOrg      |
-| Razor Web app | Social or local identities (B2C)             | dotnet new webapp2 -auth IndividualB2C |
-| MVC Web app | work or school accounts - single tenant      | dotnet new mvc2 -auth SingleOrg     |
-| MVC Web app | work or school accounts or personal accounts | dotnet new mvc2 -auth MultiOrg      |
-| MVC Web app | Social or local identities (B2C)             | dotnet new mvc2 -auth IndividualB2C |
+| Web API       | AAD - single tenant      | dotnet new webapi2 -auth SingleAuth    |
+| Web API       | B2C             | dotnet new webapi2 -auth IndividualB2C |
+| Razor Web app | AAD - single tenant      | dotnet new webapp2 -auth SingleOrg     |
+| Razor Web app | AAD + MSA | dotnet new webapp2 -auth MultiOrg      |
+| Razor Web app | B2C              | dotnet new webapp2 -auth IndividualB2C |
+| MVC Web app | AAD - single tenant      | dotnet new mvc2 -auth SingleOrg     |
+| MVC Web app | AAD + MSA | dotnet new mvc2 -auth MultiOrg      |
+| MVC Web app | B2C             | dotnet new mvc2 -auth IndividualB2C |
 
 For details see [Web app templates](web-app-template) and [Web API templates](web-api-template)
 
