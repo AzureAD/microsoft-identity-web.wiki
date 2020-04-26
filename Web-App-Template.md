@@ -21,7 +21,7 @@ mkdir mvcwebapp
 cd mvcwebapp
 dotnet new mvc2 --auth SingleOrg
 msbuild
-cd ..
+dotnet run
 ```
 
 Web MVC app (Microsoft identity platform, Multiple Orgs)
@@ -31,7 +31,7 @@ mkdir mvcwebapp-multi-org
 cd mvcwebapp-multi-org
 dotnet new mvc2 --auth MultiOrg
 msbuild
-cd ..
+dotnet run
 ```
 
 Web MVC app (Azure AD B2C)
@@ -41,7 +41,7 @@ mkdir mvcwebapp-b2c
 cd mvcwebapp-b2c
 dotnet new mvc2 --auth  IndividualB2C
 msbuild
-cd ..
+dotnet run
 ```
 
 ## Use the Web app Razor template
@@ -53,7 +53,7 @@ mkdir webapp
 cd webapp
 dotnet new webapp2 --auth SingleOrg
 msbuild
-cd ..
+dotnet run
 ```
 
 Razor Web app (Microsoft identity platform, Multiple Orgs)"
@@ -63,7 +63,7 @@ mkdir webapp-multi-org
 cd webapp-multi-org
 dotnet new webapp2 --auth MultiOrg
 msbuild
-cd ..
+dotnet run
 ```
 
 Razor Web app Azure AD B2C
@@ -73,7 +73,7 @@ mkdir webapp-b2c
 cd webapp-b2c
 dotnet new webapp2 --auth  IndividualB2C
 msbuild
-cd ..
+dotnet run
 ```
 
 ## (optional) Uninstall the templates
