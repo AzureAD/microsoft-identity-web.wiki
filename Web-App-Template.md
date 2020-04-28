@@ -21,7 +21,6 @@ mkdir mvcwebapp
 cd mvcwebapp
 dotnet new mvc2 --auth SingleOrg
 msbuild
-dotnet run
 ```
 
 Web MVC app (Microsoft identity platform, Multiple Orgs)
@@ -31,7 +30,6 @@ mkdir mvcwebapp-multi-org
 cd mvcwebapp-multi-org
 dotnet new mvc2 --auth MultiOrg
 msbuild
-dotnet run
 ```
 
 Web MVC app (Azure AD B2C)
@@ -41,7 +39,6 @@ mkdir mvcwebapp-b2c
 cd mvcwebapp-b2c
 dotnet new mvc2 --auth  IndividualB2C
 msbuild
-dotnet run
 ```
 
 ## Use the Web app Razor template
@@ -53,7 +50,6 @@ mkdir webapp
 cd webapp
 dotnet new webapp2 --auth SingleOrg
 msbuild
-dotnet run
 ```
 
 Razor Web app (Microsoft identity platform, Multiple Orgs)"
@@ -63,7 +59,6 @@ mkdir webapp-multi-org
 cd webapp-multi-org
 dotnet new webapp2 --auth MultiOrg
 msbuild
-dotnet run
 ```
 
 Razor Web app Azure AD B2C
@@ -73,8 +68,21 @@ mkdir webapp-b2c
 cd webapp-b2c
 dotnet new webapp2 --auth  IndividualB2C
 msbuild
-dotnet run
 ```
+
+### Exmaple of a fully configured B2C Razor Web app
+
+1. Create the app
+   ```shell
+   dotnet new webapp2 --auth IndividualB2C --aad-b2c-instance "https://fabrikamb2c.b2clogin.com" --client-id "90c0fe63-bcf2-44d5-8fb7-b8bbc0b29dc6" --domain "fabrikamb2c.onmicrosoft.com" --susi-policy-id "b2c_1_susi" --reset-password-policy-id "b2c_1_reset" --edit-profile-policy-id "b2c_1_edit_profile"  
+   ```
+
+2. In the launchSettings.json, change the sslPort to 44316 
+
+3. run the Web app: `dotnet run`
+
+4. navigate to `https://localhost:44316` and sign-in to the application
+
 
 ## (optional) Uninstall the templates
 
