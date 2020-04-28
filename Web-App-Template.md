@@ -70,7 +70,7 @@ dotnet new webapp2 --auth  IndividualB2C
 msbuild
 ```
 
-### Exmaple of a fully configured B2C Razor Web app
+### Example of a fully configured B2C Razor Web app
 
 1. Create the app
    ```shell
