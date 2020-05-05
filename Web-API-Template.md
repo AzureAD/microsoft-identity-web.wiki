@@ -1,3 +1,5 @@
+![Microsoft Identity Web-2](https://user-images.githubusercontent.com/13203188/81092446-e4d29780-8f00-11ea-993d-b4cea18c8b2e.gif)
+
 ## Build the NuGet package containing the .NET Core project template:
 
 ```Shell
