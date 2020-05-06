@@ -20,28 +20,32 @@ Note that we also want it to support token decryption certificates.
     "ClientCertificates": [
       {
         "CertificateFromThumbprint": {
-          "StoreLocation": "",
-          "StoreName": "",
-          "certificateThumbprint": ""
+          "StoreLocation": "CurrentUser", // Optional, default = CurrentUser
+          "StoreName": "My",              // Optional, default = My
+          "certificateThumbprint": "440A5BE6C4BE2FF02A0ADBED1AAA43D6CF12E269"
         }
       },
       {
         "CertificateFromSubjectDistinguishedName": {
-          "StoreLocation": "",
-          "StoreName": "",
-          "certificateSubjectDistinguishedName": ""
+          "StoreLocation": "CurrentUser", // Optional, default = CurrentUser
+          "StoreName": "My",              // Optional, default = My
+          "certificateSubjectDistinguishedName": "CN=TestCert"
         }
       },
       {
-        "CertificateFromPath": "Path"
+        "CertificateFromPath": "C:\Users\myname\Documents\TestJWE.pfx",
+        "CertificatePassword": "TestJWE"
       },
       {
         "CertificateFromBase64Encoded": "Base64Encoded"
+      },
+      {
+        "CertificateFromKeyVault": "https://vaultname.vault.azure.net/certificates/certificateid/3fb1c62f74b844b0a2d9f1a3d289648d"
       }
     ],
     "TokenDecryptionCertificates": [
       {
-
+        // Same possibilities as for the client certificates
       }
     ],
 
