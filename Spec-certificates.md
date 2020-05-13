@@ -1,7 +1,24 @@
+Web apps and Web APIs are confidential client applications.
 
-In addition to Client secret, we want to be able to add client certificates. We'd want Microsoft.Identity.Web to support several client certificates. Something like this:
+They can prove their identity to Azure AD by 3 means:
+- client secrets
+- client certificates
+- client assertions
 
-Note that we also want it to support token decryption certificates.
+Today, Microsoft.Identity.Web enables developers to provide client secrets.
+In addition to Client secret, we'd want Microsoft.Identity.Web to support client certificates. The constraints are the following:
+- enable several ways of getting the certificate. You'd provide a description on how to get the certificate.
+  - from the certificate store (Windows) and a thumbprint ("440A5BE6C4BE2FF02A0ADBED1AAA43D6CF12E269")
+  - from the certificate store (Windows) and a distinguished name ("CN=TestCert")
+  - directly from a base64 representation of the certificate
+  - from a KeyVault address.
+- getting the certificate just in time, rather than paying the startup cost. For instance for a web app that signs in a user, not load the certificate until an access token is needed to call a Web API.
+- when the certificate is stored in KeyVault, leverage Managed identity (probably though the Azure SDK for .NET)
+- help you rotating your certificates but letting you provide several (2) certificates
+
+It's a different topic, but still touching on certificates: Web APIs can request token encryption (for privacy reasons). This is even compulsory for 1P Web APIs that access MSA identities. We also want to let you pass decryption certificates with the same flexibility as 
+
+The current proposal is to have the following options to specify both client certificates and decrypt certificates from the configuration file.
 
 ```Json
 {
