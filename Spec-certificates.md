@@ -10,6 +10,7 @@ In addition to Client secret, we'd want Microsoft.Identity.Web to support client
 - enable several ways of getting the certificate. You'd provide a description on how to get the certificate.
   - from the certificate store (Windows) and a thumbprint ("440A5BE6C4BE2FF02A0ADBED1AAA43D6CF12E269")
   - from the certificate store (Windows) and a distinguished name ("CN=TestCert")
+  - from a path on the disk (probably only for debugging locally)
   - directly from a base64 representation of the certificate
   - from a KeyVault address.
 - getting the certificate just in time, rather than paying the startup cost. For instance for a web app that signs in a user, not load the certificate until an access token is needed to call a Web API.
