@@ -94,6 +94,8 @@ The current proposal is to have the following options to specify both client cer
 ```
 
 
+## Sample code to load certificates
+
 ```Csharp
 
     public static class CertificatesExtension
