@@ -118,6 +118,30 @@ several parameters you can change.
 
 The proposed token cache serialization is in memory. You can also use the session cache, or various distributed caches.
 
+#### Optimization
+
+Note that you, from version 0.1.3-preview, you no longer need to pass-in the scopes to request when calling `AddWebAppCallsProtectedWebApi`. You can do that just in time in the controller (see [Web app controller](#web-app-controller) below)
+
+
+```CSharp
+using Microsoft.Identity.Web;
+
+public class Startup
+{
+  ...
+  public void ConfigureServices(IServiceCollection services)
+  {
+   ...
+   services.AddSignIn(Configuration)
+           .AddWebAppCallsProtectedWebApi(Configuration)
+           .AddInMemoryTokenCaches();
+   ...
+  }
+  ...
+}
+```
+
+
 ### Web app controller
 
 For your web app to call web APIs on behalf of the signed-in user, add a parameter of type `ITokenAcquisition` to the constructor of your controller (the `ITokenAcquisition` service will be injected by dependency injection by ASP.NET Core).
