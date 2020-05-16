@@ -8,7 +8,7 @@ The Microsoft Identity Web library also enables web APIs to work with the Micros
 
 Assuming you have a similar configuration in `appsettings.json`:
 
-```
+```Json
 {
   "AzureAd": {
     "Instance": "https://login.microsoftonline.com/",
@@ -82,6 +82,23 @@ See also:
 
 - [ASP.NET Core Web API incremental tutorial](https://github.com/Azure-Samples/active-directory-dotnet-native-aspnetcore-v2) chapter 1.1, [Protect the web API](https://github.com/Azure-Samples/active-directory-dotnet-native-aspnetcore-v2/tree/master/1.%20Desktop%20app%20calls%20Web%20API)
 - [Protected web API](https://docs.microsoft.com/azure/active-directory/develop/scenario-protected-web-api-overview) scenario overview in the Microsoft identity platform documentation, and related articles
+
+#### What if the App ID URI of your application is not api://{ClientID}
+
+The configuration file above assumes that the App ID URI for your application (the base segment of scopes exposed by your Web API) is api://{ClientID}. This is the default when your regiter your application with the application registration portal. However, you can override it. In that case, you'll want to explicitly set the `Audience` in your configuration to match the App ID URI for your Web API
+
+```Json
+{
+  "AzureAd": {
+    "Instance": "https://login.microsoftonline.com/",
+    "Domain": "msidentitysamplestesting.onmicrosoft.com",
+    "TenantId": "7f58f645-c190-4ce5-9de4-e2b7acd2a6ab",
+    "ClientId": "a4c2469b-cf84-4145-8f5f-cb7bacf814bc",
+    "Audience": "api://myappreg.azurewebsites.net"
+  },
+...
+}
+```
 
 ### Protected web APIs that call downstream APIs on behalf of a user - Startup.cs
 
