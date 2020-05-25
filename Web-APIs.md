@@ -100,7 +100,46 @@ The configuration file above assumes that the App ID URI for your application (t
 }
 ```
 
+#### Case of a B2C Web API
+
+Assuming you have a similar configuration in `appsettings.json`:
+
+```Json
+{
+  "AzureAdB2C": {
+    "Instance": "https://fabrikamb2c.b2clogin.com",
+    "ClientId": "90c0fe63-bcf2-44d5-8fb7-b8bbc0b29dc6",
+    "Domain": "fabrikamb2c.onmicrosoft.com",
+    "SignedOutCallbackPath": "/signout/B2C_1_susi",
+    "SignUpSignInPolicyId": "b2c_1_susi",
+    "ResetPasswordPolicyId": "b2c_1_reset",
+    "EditProfilePolicyId": "b2c_1_edit_profile" // Optional profile editing policy
+  },
+  // more here
+}
+```
+
+To enable the web API to accept tokens emitted by Azure AD B2C, have the following code in your Web API:
+
+```CSharp
+using Microsoft.Identity.Web;
+
+public class Startup
+{
+  ...
+  public void ConfigureServices(IServiceCollection services)
+  {
+   ...
+      services.AddProtectedWebApi(Configuration, "AzureAdB2C");
+   ...
+  }
+  ...
+}
+```
+
 ### Protected web APIs that call downstream APIs on behalf of a user - Startup.cs
+
+#### Azure AD
 
 If you want your web API to, moreover, call downstream web APIs, add the `.AddProtectedWebApiCallsProtectedWebApi()` line, and then choose a token cache implementation, for example `.AddInMemoryTokenCaches()`:
 
@@ -125,6 +164,29 @@ public class Startup
 As with web apps, you can choose various token cache implementations.
 
 If you're certain that your web API will need some specific scopes, you can optionally pass them as arguments to `AddProtectedWebApiCallsProtectedWebApi`.
+
+
+#### Azure AD B2C
+
+For Azure AD B2C, the code will be:
+
+```CSharp
+using Microsoft.Identity.Web;
+
+public class Startup
+{
+  ...
+  public void ConfigureServices(IServiceCollection services)
+  {
+   ...
+   services.AddProtectedWebApi(Configuration, "AzureAdB2C")
+           .AddProtectedWebApiCallsProtectedWebApi()
+           .AddInMemoryTokenCaches();
+   ...
+  }
+  ...
+}
+```
 
 ### Web API controller
 
