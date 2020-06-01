@@ -10,6 +10,7 @@
 - [Web App Samples](web-app-samples)
 - [Web APP Template](web-app-template)
 - [Web APP troubleshooting](web-app-troubleshooting)
+- [Deploy to App Services Linux containers](Deploying-Web-apps-to-App-services-as-Linux-containers)
 
 #### Web APIs / daemon apps
 - [Web APIs](web-apis)
