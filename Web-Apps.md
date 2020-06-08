@@ -103,6 +103,8 @@ The principle is the same, except that the appsettings.json has generally a sect
     "EditProfilePolicyId": "b2c_1_edit_profile", // Optional profile editing policy
 ```
 
+The startup.cs file is then:
+
 ```CSharp
 using Microsoft.Identity.Web;
 
@@ -112,12 +114,13 @@ public class Startup
   public void ConfigureServices(IServiceCollection services)
   {
    ...
-   services.AddAzureAD(options => Configuration.Bind("AzureAdB2C", options));
+      AddSignIn(Configuration, "AzureAdB2C");
    ...
   }
   ...
 }
 ```
+
 
 ### Web apps that sign in users and call web APIs on behalf of the signed-in user - Startup.cs
 
