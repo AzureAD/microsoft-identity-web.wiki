@@ -4,6 +4,8 @@ This library adds `ServiceCollection` extension methods for use in the ASP.NET C
 
 ### Web apps that sign in users - Startup.cs
 
+#### With Azure AD
+
 Assuming you have a similar configuration in `appsettings.json` to enable the web app:
 ```
 {
@@ -84,6 +86,38 @@ See also:
 
 - [ASP.NET Core Web app incremental tutorial](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2/tree/master/1-WebApp-OIDC/1-1-MyOrg) chapter 1.1, *Sign in users in your organization*
 - [Web App that signs-in users](https://docs.microsoft.com/azure/active-directory/develop/scenario-web-app-sign-user-overview) scenario overview in the Microsoft identity platform documentation, and related articles
+
+#### With Azure AD B2C
+
+The principle is the same, except that the appsettings.json has generally a section named "AzureAdB2C" (but you can choose the name you want, provided it's consistent with what you use in the `AddSignIn` method, and you need to declare policies.
+
+```json
+{
+  "AzureAdB2C": {
+    "Instance": "https://fabrikamb2c.b2clogin.com",
+    "ClientId": "fdb91ff5-5ce6-41f3-bdbd-8267c817015d",
+    "Domain": "fabrikamb2c.onmicrosoft.com",
+    "SignedOutCallbackPath": "/signout/B2C_1_susi",
+    "SignUpSignInPolicyId": "b2c_1_susi",
+    "ResetPasswordPolicyId": "b2c_1_reset",
+    "EditProfilePolicyId": "b2c_1_edit_profile", // Optional profile editing policy
+```
+
+```CSharp
+using Microsoft.Identity.Web;
+
+public class Startup
+{
+  ...
+  public void ConfigureServices(IServiceCollection services)
+  {
+   ...
+   services.AddAzureAD(options => Configuration.Bind("AzureAdB2C", options));
+   ...
+  }
+  ...
+}
+```
 
 ### Web apps that sign in users and call web APIs on behalf of the signed-in user - Startup.cs
 
