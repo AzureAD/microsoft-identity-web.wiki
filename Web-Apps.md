@@ -7,7 +7,8 @@ This library adds `ServiceCollection` extension methods for use in the ASP.NET C
 #### With Azure AD
 
 Assuming you have a similar configuration in `appsettings.json` to enable the web app:
-```
+
+```Json
 {
   "AzureAd": {
     "Instance": "https://login.microsoftonline.com/",
@@ -17,7 +18,7 @@ Assuming you have a similar configuration in `appsettings.json` to enable the we
     "CallbackPath": "/signin-oidc",
     "SignedOutCallbackPath ": "/signout-callback-oidc",
 
-    // To call an API
+    // Only if you want to call an API
     "ClientSecret": "[Copy the client secret added to the app from the Azure portal]"
   },
 ...
@@ -43,26 +44,7 @@ public class Startup
 }
 ```
 
-...to use the `AuthenticationBuilder`, with this code:
-
-```CSharp
-using Microsoft.Identity.Web;
-
-public class Startup
-{
-  ...
-  public void ConfigureServices(IServiceCollection services)
-  {
-   ...
-      services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
-              .AddSignIn(Configuration);
-   ...
-  }
-  ...
-}
-```
-
-or, if you want to use the services directly, use this code:
+... by the following code:
 
 ```CSharp
 using Microsoft.Identity.Web;
@@ -82,8 +64,83 @@ public class Startup
 
 This method adds authentication with the Microsoft identity platform. This includes validating the token in all scenarios (single- and multi-tenant applications) in the Azure public and national clouds.
 
-See also:
+#### Advanced scenarios
 
+##### Using delegate events
+
+AddSignIn has another override, which takes delegates instead of a configuration section. The override with
+a configuration section actually calls the override with delegates. See
+
+https://github.com/AzureAD/microsoft-identity-web/blob/5f70e638989f85d0d0b398eb185e77e301d7de2b/src/Microsoft.Identity.Web/WebAppAuthenticationBuilderExtensions.cs#L35-L47
+
+In advanced scenarios you might want to add configuration by code, or if you want to subscribe to OpenIdConnect events. For instance if you want to provide a custom processing when the token is validated, you could use code like the following:
+
+```csharp
+services.AddSignIn(options =>
+{
+    Configuration.Bind("AzureAD", options);
+    options.Events ??= new OpenIdConnectEvents();
+    options.Events.OnTokenValidated += OnTokenValidatedFunc;
+}, options =>
+{
+    Configuration.Bind("AzureAD", options);
+});
+```
+
+with `OnTokenValidatedFunc` like the following:
+
+```csharp
+private async Task OnTokenValidatedFunc(TokenValidatedContext context)
+{
+    // Custom code here
+    await Task.CompletedTask.ConfigureAwait(false);
+}
+```
+
+In the above code, your handler will be executed after any existing handlers. In the below code, your code will be executed before any other existing handlers.
+
+```csharp
+services.AddSignIn(options =>
+{
+    Configuration.Bind("AzureAD", options);
+    options.Events ??= new OpenIdConnectEvents();
+    options.Events.OnTokenValidated += OnTokenValidatedFunc;
+}, options =>
+{
+    Configuration.Bind("AzureAD", options);
+    options.Events ??= new OpenIdConnectEvents();
+    var existingHandlers = options.Events.OnTokenValidated;
+    options.Events.OnTokenValidated = OnTokenValidatedFunc;
+    options.Events.OnTokenValidated += existingHandlers;
+});
+```
+
+##### Specify the authentication scheme
+
+In more advanced scenarios, for instance if you use several IdPs, you might want to specify an 
+authentication scheme (here using the default authentication scheme, which makes this code
+snippet equivalent to the previous one)
+
+```CSharp
+using Microsoft.Identity.Web;
+
+public class Startup
+{
+  ...
+  public void ConfigureServices(IServiceCollection services)
+  {
+   ...
+      services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
+              .AddSignIn(Configuration);
+   ...
+  }
+  ...
+}
+```
+
+### Additional resources to sign-in user to a web app with Microsoft identity platform
+
+See also:
 - [ASP.NET Core Web app incremental tutorial](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2/tree/master/1-WebApp-OIDC/1-1-MyOrg) chapter 1.1, *Sign in users in your organization*
 - [Web App that signs-in users](https://docs.microsoft.com/azure/active-directory/develop/scenario-web-app-sign-user-overview) scenario overview in the Microsoft identity platform documentation, and related articles
 
