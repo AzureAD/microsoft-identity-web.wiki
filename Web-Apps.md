@@ -121,6 +121,11 @@ public class Startup
 }
 ```
 
+See also:
+
+- [ASP.NET Core Web app incremental tutorial](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2/tree/master/1-WebApp-OIDC/1-5-B2C) chapter 1.5, *Sign in users with Azure AD B2C*
+
+
 
 ### Web apps that sign in users and call web APIs on behalf of the signed-in user - Startup.cs
 
@@ -177,7 +182,6 @@ public class Startup
   ...
 }
 ```
-
 
 ### Web app controller
 
