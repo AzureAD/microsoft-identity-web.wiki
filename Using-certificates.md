@@ -47,11 +47,13 @@ You can express the client certificates in the ClientCertificates property, whic
 
 You can also specify the certificate description programmatically:
 
+```Csharp
 MicrosoftIdentityOptions options = new MicrosoftIdentityOptions();
 options.ClientCertificates = new CertificateDescription[] {
  CertificateDescription.FromKeyVault("https://msidentitywebsamples.vault.azure.net",
                                      "MicrosoftIdentitySamplesCert")
 };
+```
 
 ## Decrypt certificates
 
