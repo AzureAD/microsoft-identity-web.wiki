@@ -16,7 +16,7 @@ They can prove their identity to Azure AD or Azure AD B2C by 3 means:
 - client certificates
 - client assertions
 
-In addition to Client secrets, Microsoft.Identity.Web supports specifying client certificates in many different ways (See [Specifying certificates](#specifying-certificates))
+In addition to Client secrets, Microsoft.Identity.Web supports specifying client certificates in many different ways (See [Specifying certificates](#specifying-certificates) below)
 
 The configuration property to specify the client certificates is **ClientCertificates** it's an array of description of certificates
 
@@ -43,6 +43,9 @@ You can express the client certificates in the ClientCertificates property, whic
 }
 ```
 
+See [Specifying certificates](#specifying-certificates) below for all the ways to describe certificates
+
+
 ### Programmatically
 
 You can also specify the certificate description programmatically:
@@ -54,6 +57,8 @@ options.ClientCertificates = new CertificateDescription[] {
                                      "MicrosoftIdentitySamplesCert")
 };
 ```
+
+See [Specifying certificates](#specifying-certificates) below for all the ways to describe certificates
 
 ## Decrypt certificates
 
@@ -76,4 +81,29 @@ When your certificate is in KeyVault, Microsoft.Identity.Web leverages Managed i
 ### Getting certificates from KeyVault
 
 ![image](https://user-images.githubusercontent.com/13203188/84318307-81c2c900-ab6e-11ea-814e-0a4108cca451.png)
+
+#### Specifying client certificate from KeyVault by configuration
+
+```Json
+{
+    "ClientCertificates": [
+      {
+        "SourceType": "KeyVault",
+        "Container": "https://msidentitywebsamples.vault.azure.net",
+        "ReferenceOrValue": "MicrosoftIdentitySamplesCert"
+      }
+     ]
+  }
+}
+```
+
+#### Specifying client certificate from KeyVault programmatically
+
+```Csharp
+MicrosoftIdentityOptions options = new MicrosoftIdentityOptions();
+options.ClientCertificates = new CertificateDescription[] {
+ CertificateDescription.FromKeyVault("https://msidentitywebsamples.vault.azure.net",
+                                     "MicrosoftIdentitySamplesCert")
+};
+```
 
