@@ -16,9 +16,40 @@ They can prove their identity to Azure AD or Azure AD B2C by 3 means:
 - client certificates
 - client assertions
 
-In addition to Client secrets, Microsoft.Identity.Web supports specifying client certificates in different ways. See [Specifying certificates]()
+In addition to Client secrets, Microsoft.Identity.Web supports specifying client certificates in many different ways (See [Specifying certificates](#specifying-certificates))
+
+The configuration property to specify the client certificates is **ClientCertificates** it's an array of description of certificates
+
+### By configuration
+
+You can express the client certificates in the ClientCertificates property, which is exclusive with ClientSecret.
+
+```Json
+{
+  "AzureAd": {
+    "Instance": "https://login.microsoftonline.com/",
+    "Domain": "msidentitysamplestesting.onmicrosoft.com",
+    "TenantId": "7f58f645-c190-4ce5-9de4-e2b7acd2a6ab",
+    "ClientId": "86699d80-dd21-476a-bcd1-7c1a3d471f75",
+
+    "ClientCertificates": [
+      {
+        "SourceType": "KeyVault",
+        "Container": "https://msidentitywebsamples.vault.azure.net",
+        "ReferenceOrValue": "MicrosoftIdentitySamplesCert"
+      }
+     ]
+  }
+}
+```
+
+### Programmatically
+
+You can also specify 
 
 ## Decrypt certificates
+
+Web APIs can request token encryption (for privacy reasons). This is even compulsory for 1P Web APIs that access MSA identities.
 
 ## Specifying certificates
 
@@ -34,3 +65,7 @@ Describing the certificate by configuration allows for just in time loading, rat
 
 When your certificate is in KeyVault, Microsoft.Identity.Web leverages Managed identity, therefore enabling your application to have the same code when deployed (for instance on a VM or Azure app services), or locally on your developer box (using developer credentials)
  
+### Getting certificates from KeyVault
+
+![image](https://user-images.githubusercontent.com/13203188/84318307-81c2c900-ab6e-11ea-814e-0a4108cca451.png)
+
