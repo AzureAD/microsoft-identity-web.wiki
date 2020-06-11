@@ -62,7 +62,47 @@ See [Specifying certificates](#specifying-certificates) below for all the ways t
 
 ## Decrypt certificates
 
-Web APIs can request token encryption (for privacy reasons). This is even compulsory for 1P Web APIs that access MSA identities.
+Web APIs can request token encryption (for privacy reasons). This is even compulsory for 1P Web APIs that access MSA identities. The configuration property to specify the client certificates is **TokenDecryptionCertificates** it's an array of description of certificates
+
+### By configuration
+
+You can express the client certificates in the TokenDecryptionCertificatesproperty
+
+```Json
+{
+  "AzureAd": {
+    "Instance": "https://login.microsoftonline.com/",
+    "Domain": "msidentitysamplestesting.onmicrosoft.com",
+    "TenantId": "7f58f645-c190-4ce5-9de4-e2b7acd2a6ab",
+    "ClientId": "86699d80-dd21-476a-bcd1-7c1a3d471f75",
+
+    "TokenDecryptionCertificates": [
+      {
+        "SourceType": "KeyVault",
+        "KeyVaultUrl": "https://msidentitywebsamples.vault.azure.net",
+        "KeyVaultCertificateName": "MicrosoftIdentitySamplesCert"
+      }
+     ]
+  }
+}
+```
+
+See [Specifying certificates](#specifying-certificates) below for all the ways to describe certificates
+
+
+### Programmatically
+
+You can also specify the certificate description programmatically:
+
+```Csharp
+MicrosoftIdentityOptions options = new MicrosoftIdentityOptions();
+options.TokenDecryptionCertificates = new CertificateDescription[] {
+ CertificateDescription.FromKeyVault("https://msidentitywebsamples.vault.azure.net",
+                                     "MicrosoftIdentitySamplesCert")
+};
+```
+
+See [Specifying certificates](#specifying-certificates) below for all the ways to describe certificates
 
 ## Specifying certificates
 
@@ -77,6 +117,8 @@ You can describe the certificates to load, either by configuration, or programma
 Describing the certificate by configuration allows for just in time loading, rather than paying the startup cost. For instance for a web app that signs in a user, not load the certificate until an access token is needed to call a Web API.
 
 When your certificate is in KeyVault, Microsoft.Identity.Web leverages Managed identity, therefore enabling your application to have the same code when deployed (for instance on a VM or Azure app services), or locally on your developer box (using developer credentials)
+
+The following sections show how to specify the Client credential certificates, but the principle is the same for the decrypt certificates. Jut replace `ClientCertificates` by `TokenDecryptionCertificates`.
  
 ### Getting certificates from KeyVault
 
