@@ -244,3 +244,14 @@ options.ClientCertificates = new CertificateDescription[] {
  CertificateDescription.FromBase64Encoded("MIIDHzCCAgegA.....r1n8Czew8TPfab4OG37BuEMNmBpqoRrRgFnDzVtItOnhuFTa0=")
 };
 ```
+
+### Specifying Certificates as an X509Certificate2
+
+You can also directly specify the certificate description as an X509Certificate2 that would you have loaded. This is only possible programmatically
+
+```csharp
+MicrosoftIdentityOptions options = new MicrosoftIdentityOptions();
+options.ClientCertificates = new CertificateDescription[] {
+ CertificateDescription.FromCertificate(x509certificate2)
+};
+```
