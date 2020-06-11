@@ -107,3 +107,48 @@ options.ClientCertificates = new CertificateDescription[] {
 };
 ```
 
+### Specifying Certificates from a Path
+
+#### Specifying Certificates from a Path by configuration
+```Json
+{
+    "ClientCertificates": [
+      {
+       "CertificateDiskPath": "c:\\temp\\WebAppCallingWebApiCert.pfx",
+      "CertificatePassword": "password"
+      }]
+}
+
+#### Specifying Certificates from a Path programmatically
+
+```Csharp
+MicrosoftIdentityOptions options = new MicrosoftIdentityOptions();
+options.ClientCertificates = new CertificateDescription[] {
+ CertificateDescription.FromPath(@"c:\temp\WebAppCallingWebApiCert.pfx",
+                                     "password")
+};
+```
+
+### Specifying Certificates from a certificate store by distinguished name
+
+#### Specifying Certificates from a certificate store by distinguished name
+ configuration
+```Json
+{
+    "ClientCertificates": [
+      {
+      "CertificateStorePath": "CurrentUser/My",
+      "CertificateDistinguishedName": "CN=WebAppCallingWebApiCert"
+      }]
+}
+
+#### Specifying Certificates from a certificate store by distinguished name programmatically
+
+```Csharp
+MicrosoftIdentityOptions options = new MicrosoftIdentityOptions();
+options.ClientCertificates = new CertificateDescription[] {
+ CertificateDescription.FromStoreWithDistinguishedName(StoreLocation.CurrentUser,
+                                     StoreName.My,
+                                     "CN=WebAppCallingWebApiCert")
+};
+```
