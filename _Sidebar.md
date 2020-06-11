@@ -21,6 +21,7 @@
 ### Advanced topics
 - [Customization](customization)
 - [Utility Classes](utility-classes)
+- [Using certificates](Using-certificates)
 
 ### News
 
