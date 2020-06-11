@@ -35,8 +35,8 @@ You can express the client certificates in the ClientCertificates property, whic
     "ClientCertificates": [
       {
         "SourceType": "KeyVault",
-        "Container": "https://msidentitywebsamples.vault.azure.net",
-        "ReferenceOrValue": "MicrosoftIdentitySamplesCert"
+        "KeyVaultUrl": "https://msidentitywebsamples.vault.azure.net",
+        "KeyVaultCertificateName": "MicrosoftIdentitySamplesCert"
       }
      ]
   }
@@ -89,8 +89,8 @@ When your certificate is in KeyVault, Microsoft.Identity.Web leverages Managed i
     "ClientCertificates": [
       {
         "SourceType": "KeyVault",
-        "Container": "https://msidentitywebsamples.vault.azure.net",
-        "ReferenceOrValue": "MicrosoftIdentitySamplesCert"
+        "KeyVaultUrl": "https://msidentitywebsamples.vault.azure.net",
+        "KeyVaultCertificateName": "MicrosoftIdentitySamplesCert"
       }
      ]
   }
