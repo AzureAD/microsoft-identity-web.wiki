@@ -114,6 +114,7 @@ options.ClientCertificates = new CertificateDescription[] {
 {
     "ClientCertificates": [
       {
+       "SourceType": "Path",
        "CertificateDiskPath": "c:\\temp\\WebAppCallingWebApiCert.pfx",
       "CertificatePassword": "password"
       }]
@@ -132,12 +133,12 @@ options.ClientCertificates = new CertificateDescription[] {
 
 ### Specifying Certificates from a certificate store by distinguished name
 
-#### Specifying Certificates from a certificate store by distinguished name
- configuration
+#### Specifying Certificates from a certificate store by distinguished name by configuration
 ```Json
 {
     "ClientCertificates": [
       {
+      "SourceType": "StoreWithDistinguishedName",
       "CertificateStorePath": "CurrentUser/My",
       "CertificateDistinguishedName": "CN=WebAppCallingWebApiCert"
       }]
@@ -155,4 +156,51 @@ options.ClientCertificates = new CertificateDescription[] {
 };
 ```
 
+### Specifying Certificates from a certificate store by thumbprint
 
+#### Specifying Certificates from a certificate store by thumbprint by configuration
+
+```Json
+{
+    "ClientCertificates": [
+      {
+       "SourceType": "StoreWithThumbprint",
+       "CertificateStorePath": "CurrentUser/My",
+       "CertificateThumbprint": "962D129A859174EE8B5596985BD18EFEB6961684"
+      }]
+}
+```
+
+#### Specifying Certificates from a certificate store by thumbprint programmatically
+
+```csharp
+MicrosoftIdentityOptions options = new MicrosoftIdentityOptions();
+options.ClientCertificates = new CertificateDescription[] {
+ CertificateDescription.FromStoreWithThumprint(StoreLocation.CurrentUser,
+                                     StoreName.My,
+                                     "962D129A859174EE8B5596985BD18EFEB6961684")
+};
+```
+
+### Specifying Certificates from a certificate store by base64 encoded value
+
+#### Specifying Certificates from a certificate store by base64 encoded value by configuration
+
+```Json
+{
+    "ClientCertificates": [
+      {
+       "SourceType": "Base64Encoded",
+       "Base64EncodedValue": "MIIDHzCCAgegA.....r1n8Czew8TPfab4OG37BuEMNmBpqoRrRgFnDzVtItOnhuFTa0="
+      }]
+}
+```
+
+#### Specifying Certificates from a certificate store by base64 encoded value programmatically
+
+```csharp
+MicrosoftIdentityOptions options = new MicrosoftIdentityOptions();
+options.ClientCertificates = new CertificateDescription[] {
+ CertificateDescription.FromBase64Encoded("MIIDHzCCAgegA.....r1n8Czew8TPfab4OG37BuEMNmBpqoRrRgFnDzVtItOnhuFTa0=")
+};
+```
