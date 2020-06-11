@@ -118,6 +118,7 @@ options.ClientCertificates = new CertificateDescription[] {
       "CertificatePassword": "password"
       }]
 }
+```
 
 #### Specifying Certificates from a Path programmatically
 
@@ -141,10 +142,11 @@ options.ClientCertificates = new CertificateDescription[] {
       "CertificateDistinguishedName": "CN=WebAppCallingWebApiCert"
       }]
 }
+```
 
 #### Specifying Certificates from a certificate store by distinguished name programmatically
 
-```Csharp
+```csharp
 MicrosoftIdentityOptions options = new MicrosoftIdentityOptions();
 options.ClientCertificates = new CertificateDescription[] {
  CertificateDescription.FromStoreWithDistinguishedName(StoreLocation.CurrentUser,
@@ -152,3 +154,5 @@ options.ClientCertificates = new CertificateDescription[] {
                                      "CN=WebAppCallingWebApiCert")
 };
 ```
+
+
