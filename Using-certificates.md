@@ -80,8 +80,6 @@ When your certificate is in KeyVault, Microsoft.Identity.Web leverages Managed i
  
 ### Getting certificates from KeyVault
 
-![image](https://user-images.githubusercontent.com/13203188/84318307-81c2c900-ab6e-11ea-814e-0a4108cca451.png)
-
 #### Specifying client certificate from KeyVault by configuration
 
 ```Json
