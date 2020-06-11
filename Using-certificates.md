@@ -1,4 +1,4 @@
-## Using certificates
+## Using certificates with Microsoft.Identity.Web
 
 Microsoft.Identity.Web uses certificates in two situations:
 
