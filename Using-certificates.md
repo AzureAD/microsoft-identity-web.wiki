@@ -1,28 +1,54 @@
+Table of content:
+- [Using certificates with Microsoft.Identity.Web](#using-certificates-with-microsoftidentityweb)
+  - [Client certificates](#client-certificates)
+    - [Describing client certificates to use by configuration](#describing-client-certificates-to-use-by-configuration)
+    - [Describing client certificates to use programmatically](#describing-client-certificates-to-use-programmatically)
+  - [Decrypt certificates](#decrypt-certificates)
+    - [Describing decrypt certificates to use by configuration](#describing-decrypt-certificates-to-use-by-configuration)
+    - [Describing decrypt certificates to use programmatically](#describing-decrypt-certificates-to-use-programmatically)
+  - [Specifying certificates](#specifying-certificates)
+    - [Getting certificates from Key Vault](#getting-certificates-from-key-vault)
+      - [Specifying client certificate from Key Vault by configuration](#specifying-client-certificate-from-key-vault-by-configuration)
+      - [Specifying client certificate from Key Vault programmatically](#specifying-client-certificate-from-key-vault-programmatically)
+    - [Specifying Certificates from a Path](#specifying-certificates-from-a-path)
+      - [Specifying Certificates from a Path by configuration](#specifying-certificates-from-a-path-by-configuration)
+      - [Specifying Certificates from a Path programmatically](#specifying-certificates-from-a-path-programmatically)
+    - [Specifying Certificates from a certificate store by distinguished name](#specifying-certificates-from-a-certificate-store-by-distinguished-name)
+      - [Specifying Certificates from a certificate store by distinguished name by configuration](#specifying-certificates-from-a-certificate-store-by-distinguished-name-by-configuration)
+      - [Specifying Certificates from a certificate store by distinguished name programmatically](#specifying-certificates-from-a-certificate-store-by-distinguished-name-programmatically)
+    - [Specifying Certificates from a certificate store by thumbprint](#specifying-certificates-from-a-certificate-store-by-thumbprint)
+      - [Specifying Certificates from a certificate store by thumbprint by configuration](#specifying-certificates-from-a-certificate-store-by-thumbprint-by-configuration)
+      - [Specifying Certificates from a certificate store by thumbprint programmatically](#specifying-certificates-from-a-certificate-store-by-thumbprint-programmatically)
+    - [Specifying Certificates from a certificate store by base64 encoded value](#specifying-certificates-from-a-certificate-store-by-base64-encoded-value)
+      - [Specifying Certificates from a certificate store by base64 encoded value by configuration](#specifying-certificates-from-a-certificate-store-by-base64-encoded-value-by-configuration)
+      - [Specifying Certificates from a certificate store by base64 encoded value programmatically](#specifying-certificates-from-a-certificate-store-by-base64-encoded-value-programmatically)
+    - [Specifying Certificates as an X509Certificate2](#specifying-certificates-as-an-x509certificate2)
+  - [Microsoft Identity Web classes used for certificate management](#microsoft-identity-web-classes-used-for-certificate-management)
+
 ## Using certificates with Microsoft.Identity.Web
 
 Microsoft.Identity.Web uses certificates in two situations:
 
-- In web apps and web APIs, to prove the identity of the application, instead of using a client secret
+- In web apps and web APIs, to prove the identity of the application, instead of using a client secret.
 - In web APIs, to decrypt tokens in the web API opted to get encrypted tokens.
 
-  ![image](https://user-images.githubusercontent.com/13203188/84315481-06f7af00-ab6a-11ea-85fd-2aa615f79520.png)
-
-## Client certificates
+### Client certificates
 
 Web apps and Web APIs are confidential client applications.
 
 They can prove their identity to Azure AD or Azure AD B2C by 3 means:
-- client secrets
-- client certificates
-- client assertions
 
-In addition to Client secrets, Microsoft.Identity.Web supports specifying client certificates in many different ways (See [Specifying certificates](#specifying-certificates) below)
+| mean                | Supported in Microsoft.Identity.Web |
+| ------------------- | ----------------------------------- |
+| client secrets      | Yes                                 |
+| client certificates | Yes                                 |
+| client assertions   | Not yet                             |
 
-The configuration property to specify the client certificates is **ClientCertificates** it's an array of description of certificates
+ Microsoft.Identity.Web supports specifying client certificates. The configuration property to specify the client certificates is **ClientCertificates** it's an array of description of certificates descriptions. There are several ways of describing certificates (See [Specifying certificates](#specifying-certificates) below.)
 
-### By configuration
+#### Describing client certificates to use by configuration
 
-You can express the client certificates in the ClientCertificates property, which is exclusive with ClientSecret.
+You can express the client certificates in the **ClientCertificates** property. ClientCertificates and ClientSecret are mutually exclusive.
 
 ```Json
 {
@@ -43,12 +69,11 @@ You can express the client certificates in the ClientCertificates property, whic
 }
 ```
 
-See [Specifying certificates](#specifying-certificates) below for all the ways to describe certificates
+See [Specifying certificates](#specifying-certificates) below for all the ways to describe certificates.
 
+#### Describing client certificates to use programmatically
 
-### Programmatically
-
-You can also specify the certificate description programmatically:
+You can also specify the certificate description programmatically. For this you add `CertificateDescription` instances to the `ClientCertificates` property of `MicrosoftIdentityOptions`. You can then use some of the overloads of `AddSignIn`, `AddWebAppCallsProtectedWebApi` and `AddWebApiCallsProtectedWebApi` using delegates to set the microsoft identity options.
 
 ```Csharp
 MicrosoftIdentityOptions options = new MicrosoftIdentityOptions();
@@ -58,15 +83,15 @@ options.ClientCertificates = new CertificateDescription[] {
 };
 ```
 
-See [Specifying certificates](#specifying-certificates) below for all the ways to describe certificates
+See [Specifying certificates](#specifying-certificates) below for all the ways to describe certificates.
 
-## Decrypt certificates
+### Decrypt certificates
 
-Web APIs can request token encryption (for privacy reasons). This is even compulsory for 1P Web APIs that access MSA identities. The configuration property to specify the client certificates is **TokenDecryptionCertificates** it's an array of description of certificates
+Web APIs can request token encryption (for privacy reasons). This is even compulsory for first-party (Microsoft) Web APIs that access MSA identities. The configuration property to specify the client certificates is **TokenDecryptionCertificates** it's an array of description of certificates.
 
-### By configuration
+#### Describing decrypt certificates to use by configuration
 
-You can express the client certificates in the TokenDecryptionCertificatesproperty
+You can express the client certificates in the `TokenDecryptionCertificates` property
 
 ```Json
 {
@@ -87,10 +112,9 @@ You can express the client certificates in the TokenDecryptionCertificatesproper
 }
 ```
 
-See [Specifying certificates](#specifying-certificates) below for all the ways to describe certificates
+See [Specifying certificates](#specifying-certificates) below for all the ways to describe certificates.
 
-
-### Programmatically
+#### Describing decrypt certificates to use programmatically
 
 You can also specify the certificate description programmatically:
 
@@ -102,27 +126,28 @@ options.TokenDecryptionCertificates = new CertificateDescription[] {
 };
 ```
 
-See [Specifying certificates](#specifying-certificates) below for all the ways to describe certificates
+See [Specifying certificates](#specifying-certificates) below for all the ways to describe certificates.
 
-## Specifying certificates
+### Specifying certificates
 
-You can describe the certificates to load, either by configuration, or programmatically
-- from the certificate store (Windows) and a thumbprint ("440A5BE6C4BE2FF02A0ADBED1AAA43D6CF12E269")
-- from the certificate store (Windows) and a distinguished name ("CN=TestCert")
-- from a path on the disk and optionally a password (probably only for debugging locally)
-- directly from a base64 representation of the certificate
-- from Azure KeyVault.
-- directly providing it (programmatically only)
+You can describe the certificates to load, either by configuration, or programmatically:
+
+- from the certificate store (Windows) and a thumbprint ("440A5BE6C4BE2FF02A0ADBED1AAA43D6CF12E269"),
+- from the certificate store (Windows) and a distinguished name ("CN=TestCert"),
+- from a path on the disk and optionally a password (probably only for debugging locally),
+- directly from a base64 representation of the certificate,
+- from Azure KeyVault,
+- directly providing it (programmatically only).
 
 Describing the certificate by configuration allows for just in time loading, rather than paying the startup cost. For instance for a web app that signs in a user, not load the certificate until an access token is needed to call a Web API.
 
-When your certificate is in KeyVault, Microsoft.Identity.Web leverages Managed identity, therefore enabling your application to have the same code when deployed (for instance on a VM or Azure app services), or locally on your developer box (using developer credentials)
+When your certificate is in KeyVault, Microsoft.Identity.Web leverages Managed identity, therefore enabling your application to have the same code when deployed (for instance on a VM or Azure app services), or locally on your developer box (using developer credentials).
 
-The following sections show how to specify the Client credential certificates, but the principle is the same for the decrypt certificates. Jut replace `ClientCertificates` by `TokenDecryptionCertificates`.
- 
-### Getting certificates from KeyVault
+The following sections show how to specify the Client credential certificates, but the principle is the same for the decrypt certificates. Just replace `ClientCertificates` by `TokenDecryptionCertificates`.
 
-#### Specifying client certificate from KeyVault by configuration
+#### Getting certificates from Key Vault
+
+##### Specifying client certificate from Key Vault by configuration
 
 ```Json
 {
@@ -137,7 +162,7 @@ The following sections show how to specify the Client credential certificates, b
 }
 ```
 
-#### Specifying client certificate from KeyVault programmatically
+##### Specifying client certificate from Key Vault programmatically
 
 ```Csharp
 MicrosoftIdentityOptions options = new MicrosoftIdentityOptions();
@@ -147,9 +172,10 @@ options.ClientCertificates = new CertificateDescription[] {
 };
 ```
 
-### Specifying Certificates from a Path
+#### Specifying Certificates from a Path
 
-#### Specifying Certificates from a Path by configuration
+##### Specifying Certificates from a Path by configuration
+
 ```Json
 {
     "ClientCertificates": [
@@ -161,7 +187,7 @@ options.ClientCertificates = new CertificateDescription[] {
 }
 ```
 
-#### Specifying Certificates from a Path programmatically
+##### Specifying Certificates from a Path programmatically
 
 ```Csharp
 MicrosoftIdentityOptions options = new MicrosoftIdentityOptions();
@@ -171,9 +197,10 @@ options.ClientCertificates = new CertificateDescription[] {
 };
 ```
 
-### Specifying Certificates from a certificate store by distinguished name
+#### Specifying Certificates from a certificate store by distinguished name
 
-#### Specifying Certificates from a certificate store by distinguished name by configuration
+##### Specifying Certificates from a certificate store by distinguished name by configuration
+
 ```Json
 {
     "ClientCertificates": [
@@ -185,7 +212,7 @@ options.ClientCertificates = new CertificateDescription[] {
 }
 ```
 
-#### Specifying Certificates from a certificate store by distinguished name programmatically
+##### Specifying Certificates from a certificate store by distinguished name programmatically
 
 ```csharp
 MicrosoftIdentityOptions options = new MicrosoftIdentityOptions();
@@ -196,9 +223,9 @@ options.ClientCertificates = new CertificateDescription[] {
 };
 ```
 
-### Specifying Certificates from a certificate store by thumbprint
+#### Specifying Certificates from a certificate store by thumbprint
 
-#### Specifying Certificates from a certificate store by thumbprint by configuration
+##### Specifying Certificates from a certificate store by thumbprint by configuration
 
 ```Json
 {
@@ -211,20 +238,20 @@ options.ClientCertificates = new CertificateDescription[] {
 }
 ```
 
-#### Specifying Certificates from a certificate store by thumbprint programmatically
+##### Specifying Certificates from a certificate store by thumbprint programmatically
 
 ```csharp
 MicrosoftIdentityOptions options = new MicrosoftIdentityOptions();
 options.ClientCertificates = new CertificateDescription[] {
- CertificateDescription.FromStoreWithThumprint(StoreLocation.CurrentUser,
+ CertificateDescription.FromStoreWithThumbprint(StoreLocation.CurrentUser,
                                      StoreName.My,
                                      "962D129A859174EE8B5596985BD18EFEB6961684")
 };
 ```
 
-### Specifying Certificates from a certificate store by base64 encoded value
+#### Specifying Certificates from a certificate store by base64 encoded value
 
-#### Specifying Certificates from a certificate store by base64 encoded value by configuration
+##### Specifying Certificates from a certificate store by base64 encoded value by configuration
 
 ```Json
 {
@@ -236,7 +263,7 @@ options.ClientCertificates = new CertificateDescription[] {
 }
 ```
 
-#### Specifying Certificates from a certificate store by base64 encoded value programmatically
+##### Specifying Certificates from a certificate store by base64 encoded value programmatically
 
 ```csharp
 MicrosoftIdentityOptions options = new MicrosoftIdentityOptions();
@@ -245,7 +272,7 @@ options.ClientCertificates = new CertificateDescription[] {
 };
 ```
 
-### Specifying Certificates as an X509Certificate2
+#### Specifying Certificates as an X509Certificate2
 
 You can also directly specify the certificate description as an X509Certificate2 that would you have loaded. This is only possible programmatically
 
@@ -255,3 +282,9 @@ options.ClientCertificates = new CertificateDescription[] {
  CertificateDescription.FromCertificate(x509certificate2)
 };
 ```
+
+### Microsoft Identity Web classes used for certificate management
+
+This is a class diagram showing how the classes involved in certificate management in Microsoft.Identity.Web are articulated:
+
+  ![image](https://user-images.githubusercontent.com/13203188/84315481-06f7af00-ab6a-11ea-85fd-2aa615f79520.png)
