@@ -1,3 +1,12 @@
+## Using certificates with Microsoft.Identity.Web
+
+Microsoft.Identity.Web uses certificates in two situations:
+
+- In web apps and web APIs, to prove the identity of the application, instead of using a client secret.
+- In web APIs, to decrypt tokens in the web API opted to get encrypted tokens.
+
+This article explains both usages, as well as how to describe the certificates to use.
+
 Table of content:
 - [Using certificates with Microsoft.Identity.Web](#using-certificates-with-microsoftidentityweb)
   - [Client certificates](#client-certificates)
@@ -24,13 +33,6 @@ Table of content:
       - [Specifying Certificates from a certificate store by base64 encoded value programmatically](#specifying-certificates-from-a-certificate-store-by-base64-encoded-value-programmatically)
     - [Specifying Certificates as an X509Certificate2](#specifying-certificates-as-an-x509certificate2)
   - [Microsoft Identity Web classes used for certificate management](#microsoft-identity-web-classes-used-for-certificate-management)
-
-## Using certificates with Microsoft.Identity.Web
-
-Microsoft.Identity.Web uses certificates in two situations:
-
-- In web apps and web APIs, to prove the identity of the application, instead of using a client secret.
-- In web APIs, to decrypt tokens in the web API opted to get encrypted tokens.
 
 ### Client certificates
 
