@@ -15,6 +15,7 @@ Table of content:
   - [Decrypt certificates](#decrypt-certificates)
     - [Describing decrypt certificates to use by configuration](#describing-decrypt-certificates-to-use-by-configuration)
     - [Describing decrypt certificates to use programmatically](#describing-decrypt-certificates-to-use-programmatically)
+    - [Helping certificate rotation by sending 5xc](#helping-certificate-rotation-by-sending-5xc)
   - [Specifying certificates](#specifying-certificates)
     - [Getting certificates from Key Vault](#getting-certificates-from-key-vault)
       - [Specifying client certificate from Key Vault by configuration](#specifying-client-certificate-from-key-vault-by-configuration)
@@ -129,6 +130,38 @@ options.TokenDecryptionCertificates = new CertificateDescription[] {
 ```
 
 See [Specifying certificates](#specifying-certificates) below for all the ways to describe certificates.
+
+#### Helping certificate rotation by sending 5xc
+
+It's possible to specify if the x5c claim (public key of the certificate) should be sent to the STS each
+time the web app or web API calls Azure AD. Sending the x5c enables application developers to achieve easy certificate
+ rollover in Azure AD: this method will send the public certificate to Azure AD along with the token request,
+so that Azure AD can use it to validate the subject name based on a trusted issuer policy.
+This saves the application admin from the need to explicitly manage the certificate rollover
+(either via portal or PowerShell/CLI operation). For details see https://aka.ms/msal-net-sni.
+
+To specify to send th x5c claim, set the boolean `SendX5C` property of the options to true either by configuration
+or programmatically.
+
+```Json
+{
+  "AzureAd": {
+    "Instance": "https://login.microsoftonline.com/",
+    "Domain": "msidentitysamplestesting.onmicrosoft.com",
+    "TenantId": "7f58f645-c190-4ce5-9de4-e2b7acd2a6ab",
+    "ClientId": "86699d80-dd21-476a-bcd1-7c1a3d471f75",
+
+    "TokenDecryptionCertificates": [
+      {
+        "SourceType": "KeyVault",
+        "KeyVaultUrl": "https://msidentitywebsamples.vault.azure.net",
+        "KeyVaultCertificateName": "MicrosoftIdentitySamplesCert"
+      }
+     ],
+     "SendX5C": "true"
+  }
+}
+```
 
 ### Specifying certificates
 
