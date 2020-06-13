@@ -131,7 +131,7 @@ options.TokenDecryptionCertificates = new CertificateDescription[] {
 
 See [Specifying certificates](#specifying-certificates) below for all the ways to describe certificates.
 
-#### Helping certificate rotation by sending 5xc
+#### Helping certificate rotation by sending x5c
 
 It's possible to specify if the x5c claim (public key of the certificate) should be sent to the STS each
 time the web app or web API calls Azure AD. Sending the x5c enables application developers to achieve easy certificate
