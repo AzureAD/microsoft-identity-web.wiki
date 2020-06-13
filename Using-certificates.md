@@ -15,7 +15,7 @@ Table of content:
   - [Decrypt certificates](#decrypt-certificates)
     - [Describing decrypt certificates to use by configuration](#describing-decrypt-certificates-to-use-by-configuration)
     - [Describing decrypt certificates to use programmatically](#describing-decrypt-certificates-to-use-programmatically)
-    - [Helping certificate rotation by sending 5xc](#helping-certificate-rotation-by-sending-5xc)
+    - [Helping certificate rotation by sending x5c](#helping-certificate-rotation-by-sending-x5c)
   - [Specifying certificates](#specifying-certificates)
     - [Getting certificates from Key Vault](#getting-certificates-from-key-vault)
       - [Specifying client certificate from Key Vault by configuration](#specifying-client-certificate-from-key-vault-by-configuration)
