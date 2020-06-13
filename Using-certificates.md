@@ -3,7 +3,7 @@
 Microsoft.Identity.Web uses certificates in two situations:
 
 - In web apps and web APIs, to prove the identity of the application, instead of using a client secret.
-- In web APIs, to decrypt tokens in the web API opted to get encrypted tokens.
+- In web APIs, to decrypt tokens if the web API opted to get encrypted tokens.
 
 This article explains both usages, as well as how to describe the certificates to use.
 
