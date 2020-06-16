@@ -21,7 +21,7 @@ Say you want to augment the current `ClaimsPrincipal` by adding claims to it, an
 
 ```csharp
 services.AddProtectedWebApi(Configuration);
-services.Configure<JwtBearerOptions>(AzureADDefaults.JwtBearerAuthenticationScheme, options =>
+services.Configure<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme, options =>
 {
   var existingOnTokenValidatedHandler = options.Events.OnTokenValidated ;
   options.Events.OnTokenValidated = async context =>
