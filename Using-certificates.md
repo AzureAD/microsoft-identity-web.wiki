@@ -12,7 +12,7 @@ Table of contents:
   - [Client certificates](#client-certificates)
     - [Describing client certificates to use by configuration](#describing-client-certificates-to-use-by-configuration)
     - [Describing client certificates to use programmatically](#describing-client-certificates-to-use-programmatically)
-  - [Decrypt certificates](#decrypt-certificates)
+  - [Decryption certificates](#decryption-certificates)
     - [Describing decryption certificates to use by configuration](#describing-decryption-certificates-to-use-by-configuration)
     - [Describing decryption certificates to use programmatically](#describing-decryption-certificates-to-use-programmatically)
     - [Helping certificate rotation by sending x5c](#helping-certificate-rotation-by-sending-x5c)
