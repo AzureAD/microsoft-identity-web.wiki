@@ -49,7 +49,7 @@ Audience: users to sign-in:
 | MVC Web app | AAD + MSA | `dotnet new mvc2 --auth MultiOrg`      |
 | MVC Web app | B2C             | `dotnet new mvc2 --auth IndividualB2C` |
 
-For details see [Web app templates](web-app-template) and [Web API templates](web-api-template)
+For details see [Web app templates](web-app-template) and [Web API templates](web-api-template).
 
 ## Roadmap
 
@@ -58,12 +58,12 @@ Date | Release | Blog post| Main features
 *(Not Started)* | *Microsoft Identity Web vFuture* | |
 *(Next/In progress)* | [See milestones](https://github.com/AzureAD/microsoft-identity-web/milestones) | |
 *Releases* | [All releases](https://github.com/AzureAD/microsoft-identity-web/releases) |   |
-Week of June 12th ?| [0.1.5-preview](https://github.com/AzureAD/microsoft-identity-web/milestone/6) | **0.1.5-preview** | Adding support for certificates
-June 1st, 2020 | [0.1.4-preview](https://github.com/AzureAD/microsoft-identity-web/milestone/7) | **0.1.4-preview** | Support token acquisition service as a singleton, fix redirect with an unauthorized account, use `user_info` for guest accounts. see [release notes](https://github.com/AzureAD/microsoft-identity-web/releases/tag/0.1.4-preview) for details.
+June 16th, 2020 | [0.1.5-preview](https://github.com/AzureAD/microsoft-identity-web/milestone/6) | **0.1.5-preview** | Support for client and token decryption certificates, use `System.Text.Json` instead of `Newtonsoft.Json`, add `ForceHttpsRedirectUris` option. See [release notes](https://github.com/AzureAD/microsoft-identity-web/releases/tag/0.1.5-preview) for details.
+June 1st, 2020 | [0.1.4-preview](https://github.com/AzureAD/microsoft-identity-web/milestone/7) | **0.1.4-preview** | Support token acquisition service as a singleton, fix redirect with an unauthorized account, use `user_info` for guest accounts. See [release notes](https://github.com/AzureAD/microsoft-identity-web/releases/tag/0.1.4-preview) for details.
 May 15th, 2020 | [0.1.3-preview](https://github.com/AzureAD/microsoft-identity-web/milestone/5) | **0.1.3-preview** | Sign-in without passing in scopes is supported, specify the redirectUri and postLogoutRedirectUri, bug fixes. See [release notes](https://github.com/AzureAD/microsoft-identity-web/releases/tag/0.1.3-preview) for details.
 May 7th, 2020 | [0.1.2-preview](https://github.com/AzureAD/microsoft-identity-web/milestone/3?closed=1) | **0.1.2-preview** | Performance improvements (HttpClientFactory, issuer cache, better error message when the client secret is missing) and bug fixes. See [release notes](https://github.com/AzureAD/microsoft-identity-web/releases/tag/0.1.2-preview) for details.
 April 22th, 2020 | [0.1.1-preview](https://github.com/AzureAD/microsoft-identity-web/releases/tag/0.1.1-preview) | **0.1.1-preview** | Surface `ClaimsConstants` class and bug fixes. See [release notes](https://github.com/AzureAD/microsoft-identity-web/releases/tag/0.1.1-preview) for details.
-April 13th, 2020 | [0.1.0-preview](https://github.com/AzureAD/microsoft-identity-web/releases/tag/0.1.0-preview) | [Documentation](https://github.com/AzureAD/microsoft-identity-web/wiki) | First preview NuGet package
+April 13th, 2020 | [0.1.0-preview](https://github.com/AzureAD/microsoft-identity-web/releases/tag/0.1.0-preview) | [Documentation](https://github.com/AzureAD/microsoft-identity-web/wiki) | First preview NuGet package.
 
 For previous, or intermediate releases, see [releases](https://github.com/AzureAD/microsoft-identity-web/releases). See also [Semantic versioning - API change management](Semantic-versioning-and-API-management) to understand changes in Microsoft Identity Web public API, and [Microsoft Identity Web Release Cadence](Release-Cadence) to understand when Microsoft Identity Web is released.
 
