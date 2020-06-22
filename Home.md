@@ -21,11 +21,11 @@ This library is for specific usage with:
 
 See [Why use Microsoft.Identity.Web?](Microsoft-Identity-Web-basics) ?
 
-### Microsoft.Identity.Web NuGet package
+#### Microsoft.Identity.Web NuGet package
 
 Microsoft.Identity.Web is available as a NuGet package ([Microsoft.Identity.Web](https://www.nuget.org/packages?q=microsoft.identity.web)) for .NET Core 3.1 and .NET 5.0 (preview). Web apps can also use the ([Microsoft.Identity.Web.UI](https://www.nuget.org/packages?q=microsoft.identity.web.ui)) NuGet package
 
-### ASP .NET Core Web app and Web API project templates
+#### ASP .NET Core Web app and Web API project templates
 
 You can create new web apps and web APIs using the Microsoft identity platform (formerly Azure AD v2.0) or Azure AD B2C, and leveraging Microsoft.Identity.Web. For this:
 - [Build and install](https://github.com/AzureAD/microsoft-identity-web/wiki/build-and-test#package-the-project-templates) the Nuget package containing these project templates.
