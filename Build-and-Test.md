@@ -60,3 +60,20 @@ If you only want to generate these:
 cd ProjectTemplates
 dotnet pack
 ```
+
+Optionally install the project templates:
+
+```Shell
+cd ProjectTemplates\bin\debug
+dotnet new -i Microsoft.Identity.Web.ProjectTemplates.0.x.y.nupkg
+
+```
+
+If you want to uninstall them:
+
+```Shell
+cd ProjectTemplates\bin\debug
+dotnet new -u Microsoft.Identity.Web.ProjectTemplates
+```
+
+Note the subtlety: to uninstall the project templates, you don't provide the full name of the file, but only the name without the version and the extension
