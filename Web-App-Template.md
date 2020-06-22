@@ -2,8 +2,7 @@
 
 ```Shell
 cd ProjectTemplates
-msbuild /t:restore
-msbuild /t:pack
+dotnet pack
 ```
 ## Install the templates in dotnet core
 ```Shell
@@ -20,7 +19,6 @@ Web MVC app (Microsoft identity platform, Single Org)
 mkdir mvcwebapp
 cd mvcwebapp
 dotnet new mvc2 --auth SingleOrg
-msbuild
 ```
 
 Web MVC app (Microsoft identity platform, Multiple Orgs)
@@ -29,7 +27,6 @@ Web MVC app (Microsoft identity platform, Multiple Orgs)
 mkdir mvcwebapp-multi-org
 cd mvcwebapp-multi-org
 dotnet new mvc2 --auth MultiOrg
-msbuild
 ```
 
 Web MVC app (Azure AD B2C)
@@ -38,7 +35,6 @@ Web MVC app (Azure AD B2C)
 mkdir mvcwebapp-b2c
 cd mvcwebapp-b2c
 dotnet new mvc2 --auth  IndividualB2C
-msbuild
 ```
 
 ## Use the Web app Razor template
@@ -49,7 +45,6 @@ Razor Web app (Microsoft identity platform, Single Org)
 mkdir webapp
 cd webapp
 dotnet new webapp2 --auth SingleOrg
-msbuild
 ```
 
 Razor Web app (Microsoft identity platform, Multiple Orgs)"
@@ -58,7 +53,6 @@ Razor Web app (Microsoft identity platform, Multiple Orgs)"
 mkdir webapp-multi-org
 cd webapp-multi-org
 dotnet new webapp2 --auth MultiOrg
-msbuild
 ```
 
 Razor Web app Azure AD B2C
@@ -67,7 +61,6 @@ Razor Web app Azure AD B2C
 mkdir webapp-b2c
 cd webapp-b2c
 dotnet new webapp2 --auth  IndividualB2C
-msbuild
 ```
 
 ### Example of a fully configured B2C Razor Web app
