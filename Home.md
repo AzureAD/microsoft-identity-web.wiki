@@ -28,7 +28,7 @@ Microsoft.Identity.Web is available as a NuGet package ([Microsoft.Identity.Web]
 ### ASP .NET Core Web app and Web API project templates
 
 You can create new web apps and web APIs using the Microsoft identity platform (formerly Azure AD v2.0) or Azure AD B2C, and leveraging Microsoft.Identity.Web. For this:
-- build and install the Nuget package containing these project templates
+- [Build and install](https://github.com/AzureAD/microsoft-identity-web/wiki/build-and-test#package-the-project-templates) the Nuget package containing these project templates.
 - use the following `dotnet new` commands.
 
 Audience: users to sign-in:
