@@ -1,19 +1,23 @@
 ## Build
 
-1. Navigate to the [main page for Microsoft Identity Web](https://github.com/AzureAD/microsoft-identity-web).
-1. From the GitHub UI, click clone or download, and go to a dev command line and run 
+## Clone the repo
+1. Navigate to the main page for the [Microsoft Identity Web](https://github.com/AzureAD/microsoft-identity-web) repo.
+1. From the GitHub UI, click clone or download, 
+1. Alternatively open a dev command line and run:
 
    ```Shell
    git clone https://github.com/AzureAD/microsoft-identity-web.git
    ```
 
- the project into a local folder.
+ the project is cloned into into a local folder.
 
-1. Open and build in Visual Studio 2019 
-1. Alternatively, build a dev command line with 
+## Build it
+
+1. Open **Microsoft.Identity.Web.sln** and build it in Visual Studio 2019 
+1. Alternatively, open a dev command line and built with
 
    ```Shell
-   dotnet build MicrosoftIdentityWeb.sln
+   dotnet build Microsoft.Identity.Web.sln
    ```
 
    or just 
@@ -24,7 +28,7 @@
 
 ## Run tests
 
-You won't be able to run the Integration test because they require access to a Microsoft KeyVault which is locked down. These tests run daily as part of our Azure DevOps pipelines.
+You won't be able to run the Integration test because they require access to a Microsoft Key Vault which is locked down. These tests run daily as part of our Azure DevOps pipelines.
 
 To run the unit tests from the assembly **Microsoft.Identity.Web.Test**. For this:
 
@@ -35,7 +39,7 @@ dotnet test
 
 ## Package Microsoft.Identity.Web
 
-From VS or from the command line. If you wish to control the versioning, use the `p:ClientSemVer` property
+From Visual Studio or from the command line. If you wish to control the versioning, use the `p:ClientSemVer` property
 
 ```Shell
 dotnet pack -p:ClientSemVer=0.1.7-preview
@@ -77,3 +81,9 @@ dotnet new -u Microsoft.Identity.Web.ProjectTemplates
 ```
 
 Note the subtlety: to uninstall the project templates, you don't provide the full name of the file, but only the name without the version and the extension
+
+## Troubleshooting
+
+For the moment, Microsoft.Identity.Web leverages a preview version of .NET 5.0. To build in Visual Studio, you will need to enable Visual Studio to use preview SDKs. For this go to **Tools | Options | Environment| Preview features | Use previews of the .NET Core SDK (requires restart)**, and restart Visual Studio.
+
+![image](https://user-images.githubusercontent.com/13203188/84913685-140d2480-b0bb-11ea-836c-ef6c547e381e.png)
