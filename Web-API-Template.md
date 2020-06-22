@@ -6,8 +6,7 @@ The following animated image shows how you can build the NuGet package containin
 
 ```Shell
 cd ProjectTemplates
-msbuild /t:restore
-msbuild /t:pack
+dotnet pack
 ```
 
 ## Installing the templates
@@ -26,8 +25,6 @@ Microsoft identity platform Web API
 mkdir webapi
 cd webapi
 dotnet new webapi2 --auth SingleOrg
-msbuild
-cd ..
 ```
 
 AzureAD B2C B2C
@@ -36,8 +33,6 @@ AzureAD B2C B2C
 mkdir webapi-b2c
 cd webapi-b2c
 dotnet new webapi2 --auth IndividualB2C
-msbuild
-cd ..
 ```
 
 ## (optional) Uninstall the project templates
