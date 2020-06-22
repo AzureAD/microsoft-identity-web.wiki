@@ -82,7 +82,7 @@ dotnet new -u Microsoft.Identity.Web.ProjectTemplates
 
 Note the subtlety: to uninstall the project templates, you don't provide the full name of the file, but only the name without the version and the extension
 
-## Troubleshooting
+## Troubleshooting building with Visual Studio
 
 For the moment, Microsoft.Identity.Web leverages a preview version of .NET 5.0. To build in Visual Studio, you will need to enable Visual Studio to use preview SDKs. For this go to **Tools | Options | Environment| Preview features | Use previews of the .NET Core SDK (requires restart)**, and restart Visual Studio.
 
