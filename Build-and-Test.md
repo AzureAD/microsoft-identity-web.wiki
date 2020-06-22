@@ -69,7 +69,7 @@ dotnet new -i Microsoft.Identity.Web.ProjectTemplates.0.x.y.nupkg
 
 ```
 
-If you want to uninstall them:
+If, later, you want to uninstall them:
 
 ```Shell
 cd ProjectTemplates\bin\debug
