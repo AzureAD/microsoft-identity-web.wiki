@@ -13,7 +13,8 @@
 
 ## Build it
 
-1. Open **Microsoft.Identity.Web.sln** and build it in Visual Studio 2019 
+1. Open **Microsoft.Identity.Web.sln** and build it in Visual Studio 2019. Note the [Troubleshooting building in Visual Studio](#troubleshooting-building-with-visual-studio) section below
+
 1. Alternatively, open a dev command line and built with
 
    ```Shell
