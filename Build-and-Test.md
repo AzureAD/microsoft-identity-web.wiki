@@ -1,4 +1,4 @@
-## Build and Test
+## Build
 
 1. Navigate to the [main page for Microsoft Identity Web](https://github.com/AzureAD/microsoft-identity-web).
 1. From the GitHub UI, click clone or download, and go to a dev command line and run 
