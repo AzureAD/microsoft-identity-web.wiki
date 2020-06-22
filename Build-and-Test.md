@@ -26,7 +26,7 @@
    dotnet build
    ```
 
-## Run tests
+## Run unit tests
 
 You won't be able to run the Integration test because they require access to a Microsoft Key Vault which is locked down. These tests run daily as part of our Azure DevOps pipelines.
 
