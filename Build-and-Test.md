@@ -1,6 +1,6 @@
-## Build
+## Build and tests
 
-## Clone the repo
+### Clone the repo
 1. Navigate to the main page for the [Microsoft Identity Web](https://github.com/AzureAD/microsoft-identity-web) repo.
 1. From the GitHub UI, click clone or download, 
 1. Alternatively open a dev command line and run:
@@ -11,7 +11,7 @@
 
  the project is cloned into into a local folder.
 
-## Build it
+### Build it
 
 1. Open **Microsoft.Identity.Web.sln** and build it in Visual Studio 2019. Note the [Troubleshooting building in Visual Studio](#troubleshooting-building-with-visual-studio) section below
 
@@ -27,7 +27,7 @@
    dotnet build
    ```
 
-## Run unit tests
+### Run unit tests
 
 You won't be able to run the Integration test because they require access to a Microsoft Key Vault which is locked down. These tests run daily as part of our Azure DevOps pipelines.
 
@@ -66,7 +66,7 @@ cd ProjectTemplates
 dotnet pack
 ```
 
-Optionally install the project templates:
+Optionally install the project templates on your machine
 
 ```Shell
 cd ProjectTemplates\bin\debug
