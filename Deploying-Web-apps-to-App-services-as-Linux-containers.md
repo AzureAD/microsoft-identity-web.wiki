@@ -6,8 +6,8 @@ However, when you deploy Web apps to App services as Linux containers, your appl
 
 This means that when a user browse to the web app, and you will be redirected to login.microsoftonline.com as expected, but with redirect_uri=`http://<your app service name>.azurewebsites.net/signin-oidc` instead of redirect_uri=`https://<your app service name>.azurewebsites.net/signin-oidc`
 
-In order to get the right result, you will need to set two properties in the appsettings.json to the redirect URI which was registered for your app (the https:// redirect URI):
+In order to get the right result, the guidance from the ASP.NET Core team for working with proxies is in [host-and-deploy/proxy-load-balancer](https://docs.microsoft.com/en-us/aspnet/core/host-and-deploy/proxy-load-balancer). You should address the issue centrally by using UseForwardedHeaders to fix up the request fields like scheme.
 
-- "redirectUri" : "https://<your app service name>.azurewebsites.net/signin-oidc" 
-- "PostLogoutRedirectUri" : "https://<your app service name>.azurewebsites.net/signout-oidc"
+The container scenario should have been addressed by default in .NET Core 3.0 [forwarded-headers-middleware-updates-in-net-core-3-0-preview-6](https://devblogs.microsoft.com/aspnet/forwarded-headers-middleware-updates-in-net-core-3-0-preview-6)
 
+If there are issues with this for you, please contact the ASP .NET Core team<https://github.com/dotnet/aspnetcore>, as they will be the right team to assist with this.
