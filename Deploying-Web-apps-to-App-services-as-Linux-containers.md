@@ -1,10 +1,13 @@
 # Deploying Web apps to App services as Linux containers
 
+## What is the issue?
 Normally Microsoft.Identity.Web computes the redirect URI automatically depending on the deployed URL
 
 However, when you deploy Web apps to App services as Linux containers, your application will be called by App Services on an http address, whereas its registered redirect URI in the app registration will be https.
 
 This means that when a user browse to the web app, and you will be redirected to login.microsoftonline.com as expected, but with redirect_uri=`http://<your app service name>.azurewebsites.net/signin-oidc` instead of redirect_uri=`https://<your app service name>.azurewebsites.net/signin-oidc`
+
+## How to fix it?
 
 In order to get the right result, the guidance from the ASP.NET Core team for working with proxies is in [Configure ASP.NET Core to work with proxy servers and load balancers](https://docs.microsoft.com/en-us/aspnet/core/host-and-deploy/proxy-load-balancer). You should address the issue centrally by using UseForwardedHeaders to fix up the request fields like scheme.
 
