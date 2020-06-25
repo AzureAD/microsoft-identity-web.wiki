@@ -10,4 +10,4 @@ In order to get the right result, the guidance from the ASP.NET Core team for wo
 
 The container scenario should have been addressed by default in .NET Core 3.0 [forwarded-headers-middleware-updates-in-net-core-3-0-preview-6](https://devblogs.microsoft.com/aspnet/forwarded-headers-middleware-updates-in-net-core-3-0-preview-6)
 
-If there are issues with this for you, please contact the ASP .NET Core team<https://github.com/dotnet/aspnetcore>, as they will be the right team to assist with this.
+If there are issues with this for you, please contact the ASP .NET Core team <https://github.com/dotnet/aspnetcore>, as they will be the right team to assist with this.
