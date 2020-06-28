@@ -36,3 +36,12 @@ services.AddDistributedSqlServerCache(options =>
  options.TableName = "TestCache";
 });
 ```
+
+## Session token cache
+
+To use the session token cache, you'll need, in Startup.cs, to:
+- in the `ConfigureServices(IServiceCollection services)` method:
+  - add a `using Microsoft.Identity.Web.TokenCacheProviders.Session;` statement
+  - use the `services.AddSessionTokenCaches();` after `.AddMicrosoftWebAppCallsWebApi(Configuration);`
+- in the `Configure(IApplicationBuilder app, IWebHostEnvironment env)`:
+  - insert `app.UseSession();` before `app.UseAuthentication();`
