@@ -8,7 +8,7 @@ dotnet pack
 ```Shell
 cd bin
 cd Debug
-dotnet new -i Microsoft.Identity.Web.ProjectTemplates.0.1.0.nupkg
+dotnet new -i Microsoft.Identity.Web.ProjectTemplates.0.2.0.nupkg
 ```
 
 ## Use the Web app MVC template
@@ -36,6 +36,23 @@ mkdir mvcwebapp-b2c
 cd mvcwebapp-b2c
 dotnet new mvc2 --auth  IndividualB2C
 ```
+
+Web MVC app calling Microsoft Graph
+
+```Shell
+mkdir mvcwebapp-graph
+cd mvcwebapp-graph
+dotnet new mvc2 --auth  SingleOrg --calls-graph
+```
+
+Web MVC app calling a web API
+
+```Shell
+mkdir mvcwebapp-calls-api
+cd mvcwebapp-calls-api
+dotnet new mvc2 --auth  SingleOrg --called-api-url "https://localhost:12345" --called-api-scopes "api://{someguid}/access_as_user"
+```
+
 
 ## Use the Web app Razor template
 
