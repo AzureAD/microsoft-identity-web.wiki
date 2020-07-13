@@ -1,37 +1,38 @@
 ### Getting started with Microsoft Identity Web
 - [Home](https://github.com/AzureAD/microsoft-identity-web/wiki)
 - [Why use Microsoft Identity Web?](Microsoft-Identity-Web-basics)
-- [Web Apps](web-apps)
+- [Web apps](web-apps)
 - [Web APIs](web-apis)
-- [Token Cache Serialization](token-cache-serialization)
+- [Token cache serialization](token-cache-serialization)
 
 #### Web Apps
-- [Web Apps](web-apps)
-- [Web App Samples](web-app-samples)
-- [Web APP Template](web-app-template)
-- [Web APP troubleshooting](web-app-troubleshooting)
-- [Deploy to App Services Linux containers, or with proxys](Deploying-Web-apps-to-App-services-as-Linux-containers)
+- [Web apps](web-apps)
+- [Web app samples](web-app-samples)
+- [Web app template](web-app-template)
+- [Web app troubleshooting](web-app-troubleshooting)
+- [Deploy to App Services Linux containers or with proxies](Deploying-Web-apps-to-App-services-as-Linux-containers)
 
 #### Web APIs / daemon apps
 - [Web APIs](web-apis)
-- [Web API Samples](web-api-samples)
-- [Web API Template](web-api-template)
+- [Web API samples](web-api-samples)
+- [Web API template](web-api-template)
 - [Web API troubleshooting](web-api-troubleshooting)
 
 ### Advanced topics
 - [Customization](customization)
-- [Utility Classes](utility-classes)
+- [Utility classes](utility-classes)
 - [Using certificates](Using-certificates)
+- [SameSite cookies](SameSite-Cookies)
 
 ### News
-- [Microsoft.Identity.Web 0.2.0](Migrating-from-0.1.x-to-0.2.x) and how to migrate from 0.1.x
+- [Microsoft Identity Web 0.1.x to 0.2.x migration](Migrating-from-0.1.x-to-0.2.x)
 
 ### Contribute
 - [Overview](Contributing-Overview)
-  - [Build & test](build-and-test)
-- [Submit Bugs and Feature Requests](Submit-bugs-and-feature-requests)
+  - [Build and test](build-and-test)
+- [Submit bugs and feature requests](Submit-bugs-and-feature-requests)
 
 ### Other resources
-[reference documentation](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.web?view=azure-dotnet-preview)
+[Reference documentation](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.web?view=azure-dotnet-preview)
 
-[Related MSAL.NET Documentation](Related-MSAL-.NET-Documentation)
+[Related MSAL.NET documentation](Related-MSAL-.NET-Documentation)
