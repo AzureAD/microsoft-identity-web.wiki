@@ -162,8 +162,11 @@ Now, `AddMicrosoftWebApp` taking the delegates to initialize
 `MicrosoftIdentityOptions`. It also has an optional delegate
 to initialize `CookieAuthenticationOptions`.
 
+```CSharp
 service.AddMicrosoftWebApp(
 options => { configureMicrosoftIdentityOptions(options)});
+```
+
 </td>
 </tr>
 </table>
