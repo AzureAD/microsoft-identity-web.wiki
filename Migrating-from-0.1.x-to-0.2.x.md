@@ -146,13 +146,13 @@ services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 You'll probably not be affected by the following changes unless you tried to develop your own token cache serialization:
 
 - `IMsalTokenCacheProvider.ClearAsync()` method now takes a `homeAccountId` parameter. Also the token cache for each account is now removed from the token cache serialization storage when there are no token in the cache. This will help you saving in costs for Azure storage, SQL database etc ...
-- `MsalAbstractTokenCacheProvider`'s implementation has changed because MSAL.NET now proproses the name of the cache key for the token cache, which is the best adapted to each situation (sign-in and call an API, with the Authorization code flow, Web API calling a web API with the on behalf of flow, or application calling another application on its own behalf, with the on-behalf of flow.
+- `MsalAbstractTokenCacheProvider`'s implementation has changed because MSAL.NET now proposes the name of the cache key for the token cache, which is the best adapted to each situation (sign-in and call an API, with the Authorization code flow, Web API calling a web API with the on behalf of flow, or application calling another application on its own behalf, with the on-behalf of flow.
 
 ## Changes
 
-### .NET 5.0
+### Microsoft.Identity.Web supports .NET 5.0
 
-Microsoft.Identity.Web now supports .NET 5.0 in addition to .NET 3.1. The templates were also updated
+Microsoft.Identity.Web now supports .NET 5.0 in addition to .NET Core 3.1. The templates were also updated and generate multi-targeted project, but you can always choose a platform only by removing the target you don't want. See the [TargetFrameworks](https://github.com/AzureAD/microsoft-identity-web/blob/2f133d17230bf753acbd7b70ceb5a0a3378adaba/ProjectTemplates/templates/RazorPagesWeb-CSharp/Company.WebApplication1.csproj#L3)
 
 ### New features of the Web app and Web APIs project templates
 
