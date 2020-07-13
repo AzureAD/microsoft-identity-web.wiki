@@ -1,6 +1,6 @@
 If you want to customize the `OpenIdConnectOption` or `JwtBearerOption` but still want to benefit from the implementation provided by Microsoft.Identity.Web, you can do so in your `Startup.cs` file:
 
-Let's take, for example, the `AddMicrosoftWebApi` method (`AddProtectedWebApi` in Microsoft.Identity.Web 0.1.x). In it, you'll see this event set up:
+Let's take, for example, the `AddMicrosoftWebApi` or `AddMicrosoftWebApiAuthentication` methods (used to be `AddProtectedWebApi` in Microsoft.Identity.Web 0.1.x). In it, you'll see this event set up:
 
 ```csharp
 options.Events.OnTokenValidated = async context =>
