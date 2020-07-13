@@ -10,7 +10,11 @@ Therefore Microsoft.Identity.Web 0.2.0 is considered as a new (preview) major ve
 
 ## Breaking changes
 
-The extension methods were renamed:
+`IServiceCollection` and `AuthenticationBuilder` extension methods were renamed but we provided migration aid. For instance when we migrated the Web API tutorial, we just updated the NuGet package from 0.1.5 to 0.2.0, and got a warning that `AddProtectedWebApi` was obsolete, and guiding you to which method to use (this document). Note that the obsolete attributes don't provoke errors, but you should migrate as soon as you can, because we'd remove the original methods for GA (1.0.0)
+
+![image](https://user-images.githubusercontent.com/13203188/87329890-058a1f80-c538-11ea-9a2a-2726d722c27a.png)
+
+Here are the methods that were renamed
 
 <table>
 <tr>
