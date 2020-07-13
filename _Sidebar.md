@@ -5,7 +5,7 @@
 - [Web APIs](web-apis)
 - [Token cache serialization](token-cache-serialization)
 
-#### Web Apps
+#### Web apps
 - [Web apps](web-apps)
 - [Web app samples](web-app-samples)
 - [Web app template](web-app-template)
