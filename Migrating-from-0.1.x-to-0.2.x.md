@@ -102,7 +102,8 @@ services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 
 ```CSharp
 services.AddProtectedWebApi(Configuration)
-        .AddProtectedApiCallsWebApis(Configuration);
+        .AddProtectedApiCallsWebApis(Configuration)
+        .AddInMemoryTokenCaches();
 ```
 
 </td>
@@ -110,7 +111,8 @@ services.AddProtectedWebApi(Configuration)
 
 ```CSharp
 services.AddMicrosoftWebApiAuthentication(Configuration)
-        .AddMicrosoftWebApiCallsWebApi(Configuration);
+        .AddMicrosoftWebApiCallsWebApi(Configuration)
+        .AddInMemoryTokenCaches();
 ```
 
 or
@@ -118,7 +120,8 @@ or
 ```CSharp
 services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         .AddMicrosoftWebApi(Configuration)
-        .AddMicrosoftWebApiCallsWebApi(Configuration);
+        .AddMicrosoftWebApiCallsWebApi(Configuration)
+        .AddInMemoryTokenCaches();
 ```
 
 </td>
