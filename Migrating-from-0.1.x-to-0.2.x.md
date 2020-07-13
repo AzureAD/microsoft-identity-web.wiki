@@ -150,6 +150,20 @@ You'll probably not be affected by the following changes unless you tried to dev
 
 ## Changes
 
+### Role validation in Web APIs called by daemon
+
+Web APIs can now validate application roles in controllers by calling `ValidateAppRole(this HttpContext context, params string[] acceptedRoles)`:
+
+```CSharp
+
+{
+ HttpContext.ValidateAppRole(new string[] {"access_as_application" });
+}
+```
+
+
+
+
 ### Microsoft.Identity.Web supports .NET 5.0
 
 Microsoft.Identity.Web now supports .NET 5.0 in addition to .NET Core 3.1. The templates were also updated and generate multi-targeted project, but you can always choose a platform only by removing the target you don't want. See the [TargetFrameworks](https://github.com/AzureAD/microsoft-identity-web/blob/2f133d17230bf753acbd7b70ceb5a0a3378adaba/ProjectTemplates/templates/RazorPagesWeb-CSharp/Company.WebApplication1.csproj#L3)
