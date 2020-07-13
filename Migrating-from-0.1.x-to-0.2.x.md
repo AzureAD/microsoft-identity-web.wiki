@@ -194,7 +194,7 @@ You'll probably not be affected by the following changes unless you tried to dev
 - `IMsalTokenCacheProvider.ClearAsync()` method now takes a `homeAccountId` parameter. Also the token cache for each account is now removed from the token cache serialization storage when there are no token in the cache. This will help you saving in costs for Azure storage, SQL database etc ...
 - `MsalAbstractTokenCacheProvider`'s implementation has changed because MSAL.NET now proposes the name of the cache key for the token cache, which is the best adapted to each situation (sign-in and call an API, with the Authorization code flow, Web API calling a web API with the on behalf of flow, or application calling another application on its own behalf, with the on-behalf of flow.
 
-## Changes
+## Improvements
 
 ### Role validation in Web APIs called by daemon
 
