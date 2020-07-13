@@ -1,8 +1,11 @@
+**Important**
 This page is for Microsoft.Identity.Web 0.2.x. For previous versions of the API, see [Migrating from Microsoft Identity Web 0.1.x to Microsoft Identity Web 2.x](Migrating-from-0.1.x-to-0.2.x)
+
+## Why to use Microsoft.Identity.Web in web apps?
 
 Currently, ASP.NET Core web app templates (`dot net new mvc -auth`) create web apps that sign in users with the Azure AD v1.0 endpoint, allowing users to sign in with their organizational accounts (also called *Work or school accounts*).
 
-This library adds `ServiceCollection` extension methods for use in the ASP.NET Core web app **Startup.cs** file. These extension methods enable the web app to sign in users with the Microsoft identity platform and, optionally, enable the web app to call APIs on behalf of the signed-in user.
+This library adds `ServiceCollection` and `AuthenticationBuilder` extension methods for use in the ASP.NET Core web app **Startup.cs** file. These extension methods enable the web app to sign in users with the Microsoft identity platform and, optionally, enable the web app to call APIs on behalf of the signed-in user.
 
 ### Web apps that sign in users - Startup.cs
 
