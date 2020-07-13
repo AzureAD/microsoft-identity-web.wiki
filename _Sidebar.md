@@ -4,7 +4,6 @@
 - [Web Apps](web-apps)
 - [Web APIs](web-apis)
 - [Token Cache Serialization](token-cache-serialization)
-- [Migrate from Microsoft.Identity.Web 0.1.x to Microsoft.Identity.Web 0.2.0](Migrating-from-0.1.x-to-0.2.x)
 
 #### Web Apps
 - [Web Apps](web-apps)
@@ -25,6 +24,7 @@
 - [Using certificates](Using-certificates)
 
 ### News
+- [Microsoft.Identity.Web 0.2.0](Migrating-from-0.1.x-to-0.2.x) and how to migrate from 0.1.x
 
 ### Contribute
 - [Overview](Contributing-Overview)
