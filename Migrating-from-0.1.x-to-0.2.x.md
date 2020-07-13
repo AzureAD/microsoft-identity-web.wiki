@@ -158,7 +158,8 @@ options => { configureMicrosoftIdentityOptions(options)});
 </td>
 
 <td>
-Now, `AddMicrosoftWebApp` taking the delegates to initialize
+
+Now, `AddMicrosoftWebApp` takes the delegates to initialize
 `MicrosoftIdentityOptions`. It also has an optional delegate
 to initialize `CookieAuthenticationOptions`.
 
