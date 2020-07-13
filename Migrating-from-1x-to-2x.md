@@ -1,1 +1,0 @@
-# Migrating from Microsoft identity web 1.x to Microsoft identity web 2.x 
