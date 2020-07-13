@@ -55,7 +55,7 @@ services.AddWebAppCallsProtectedWebApi(Configuration)
 ```CSharp
 services.AddMicrosoftWebAppAuthentication(Configuration)
         .AddMicrosoftWebAppCallsWebApi(Configuration,
-                                       new string[] { Constants.ScopeUserRead })
+               new string[] { Constants.ScopeUserRead })
         .AddInMemoryTokenCaches();
 ```
 
@@ -65,15 +65,64 @@ or
 services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
         .AddMicrosoftWebApp(Configuration)
         .AddMicrosoftWebAppCallsWebApi(Configuration, 
-                                       new string[] { Constants.ScopeUserRead })
+               new string[] { Constants.ScopeUserRead })
         .AddInMemoryTokenCaches();
 ```
 
 </td>
 </tr>
 
+<tr>
+<td>
+
+```CSharp
+services.AddProtectedWebApi(Configuration);
+```
+
+</td>
+<td>
+
+```CSharp
+services.AddMicrosoftWebApiAuthentication(Configuration);
+```
+
+or
+
+```CSharp
+services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+        .AddMicrosoftWebApi(Configuration);
+```
+
+</td>
+</tr>
 
 
+<tr>
+<td>
+
+```CSharp
+services.AddProtectedWebApi(Configuration)
+        .AddProtectedApiCallsWebApis(Configuration);
+```
+
+</td>
+<td>
+
+```CSharp
+services.AddMicrosoftWebApiAuthentication(Configuration)
+        .AddMicrosoftWebApiCallsWebApi(Configuration);
+```
+
+or
+
+```CSharp
+services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+        .AddMicrosoftWebApi(Configuration)
+        .AddMicrosoftWebApiCallsWebApi(Configuration);
+```
+
+</td>
+</tr>
 </table>
 
 
