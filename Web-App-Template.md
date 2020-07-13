@@ -80,6 +80,24 @@ cd webapp-b2c
 dotnet new webapp2 --auth  IndividualB2C
 ```
 
+
+Web Blazor app calling Microsoft Graph
+
+```Shell
+mkdir webapp-graph
+cd webapp-graph
+dotnet new webapp2 --auth  SingleOrg --calls-graph
+```
+
+Web Blazor app calling a web API
+
+```Shell
+mkdir webapp-calls-api
+cd webapp-calls-api
+dotnet new webapp2--auth  SingleOrg --called-api-url "https://localhost:12345" --called-api-scopes "api://{someguid}/access_as_user"
+```
+
+
 ### Example of a fully configured B2C Razor Web app
 
 1. Create the app
