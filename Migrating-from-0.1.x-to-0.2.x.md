@@ -12,6 +12,8 @@ Therefore Microsoft.Identity.Web 0.2.0 is considered as a new (preview) major ve
 
 - MicrosoftIdentityOptions does no longer have the following properties: `ForceHttpsRedirectUris`, `PostLogoutRedirectUri`, `RedirectUri`, `SingletonTokenAcquisition`. The first three properties were used in the case of deployment to Linux containers. The ASP.NET Core team made us aware that this was only solving the problem partially and that there was a dedicated way to solve this problem. We've updated the [Deploying Web apps to App services as Linux containers](Deploying-Web-apps-to-App-services-as-Linux-containers) article with all the details. The last property was used to have the `ITokenAcquisition` service as a singleton in the case calling Microsoft Graph with the MIcrosoft Graph SDK. This is no longer necessary as the templates were changed to request a singleton without requiring you to specify it. See [AddMicrosoftGraph](https://github.com/AzureAD/microsoft-identity-web/blob/2f133d17230bf753acbd7b70ceb5a0a3378adaba/ProjectTemplates/templates/RazorPagesWeb-CSharp/Services/MicrosoftGraphServiceExtensions.cs#L27)
 
+- `MsalMemoryTokenCacheOptions.SlidingExpiration` was renamed to `MsalMemoryTokenCacheOptions.AbsoluteExpirationRelativeToNow`
+
 You'll probably not be affected by the following changes unless you tried to develop your own token cache serialization:
 
 - `IMsalTokenCacheProvider` no longer supports a `ClearAsync()` method, as it's not longer needed by MIcrosoft.Identity.Web: the token cache for each account are now removed from the token cache serialization when there are no token, which will help you saving in costs for Azure storage, SQL database etc ...
