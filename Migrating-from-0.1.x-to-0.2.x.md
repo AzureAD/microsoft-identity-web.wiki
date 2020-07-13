@@ -54,7 +54,8 @@ services.AddWebAppCallsProtectedWebApi(Configuration)
 
 ```CSharp
 services.AddMicrosoftWebAppAuthentication(Configuration)
-        .AddMicrosoftWebAppCallsWebApi(Configuration, new string[] { Constants.ScopeUserRead })
+        .AddMicrosoftWebAppCallsWebApi(Configuration,
+                                       new string[] { Constants.ScopeUserRead })
         .AddInMemoryTokenCaches();
 ```
 
@@ -63,7 +64,8 @@ or
 ```CSharp
 services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
         .AddMicrosoftWebApp(Configuration)
-        .AddMicrosoftWebAppCallsWebApi(Configuration, new string[] { Constants.ScopeUserRead })
+        .AddMicrosoftWebAppCallsWebApi(Configuration, 
+                                       new string[] { Constants.ScopeUserRead })
         .AddInMemoryTokenCaches();
 ```
 
