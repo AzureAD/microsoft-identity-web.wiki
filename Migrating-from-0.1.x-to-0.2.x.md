@@ -175,7 +175,7 @@ service.AddAuthentication()
 </table>
 
 
-- `ITokenAcquisition.ReplyForbiddenWithWwwAuthenticateHeader` was renamed to `ITokenAcquisition.ReplyForbiddenWithWwwAuthenticateHeaderAsync` as this is an async method. This method is used in Web APIs when they receive from Azure AD an MsalUiRequiredException, so that they can propagate the required information to their client (usually the client needs to prompt the user to re-sign-in or consent for more scopes)
+- `ITokenAcquisition.ReplyForbiddenWithWwwAuthenticateHeader` was renamed to `ITokenAcquisition.ReplyForbiddenWithWwwAuthenticateHeaderAsync` as this is an async method. This method is used in Web APIs when they receive from Azure AD an `MsalUiRequiredException`, so that they can propagate the required information to their client (usually the client needs to prompt the user to re-sign-in or consent for more scopes)
 
   ```CSharp
   catch (MsalUiRequiredException ex)
@@ -185,7 +185,7 @@ service.AddAuthentication()
   }
   ```
 
-- MicrosoftIdentityOptions does no longer have the following properties: `ForceHttpsRedirectUris`, `PostLogoutRedirectUri`, `RedirectUri`, `SingletonTokenAcquisition`. The first three properties were used in the case of deployment to Linux containers. The ASP.NET Core team made us aware that this was only solving the problem partially and that there was a dedicated way to solve this problem. We've updated the [Deploying Web apps to App services as Linux containers](Deploying-Web-apps-to-App-services-as-Linux-containers) article with all the details. The last property was used to have the `ITokenAcquisition` service as a singleton in the case calling Microsoft Graph with the MIcrosoft Graph SDK. This is no longer necessary as the templates were changed to request a singleton without requiring you to specify it. See [AddMicrosoftGraph](https://github.com/AzureAD/microsoft-identity-web/blob/2f133d17230bf753acbd7b70ceb5a0a3378adaba/ProjectTemplates/templates/RazorPagesWeb-CSharp/Services/MicrosoftGraphServiceExtensions.cs#L27)
+- `MicrosoftIdentityOptions` does no longer have the following properties: `ForceHttpsRedirectUris`, `PostLogoutRedirectUri`, `RedirectUri`, `SingletonTokenAcquisition`. The first three properties were used in the case of deployment to Linux containers. The ASP.NET Core team made us aware that this was only solving the problem partially and that there was a dedicated way to solve this problem. We've updated the [Deploying Web apps to App services as Linux containers](Deploying-Web-apps-to-App-services-as-Linux-containers) article with all the details. The last property was used to have the `ITokenAcquisition` service as a singleton in the case calling Microsoft Graph with the Microsoft Graph SDK. This is no longer necessary as the templates were changed to request a singleton without requiring you to specify it. See [AddMicrosoftGraph](https://github.com/AzureAD/microsoft-identity-web/blob/2f133d17230bf753acbd7b70ceb5a0a3378adaba/ProjectTemplates/templates/RazorPagesWeb-CSharp/Services/MicrosoftGraphServiceExtensions.cs#L27)
 
 - `MsalMemoryTokenCacheOptions.SlidingExpiration` was renamed to `MsalMemoryTokenCacheOptions.AbsoluteExpirationRelativeToNow` in order to align with the `MemoryTokenCache` options.
 
@@ -207,16 +207,13 @@ Web APIs can now validate application roles in controllers by calling `ValidateA
 }
 ```
 
-
-
-
-### Microsoft.Identity.Web supports .NET 5.0
+### Microsoft.Identity.Web now supports .NET 5.0
 
 Microsoft.Identity.Web now supports .NET 5.0 in addition to .NET Core 3.1. The templates were also updated and generate multi-targeted project, but you can always choose a platform only by removing the target you don't want. See the [TargetFrameworks](https://github.com/AzureAD/microsoft-identity-web/blob/2f133d17230bf753acbd7b70ceb5a0a3378adaba/ProjectTemplates/templates/RazorPagesWeb-CSharp/Company.WebApplication1.csproj#L3)
 
-### New features of the Web app and Web APIs project templates
+### Web app and web APIs project templates now generate code to call downstream web APIs
 
-the Web app and Web APIs project templates now support additional options to generate web apps and web api that call Microsoft Graph or another API:
+The Web app and Web APIs project templates now support additional options to generate web apps and web api that call Microsoft Graph or another API:
 
 #### To call Microsoft Graph
 
