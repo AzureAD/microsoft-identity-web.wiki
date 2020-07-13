@@ -134,6 +134,40 @@ services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 </tr>
 </table>
 
+The following APIs were renamed, but also their signature changed
+
+<table>
+<tr>
+<td>0.1.x</td>
+<td>0.2.x</td>
+</tr>
+<tr>
+<td>
+
+One of the `AddSignIn` method was taking delegates to initialize
+`OpenIdConnectOptions` and `MicrosoftIdentityOptions`, however this
+did not make a lot of sense since `MicrosoftIdentityOptions` inherits
+from `OpenIdConnectOptions`.
+
+```CSharp
+service.AddSignIn(
+options => { configureOpenIdConnectOptions(options)},
+options => { configureMicrosoftIdentityOptions(options)});
+```
+
+</td>
+
+<td>
+Now, `AddMicrosoftWebApp` taking the delegates to initialize
+`MicrosoftIdentityOptions`. It also has an optional delegate
+to initialize `CookieAuthenticationOptions`.
+
+service.AddMicrosoftWebApp(
+options => { configureMicrosoftIdentityOptions(options)});
+</td>
+</tr>
+</table>
+
 
 - `ITokenAcquisition.ReplyForbiddenWithWwwAuthenticateHeader` was renamed to `ITokenAcquisition.ReplyForbiddenWithWwwAuthenticateHeaderAsync` as this is an async method. This method is used in Web APIs when they receive from Azure AD an MsalUiRequiredException, so that they can propagate the required information to their client (usually the client needs to prompt the user to re-sign-in or consent for more scopes)
 
