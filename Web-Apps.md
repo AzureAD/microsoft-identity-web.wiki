@@ -62,7 +62,7 @@ public class Startup
   public void ConfigureServices(IServiceCollection services)
   {
    ...
-      services.AddSignIn(Configuration);
+      services.AddMicrosoftWebAppAuthentication(Configuration);
    ...
   }
   ...
@@ -81,14 +81,12 @@ a configuration section actually calls the override with delegates. See the sour
 In advanced scenarios you might want to add configuration by code, or if you want to subscribe to OpenIdConnect events. For instance if you want to provide a custom processing when the token is validated, you could use code like the following:
 
 ```csharp
-services.AddSignIn(options =>
+services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
+        .AddMicrosoftWebApp(options =>
 {
     Configuration.Bind("AzureAD", options);
     options.Events ??= new OpenIdConnectEvents();
     options.Events.OnTokenValidated += OnTokenValidatedFunc;
-}, options =>
-{
-    Configuration.Bind("AzureAD", options);
 });
 ```
 
@@ -105,12 +103,8 @@ private async Task OnTokenValidatedFunc(TokenValidatedContext context)
 In the above code, your handler will be executed after any existing handlers. In the below code, your code will be executed before any other existing handlers.
 
 ```csharp
-services.AddSignIn(options =>
-{
-    Configuration.Bind("AzureAD", options);
-    options.Events ??= new OpenIdConnectEvents();
-    options.Events.OnTokenValidated += OnTokenValidatedFunc;
-}, options =>
+services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
+        .AddMicrosoftWebApp(options =>
 {
     Configuration.Bind("AzureAD", options);
     options.Events ??= new OpenIdConnectEvents();
@@ -135,8 +129,9 @@ public class Startup
   public void ConfigureServices(IServiceCollection services)
   {
    ...
-      services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
-              .AddSignIn(Configuration);
+      services.AddAuthentication("MyAuthenticationScheme")
+              .AddMicrosoftWebApp(Configuration, 
+                 openIdConnectAuthenticationScheme: "MyAuthenticationScheme");
    ...
   }
   ...
@@ -151,7 +146,7 @@ See also:
 
 #### With Azure AD B2C
 
-The principle is the same, except that the appsettings.json has generally a section named "AzureAdB2C" (but you can choose the name you want, provided it's consistent with what you use in the `AddSignIn` method, and you need to declare policies.
+The principle is the same, except that the appsettings.json has generally a section named "AzureAdB2C" (but you can choose the name you want, provided it's consistent with what you use in the `AddMicrosoftWebApp` method, and you need to declare policies.
 
 ```json
 {
@@ -176,7 +171,7 @@ public class Startup
   public void ConfigureServices(IServiceCollection services)
   {
    ...
-      AddSignIn(Configuration, "AzureAdB2C");
+      AddMicrosoftWebApp(Configuration, "AzureAdB2C");
    ...
   }
   ...
@@ -191,7 +186,7 @@ See also:
 
 ### Web apps that sign in users and call web APIs on behalf of the signed-in user - Startup.cs
 
-If you want your web app to call web APIs, add the `.AddWebAppCallsProtectedWebApi()` line, and then choose a token cache implementation, for example `.AddInMemoryTokenCaches()`:
+If you want your web app to call web APIs, add the `.AddMicrosoftWebAppCallsWebApi()` line, and then choose a token cache implementation, for example `.AddInMemoryTokenCaches()`:
 
 ![WebAppBuilderExtensionsMethods](https://user-images.githubusercontent.com/19942418/78593320-4b2da280-77fb-11ea-9c65-7a7714cc6514.png)
 
@@ -207,8 +202,8 @@ public class Startup
   public void ConfigureServices(IServiceCollection services)
   {
    ...
-   services.AddSignIn(Configuration)
-           .AddWebAppCallsProtectedWebApi(Configuration,
+   services.AddMicrosoftWebAppAuthentication(Configuration)
+           .AddMicrosoftWebAppCallsWebApi(Configuration,
                                           new string[] { scopesToRequest })
            .AddInMemoryTokenCaches();
    ...
@@ -217,14 +212,14 @@ public class Startup
 }
 ```
 
-By default, `AddSignIn` gets the configuration from the "AzureAD" section of the configuration files. It has
+By default, `AddMicrosoftWebAppAuthentication` and the override of `AddMicrosoftWebApp` taking a configuration object get the configuration from the "AzureAD" section of the configuration files. It has
 several parameters you can change.
 
 The proposed token cache serialization is in memory. You can also use the session cache, or various distributed caches.
 
 #### Optimization
 
-Note that you, from version 0.1.3-preview, you no longer need to pass-in the scopes to request when calling `AddWebAppCallsProtectedWebApi`. You can do that just in time in the controller (see [Web app controller](#web-app-controller) below)
+Note that you don't need to pass-in the scopes to request when calling `AddMicrosoftWebAppCallsWebApi`. You can do that just in time in the controller (see [Web app controller](#web-app-controller) below)
 
 
 ```CSharp
@@ -236,8 +231,8 @@ public class Startup
   public void ConfigureServices(IServiceCollection services)
   {
    ...
-   services.AddSignIn(Configuration)
-           .AddWebAppCallsProtectedWebApi(Configuration)
+   services.AddMicrosoftWebAppAuthentication(Configuration)
+           .AddWebAppCallsWebApi(Configuration)
            .AddInMemoryTokenCaches();
    ...
   }
