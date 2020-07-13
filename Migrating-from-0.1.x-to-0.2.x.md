@@ -1,5 +1,3 @@
-[WORK IN PROGRESS - NOT READY FOR REVIEW]
-
 # Migrating from Microsoft Identity Web 0.1.x to Microsoft Identity Web 2.x
 
 Microsoft.Identity.Web will be used by the ASP.NET Core templates and will replace, in .NET 5.0, the AzureAD.UI and AzureADB2C.UI assemblies that are released with ASP.NET Core 3.1. Because of this, we agreed with the ASP.NET Core team to align the naming of the extension methods to be closer to what other Identity providers offer (for instance they have AddAuthentication().AddGoogle(), etc ...
