@@ -75,8 +75,8 @@ This method adds authentication with the Microsoft identity platform. This inclu
 
 ##### Using delegate events
 
-AddSignIn has another override, which takes delegates instead of a configuration section. The override with
-a configuration section actually calls the override with delegates. See the source code for [AddSignIn with configuration section](https://github.com/AzureAD/microsoft-identity-web/blob/5f70e638989f85d0d0b398eb185e77e301d7de2b/src/Microsoft.Identity.Web/WebAppAuthenticationBuilderExtensions.cs#L35-L47)
+`AddMicrosoftWebApp` (applied to authentication builders) has another override, which takes delegates instead of a configuration section. The override with
+a configuration section actually calls the override with delegates. See the source code for [AddMicrosoftWebApp with configuration section](https://github.com/AzureAD/microsoft-identity-web/blob/2f133d17230bf753acbd7b70ceb5a0a3378adaba/src/Microsoft.Identity.Web/WebAppExtensions/WebAppAuthenticationBuilderExtensions.cs#L36)
 
 In advanced scenarios you might want to add configuration by code, or if you want to subscribe to OpenIdConnect events. For instance if you want to provide a custom processing when the token is validated, you could use code like the following:
 
@@ -113,6 +113,8 @@ services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
     options.Events.OnTokenValidated += existingHandlers;
 });
 ```
+
+This override also allows you to set an optional delegate to initialize the `CookiesAuthenticationOptions`.
 
 ##### Specify the authentication scheme
 
