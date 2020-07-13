@@ -1,12 +1,19 @@
-## Token cache serialization
+For web apps that call web APIs and web APIs that call downstream APIs, the library provides several token cache serialization methods:
 
-For web apps that call web APIs and web APIs that call downstream APIs, the code snippets above show the use of the In Memory token cache serialization. The library provides several alternate token cache serialization methods:
-
-| Extension Method | Microsoft.Identity.Web sub namespace | Description  |
+| Extension method | Microsoft.Identity.Web sub namespace | Description  |
 | ---------------- | --------- | ------------ |
-| `AddInMemoryTokenCaches` | `TokenCacheProviders.InMemory` | In memory token cache serialization. This implementation is great in samples. It's also good in production applications provided you don't mind if the token cache is lost when the web app is restarted. `AddInMemoryTokenCaches` takes an optional parameter of type `MsalMemoryTokenCacheOptions` that enables you to specify the duration after which the cache entry will expire unless it's used.
-| `AddSessionTokenCaches` | `TokenCacheProviders.Session` | The token cache is bound to the user session. This option isn't ideal if the ID token is too large because it contains too many claims as the cookie would be too large.
-| `AddDistributedTokenCaches` | `TokenCacheProviders.Distributed` | The token cache is an adapter against the ASP.NET Core `IDistributedCache` implementation, therefore enabling you to choose between a distributed memory cache, a Redis cache, a distributed NCache, or a SQL Server cache. For details about the `IDistributedCache` implementations, see https://docs.microsoft.com/aspnet/core/performance/caching/distributed#distributed-memory-cache.
+| `AddInMemoryTokenCaches` | `TokenCacheProviders.InMemory` | This implementation is great in samples. It's also good for production applications provided you don't mind if the token cache is lost when the web app is restarted. `AddInMemoryTokenCaches` takes an optional parameter of type `MsalMemoryTokenCacheOptions` that enables you to specify the duration after which the cache entry will expire unless it's used.
+| `AddSessionTokenCaches` | `TokenCacheProviders.Session` | This token cache is bound to the user session. This option isn't ideal if the ID token is too large because it contains too many claims as the cookie would be too large.
+| `AddDistributedTokenCaches` | `TokenCacheProviders.Distributed` | This token cache is an for the ASP.NET Core `IDistributedCache` implementation, therefore enabling you to choose between a distributed memory cache, a Redis cache, a distributed NCache, or a SQL Server cache. For details about the `IDistributedCache` implementations, see [Distributed Memory Cache](https://docs.microsoft.com/aspnet/core/performance/caching/distributed#distributed-memory-cache) documentation.
+
+### In-memory token cache
+
+To use the in-memory token cache, update `Startup.cs`:
+- add `using Microsoft.Identity.Web.TokenCacheProviders.InMemory;`
+- in the `ConfigureServices(IServiceCollection services)` method:
+   - add the `services.AddInMemoryTokenCaches();` after `.AddMicrosoftWebAppCallsWebApi(Configuration);`
+
+### Distributed token cache
 
 Examples of possible distributed caches:
 
@@ -37,11 +44,11 @@ services.AddDistributedSqlServerCache(options =>
 });
 ```
 
-## Session token cache
+### Session token cache
 
-To use the session token cache, you'll need, in Startup.cs, to:
-- In the `ConfigureServices(IServiceCollection services)` method:
-  - add a `using Microsoft.Identity.Web.TokenCacheProviders.Session;` statement
-  - use the `services.AddSessionTokenCaches();` after `.AddMicrosoftWebAppCallsWebApi(Configuration);`
-- in the `Configure(IApplicationBuilder app, IWebHostEnvironment env)`:
-  - insert `app.UseSession();` before `app.UseAuthentication();`
+To use the session token cache, update `Startup.cs`:
+- add `using Microsoft.Identity.Web.TokenCacheProviders.Session;`
+- in the `ConfigureServices(IServiceCollection services)` method:
+   - add the `services.AddSessionTokenCaches();` after `.AddMicrosoftWebAppCallsWebApi(Configuration);`
+- in the `Configure(IApplicationBuilder app, IWebHostEnvironment env)`
+   - add `app.UseSession();` before `app.UseAuthentication();`
