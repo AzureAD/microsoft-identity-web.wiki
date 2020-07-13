@@ -263,7 +263,7 @@ public class HomeController : Controller
   ...
 ```
 
-Then, in your controller actions, call `ITokenAcquisition.GetAccessTokenForUserAsync`, passing the scopes for which to request a token. The other methods of ITokenAcquisition are used from the `AddWebAppCallsProtectedWebApi()` method and similar methods for web APIs (see below).
+Then, in your controller actions, call `ITokenAcquisition.GetAccessTokenForUserAsync`, passing the scopes for which to request a token. The other methods of ITokenAcquisition are used from the `AddMicrosoftWebAppCallsWebApi()` method and similar methods for web APIs (see below).
 
 ```CSharp
 [Authorize]
