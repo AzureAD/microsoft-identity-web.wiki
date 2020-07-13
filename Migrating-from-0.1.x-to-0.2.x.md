@@ -131,6 +131,14 @@ services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 
 - `ITokenAcquisition.ReplyForbiddenWithWwwAuthenticateHeader` was renamed to `ITokenAcquisition.ReplyForbiddenWithWwwAuthenticateHeaderAsync` as this is an async method. This method is used in Web APIs when they receive from Azure AD an MsalUiRequiredException, so that they can propagate the required information to their client (usually the client needs to prompt the user to re-sign-in or consent for more scopes)
 
+  ```CSharp
+  catch (MsalUiRequiredException ex)
+  {
+   await tokenAcquisition.ReplyForbiddenWithWwwAuthenticateHeaderAsync(scopes, ex);
+   return string.Empty;
+  }
+  ```
+
 - MicrosoftIdentityOptions does no longer have the following properties: `ForceHttpsRedirectUris`, `PostLogoutRedirectUri`, `RedirectUri`, `SingletonTokenAcquisition`. The first three properties were used in the case of deployment to Linux containers. The ASP.NET Core team made us aware that this was only solving the problem partially and that there was a dedicated way to solve this problem. We've updated the [Deploying Web apps to App services as Linux containers](Deploying-Web-apps-to-App-services-as-Linux-containers) article with all the details. The last property was used to have the `ITokenAcquisition` service as a singleton in the case calling Microsoft Graph with the MIcrosoft Graph SDK. This is no longer necessary as the templates were changed to request a singleton without requiring you to specify it. See [AddMicrosoftGraph](https://github.com/AzureAD/microsoft-identity-web/blob/2f133d17230bf753acbd7b70ceb5a0a3378adaba/ProjectTemplates/templates/RazorPagesWeb-CSharp/Services/MicrosoftGraphServiceExtensions.cs#L27)
 
 - `MsalMemoryTokenCacheOptions.SlidingExpiration` was renamed to `MsalMemoryTokenCacheOptions.AbsoluteExpirationRelativeToNow` in order to align with the `MemoryTokenCache` options.
