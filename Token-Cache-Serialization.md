@@ -12,7 +12,7 @@ Examples of possible distributed caches:
 
 ```CSharp
 // or use a distributed Token Cache by adding
-    services.AddSignIn(Configuration);
+    services.AddMicrosoftWebAppAuthentication(Configuration);
     services.AddWebAppCallsProtectedWebApi(Configuration, new string[] { scopesToRequest })
             .AddDistributedTokenCaches();
 
