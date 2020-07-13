@@ -1,12 +1,17 @@
 # Migrating from Microsoft identity web 0.1.x to Microsoft identity web 2.x
 
-Microsoft.Identity.Web will be used by the ASP.NET Core templates and will replace, in .NET 5.0, the AzureAD.UI and AzureADB2C.UI assemblies that are released with ASP.NET Core 3.1. Because of this, we re aligned the naming of the extension methods to be closer to what other Identity providers offer (for instance they have AddAuthentication().AddGoogle(), etc ...
+Microsoft.Identity.Web will be used by the ASP.NET Core templates and will replace, in .NET 5.0, the AzureAD.UI and AzureADB2C.UI assemblies that are released with ASP.NET Core 3.1. Because of this, we agreed with the ASP.NET Core team to align the naming of the extension methods to be closer to what other Identity providers offer (for instance they have AddAuthentication().AddGoogle(), etc ...
+
+The ASP.NET Core team also provided great feedback on how to improve Microsoft.Identity.Web, so that it's more efficient and more resilient.
 
 Therefore Microsoft.Identity.Web 0.2.0 is considered as a new (preview) major version of Microsoft.Identity.Web and has a few breaking changes explained below.
 
-
-
 ## Breaking changes
+
+- ITokenAcquisition.ReplyForbiddenWithWwwAuthenticateHeader was renamed to ITokenAcquisition.ReplyForbiddenWithWwwAuthenticateHeaderAsync as this is an async method.
+
+- MicrosoftIdentityOptions does no longer have the following properties: `ForceHttpsRedirectUris`, `PostLogoutRedirectUri`, `RedirectUri, `SingletonTokenAcquisition`. The first three properties were used in the case of deployment to Linux containers. The ASP.NET Core team made us aware that this was only solving the problem partially and that there was a dedicated way to solve this problem. We've updated the [Deploying Web apps to App services as Linux containers](Deploying-Web-apps-to-App-services-as-Linux-containers) article with all the details. The last property was used to have the `ITokenAcquisition` service as a singleton in the case calling Microsoft Graph with the MIcrosoft Graph SDK. This is no longer necessary as the templates were changed to request a singleton without requiring you to specify it. See [AddMicrosoftGraph](https://github.com/AzureAD/microsoft-identity-web/blob/2f133d17230bf753acbd7b70ceb5a0a3378adaba/ProjectTemplates/templates/RazorPagesWeb-CSharp/Services/MicrosoftGraphServiceExtensions.cs#L27)
+
 
 ## Changes
 
