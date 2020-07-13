@@ -50,8 +50,8 @@ public class Startup
   public void ConfigureServices(IServiceCollection services)
   {
    ...
-   services.AddAuthentication(AzureADDefaults.AuthenticationScheme)
-           .AddProtectedWebApi(Configuration);
+   services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+           .AddMicrosoftWebApi(Configuration);
    ...
   }
   ...
@@ -69,7 +69,7 @@ public class Startup
   public void ConfigureServices(IServiceCollection services)
   {
    ...
-      services.AddProtectedWebApi(Configuration);
+      services.AddMicrosoftWebApiAuthentication(Configuration);
    ...
   }
   ...
@@ -85,7 +85,7 @@ See also:
 
 #### What if the App ID URI of your application is not api://{ClientID}
 
-The configuration file above assumes that the App ID URI for your application (the base segment of scopes exposed by your Web API) is api://{ClientID}. This is the default when your regiter your application with the application registration portal. However, you can override it. In that case, you'll want to explicitly set the `Audience` in your configuration to match the App ID URI for your Web API
+The configuration file above assumes that the App ID URI for your application (the base segment of scopes exposed by your Web API) is api://{ClientID}. This is the default when your register your application with the application registration portal. However, you can override it. In that case, you'll want to explicitly set the `Audience` in your configuration to match the App ID URI for your Web API
 
 ```Json
 {
@@ -130,7 +130,7 @@ public class Startup
   public void ConfigureServices(IServiceCollection services)
   {
    ...
-      services.AddProtectedWebApi(Configuration, "AzureAdB2C");
+      services.AddMicrosoftdWebApiAuthentication(Configuration, "AzureAdB2C");
    ...
   }
   ...
@@ -141,7 +141,7 @@ public class Startup
 
 #### Azure AD
 
-If you want your web API to, moreover, call downstream web APIs, add the `.AddProtectedWebApiCallsProtectedWebApi()` line, and then choose a token cache implementation, for example `.AddInMemoryTokenCaches()`:
+If you want your web API to, moreover, call downstream web APIs, add the `.AddMicrosoftWebApiCallsWebApi()` line, and then choose a token cache implementation, for example `.AddInMemoryTokenCaches()`:
 
 ```CSharp
 using Microsoft.Identity.Web;
@@ -152,8 +152,8 @@ public class Startup
   public void ConfigureServices(IServiceCollection services)
   {
    ...
-   services.AddProtectedWebApi(Configuration)
-           .AddProtectedWebApiCallsProtectedWebApi()
+   services.AddMicrosoftWebApiAuthentication(Configuration)
+           .AddMicrosoftWebApiCallsWebApi()
            .AddInMemoryTokenCaches();
    ...
   }
@@ -163,7 +163,7 @@ public class Startup
 
 As with web apps, you can choose various token cache implementations.
 
-If you're certain that your web API will need some specific scopes, you can optionally pass them as arguments to `AddProtectedWebApiCallsProtectedWebApi`.
+If you're certain that your web API will need some specific scopes, you can optionally pass them as arguments to `AddMicrosoftWebApiCallsWebApi`.
 
 
 #### Azure AD B2C
@@ -179,8 +179,8 @@ public class Startup
   public void ConfigureServices(IServiceCollection services)
   {
    ...
-   services.AddProtectedWebApi(Configuration, "AzureAdB2C")
-           .AddProtectedWebApiCallsProtectedWebApi()
+   services.AddMicrosoftWebApiAuthentication(Configuration, "AzureAdB2C")
+           .AddMicrosoftWebApiCallsWebApi()
            .AddInMemoryTokenCaches();
    ...
   }
@@ -194,10 +194,12 @@ To enable your web API to call downstream APIs:
 
 - Add (as in web apps) a parameter of type `ITokenAcquisition` to the constructor of your controller. The `ITokenAcquisition` service will be injected by dependency injection by ASP.NET Core.
 - In your controller actions, verify that the token contains the scopes expected by the action. To do so, call the `VerifyUserHasAnyAcceptedScope` extension method on the `HttpContext`.
+- Alternatively if your web API is called by a daemon app, use `ValidateAppRoles()` 
 
   <img alt="ScopesRequiredHttpContextExtensions" src="https://user-images.githubusercontent.com/13203188/64253176-f9e3ca80-cf1c-11e9-8fe9-df06cee11c25.png" width="80%"/>
 
 - In your controller actions, call `ITokenAcquisition.GetAccessTokenForUserAsync`, passing the scopes for which to request a token.
+- Alternatively if you controller calls a downstream API on behalf of itself (instead of on behalf of the user), call `ITokenAcquisition.GetAccessTokenForApplicationAsync`, passing the scopes for which to request a token.
 
 The following code snippet shows how to combine these steps:
 
@@ -220,7 +222,7 @@ public class HomeController : Controller
     }
     catch (MsalUiRequiredException ex)
     {
-      _tokenAcquisition.ReplyForbiddenWithWwwAuthenticateHeader(HttpContext, scopes, ex);
+      await _tokenAcquisition.ReplyForbiddenWithWwwAuthenticateHeaderAsync(HttpContext, scopes, ex);
     }
    ...
   }
