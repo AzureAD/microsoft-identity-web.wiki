@@ -40,6 +40,36 @@ services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
 </td>
 </tr>
 
+<tr>
+<td>
+
+```CSharp
+services.AddSignIn(Configuration);
+services.AddWebAppCallsProtectedWebApi(Configuration)
+        .AddInMemoryTokenCache();
+```
+
+</td>
+<td>
+
+```CSharp
+services.AddMicrosoftWebAppAuthentication(Configuration)
+        .AddMicrosoftWebAppCallsWebApi(Configuration, new string[] { Constants.ScopeUserRead })
+        .AddInMemoryTokenCaches();
+```
+
+or
+
+```CSharp
+services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
+        .AddMicrosoftWebApp(Configuration)
+        .AddMicrosoftWebAppCallsWebApi(Configuration, new string[] { Constants.ScopeUserRead })
+        .AddInMemoryTokenCaches();
+```
+
+</td>
+</tr>
+
 
 
 </table>
