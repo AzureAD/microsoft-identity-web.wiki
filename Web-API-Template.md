@@ -14,7 +14,7 @@ dotnet pack
 ```Shell
 cd bin
 cd Debug
-dotnet new -i Microsoft.Identity.Web.ProjectTemplates.0.1.0.nupkg
+dotnet new -i Microsoft.Identity.Web.ProjectTemplates.0.2.0.nupkg
 ```
 
 ## Use the Web API template
@@ -26,6 +26,24 @@ mkdir webapi
 cd webapi
 dotnet new webapi2 --auth SingleOrg
 ```
+
+Microsoft identity platform Web API calling Microsoft Graph
+
+```Shell
+mkdir webapi-graph
+cd webapi-graph
+dotnet new webapi2 --auth SingleOrg --calls-graph
+```
+
+Microsoft identity platform Web API calling a downstream API
+
+```Shell
+mkdir webapi-calls-api
+cd webapi-calls-api
+dotnet new webapi2 --auth SingleOrg --called-api-url "https://localhost:12345" --called-api-scopes "api://{someguid}/access_as_user"
+```
+
+
 
 AzureAD B2C B2C
 
