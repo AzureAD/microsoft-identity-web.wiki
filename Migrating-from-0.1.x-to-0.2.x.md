@@ -18,11 +18,14 @@ The extension methods were renamed:
 
 <tr>
 <td>
+
 ```CSharp
 services.AddSignIn(Configuration);
 ```
+
 </td>
 <td>
+
 ```CSharp
 services.AddMicrosoftWebAppAuthentication(Configuration);
 ```
@@ -33,6 +36,7 @@ or
 services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
         .AddMicrosoftWebApp(Configuration);
 ```
+
 </td>
 </tr>
 
