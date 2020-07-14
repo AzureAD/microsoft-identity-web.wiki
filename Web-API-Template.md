@@ -20,14 +20,6 @@ cd Debug
 dotnet new -i Microsoft.Identity.Web.ProjectTemplates.0.2.0-preview.nupkg
 ```
 
-## Installing the templates
-
-```Shell
-cd bin
-cd Debug
-dotnet new -i Microsoft.Identity.Web.ProjectTemplates.0.2.0.nupkg
-```
-
 ## Use the Web API template
 
 Microsoft identity platform Web API
