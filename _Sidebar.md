@@ -33,6 +33,5 @@
 - [Submit bugs and feature requests](Submit-bugs-and-feature-requests)
 
 ### Other resources
-[Reference documentation](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.web?view=azure-dotnet-preview)
-
-[Related MSAL.NET documentation](Related-MSAL-.NET-Documentation)
+- [Reference documentation](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.web?view=azure-dotnet-preview)
+- [Related MSAL.NET documentation](Related-MSAL-.NET-Documentation)
