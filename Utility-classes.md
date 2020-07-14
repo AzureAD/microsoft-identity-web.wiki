@@ -1,8 +1,8 @@
-The library contains additional classes that you might find useful.
+Microsoft Identity Web contains additional classes that you might find useful.
 
 ### ClaimsPrincipalExtensions
 
-In web apps that sign in users, ASP.NET Core transforms the claims in the IDToken to a `ClaimsPrincipal` instance, held by the `HttpContext.User` property. In the same way, in protected web APIs, the claims from the JWT bearer token used to call the API are available in `HttpContext.User`.
+In web apps that sign in users, ASP.NET Core transforms the claims in the ID token to a `ClaimsPrincipal` instance, held by the `HttpContext.User` property. In the same way, in protected web APIs, the claims from the JWT bearer token used to call the API are available in `HttpContext.User`.
 
 The library provides extension methods to retrieve some of the relevant information about the user in the `ClaimsPrincipalExtensions` class.
 
@@ -12,7 +12,7 @@ If you want to implement your own token cache serialization, you might want to u
 
 ### ClaimsPrincipalFactory
 
-In the other direction, `ClaimsPrincipalFactory` instantiates a `ClaimsPrincipal` from an account objectId and tenantId. These methods can be useful when the web app or the web API subscribes to another service on behalf of the user, and then is called back by a notification where the users are identified by only their tenant ID and object ID. This is the case, for instance, for [Microsoft Graph Web Hooks](https://docs.microsoft.com/graph/api/resources/webhooks) [notifications](https://docs.microsoft.com/graph/webhooks#notification-example).
+In the other direction, `ClaimsPrincipalFactory` instantiates a `ClaimsPrincipal` from an account object ID and tenant ID. These methods can be useful when the web app or the web API subscribes to another service on behalf of the user, and then is called back by a notification where the users are identified by only their tenant ID and object ID. This is the case, for instance, for [Microsoft Graph Web Hooks](https://docs.microsoft.com/graph/api/resources/webhooks) [notifications](https://docs.microsoft.com/graph/webhooks#notification-example).
 
 <img alt="ClaimsPrincipalFactory" src="https://user-images.githubusercontent.com/13203188/62538251-2fef3b00-b807-11e9-912f-2674972e9f48.png" width="70%"/>
 
