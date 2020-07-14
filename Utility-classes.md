@@ -6,7 +6,7 @@ In web apps that sign in users, ASP.NET Core transforms the claims in the ID tok
 
 The library provides extension methods to retrieve some of the relevant information about the user in the `ClaimsPrincipalExtensions` class.
 
-<img alt="ClaimsPrincipalExtensions" src="https://user-images.githubusercontent.com/13203188/62538243-2bc31d80-b807-11e9-8689-085c5dc78f7e.png" width="60%"/>
+<img alt="ClaimsPrincipalExtensions" src="https://user-images.githubusercontent.com/34331512/87454449-d5369580-c5b8-11ea-8a8c-51b47ddc349b.png" width="60%"/>
 
 If you want to implement your own token cache serialization, you might want to use this class, for instance to get the key of the token cache to serialize (typically `GetMsalAccountId()`).
 
