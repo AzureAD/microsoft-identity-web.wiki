@@ -1,6 +1,6 @@
-If you want to customize the `OpenIdConnectOption` or `JwtBearerOption` but still want to benefit from the implementation provided by Microsoft.Identity.Web, you can do so in your `Startup.cs` file:
+If you want to customize options, like `OpenIdConnectOptions` or `JwtBearerOptions`, but still want to benefit from the implementation provided by Microsoft Identity Web; you can do so by using `Configure` and `PostConfigure` methods in `Startup.cs`.
 
-Let's take, for example, the `AddMicrosoftWebApi` or `AddMicrosoftWebApiAuthentication` methods (used to be `AddProtectedWebApi` in Microsoft.Identity.Web 0.1.x). In it, you'll see this event set up:
+Let's take, for example, the `AddMicrosoftWebApi` or `AddMicrosoftWebApiAuthentication` methods (used to be `AddProtectedWebApi` in Microsoft Identity Web 0.1.x). In it, you'll see this event set up:
 
 ```csharp
 options.Events.OnTokenValidated = async context =>
@@ -17,7 +17,7 @@ options.Events.OnTokenValidated = async context =>
 };
 ```
 
-Say you want to augment the current `ClaimsPrincipal` by adding claims to it, and you have to do it on `OnTokenValidated `. However, you don't want to lose the `UnauthorizedAccessException` check existing in the event. To do so, in your `Startup.cs`, you'd have:
+Say you want to augment the current `ClaimsPrincipal` by adding claims to it, and you have to do it on `OnTokenValidated`. However, you don't want to lose the `UnauthorizedAccessException` check existing in the event. To do so, in your `Startup.cs`, you'd have:
 
 ```csharp
 services.AddMicrosoftWebApiAuthentication(Configuration);
@@ -27,8 +27,39 @@ services.Configure<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme, opt
   options.Events.OnTokenValidated = async context =>
   {
        await existingOnTokenValidatedHandler(context);
-      // your code to add extra claims that will be executed after the current event implementation.
+      // Your code to add extra claims that will be executed after the current event implementation.
   }
 }
 
 ```
+
+Other types of options can be customized in similar fashion:
+- cookie related options
+```csharp
+services.Configure<CookiePolicyOptions>(options =>
+{
+    // Custom code here.
+});
+```
+```csharp
+services.Configure<CookieAuthenticationOptions>(CookieAuthenticationDefaults.AuthenticationScheme, options =>
+{
+    // Custom code here.
+});
+```
+- `OpenIdConnectOptions`
+```csharp
+services.Configure<OpenIdConnectOptions>(OpenIdConnectDefaults.AuthenticationScheme, options =>
+{
+    // Custom code here.
+});
+```
+- `MicrosoftIdentityOptions`
+```csharp
+services.Configure<MicrosoftIdentityOptions>(options =>
+{
+    // Custom code here.
+});
+```
+
+When configuring options, verify that the correct authentication scheme is passed in, or none at all. Additionally, the middleware configuration methods are invoked in the order in which they were called, with `PostConfigure` methods executing after all the `Configure` methods.
