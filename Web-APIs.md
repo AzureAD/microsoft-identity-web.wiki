@@ -232,4 +232,4 @@ public class HomeController : Controller
 
 When your web API tries to get a token for the downstream API, the token acquisition service may throw a `MsalUiRequiredException`. The `MsalUiRequiredException` indicates that the user on the client calling the web API needs to perform additional actions, for example, multi-factor authentication.
 
-Given that the web API isn't capable of performing such interaction itself, the exception needs to be passed to the client. To propagate the exception back to the client, catch the exception and call the `ITokenAcquisition.ReplyForbiddenWithWwwAuthenticateHeader` method.
+Given that the web API isn't capable of performing such interaction itself, the exception needs to be passed to the client. To propagate the exception back to the client, catch the exception and call the `ITokenAcquisition.ReplyForbiddenWithWwwAuthenticateHeaderAsync` method.
