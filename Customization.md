@@ -29,7 +29,7 @@ services.Configure<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme, opt
        await existingOnTokenValidatedHandler(context);
       // Your code to add extra claims that will be executed after the current event implementation.
   }
-}
+});
 
 ```
 
