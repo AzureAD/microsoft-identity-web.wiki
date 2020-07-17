@@ -102,6 +102,47 @@ cd webapp-calls-api
 dotnet new webapp2--auth  SingleOrg --called-api-url "https://localhost:12345" --called-api-scopes "api://{someguid}/access_as_user"
 ```
 
+## Use the Web app Blazor template
+
+Blazor web app (Microsoft identity platform, Single Org)
+
+```Shell
+mkdir blazorserver
+cd blazorserver
+dotnet new blazorserver2 --auth SingleOrg
+```
+
+Razor web app (Microsoft identity platform, Multiple Orgs)"
+
+```Shell
+mkdir blazorserver-multi-org
+cd blazorserver-multi-org
+dotnet new blazorserver2 --auth MultiOrg
+```
+
+Razor Web app Azure AD B2C
+
+```Shell
+mkdir blazorserver-b2c
+cd blazorserver-b2c
+dotnet new blazorserver2 --auth IndividualB2C
+
+Web Blazor app calling Microsoft Graph
+
+```Shell
+mkdir blazorserver-graph
+cd blazorserver-graph
+dotnet new blazorserver2 --auth  SingleOrg --calls-graph
+```
+
+Web Blazor app calling a web API
+
+```Shell
+mkdir blazorserver2 -calls-api
+cd blazorserver2 -calls-api
+dotnet new blazorserver2 --auth  SingleOrg --called-api-url "https://localhost:12345" --called-api-scopes "api://{someguid}/access_as_user"
+```
+
 
 ### Example of a fully configured B2C Razor Web app
 
