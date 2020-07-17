@@ -43,7 +43,7 @@ dotnet test
 From Visual Studio or from the command line. If you wish to control the versioning, use the `p:ClientSemVer` property
 
 ```Shell
-dotnet pack -p:ClientSemVer=0.1.7-preview
+dotnet pack -p:ClientSemVer=0.2.1-preview
 ```
 
 If you executed the command above, you'll find the NuGet packages generated under 
