@@ -112,7 +112,7 @@ cd blazorserver
 dotnet new blazorserver2 --auth SingleOrg
 ```
 
-Razor web app (Microsoft identity platform, Multiple Orgs)"
+Blazor web app (Microsoft identity platform, Multiple Orgs)
 
 ```Shell
 mkdir blazorserver-multi-org
@@ -120,7 +120,7 @@ cd blazorserver-multi-org
 dotnet new blazorserver2 --auth MultiOrg
 ```
 
-Razor Web app Azure AD B2C
+Blazor Web app Azure AD B2C
 
 ```Shell
 mkdir blazorserver-b2c
