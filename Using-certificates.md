@@ -185,16 +185,19 @@ The following sections show how to specify the client credential certificates, b
 ##### Microsoft.Identity.Web leverages Managed Identity
 
 To fetch certificates from KeyVault, Microsoft.Identity.Web leverages Managed Identity through the Azure SDK
-DefaultAzureCredential.
+[DefaultAzureCredential](https://azure.github.io/azure-sdk/posts/2020-02-25/defaultazurecredentials.html).
 
-This works out of the box on the developer machine, and also when deployed with Service fabric or App Services in Azure
+This works out of the box on the developer machine using the developer credentials, and also when deployed with Service fabric or App Services in Azure
 provided you've been using a System-assigned Managed identity.
 
-If you are using a User-assigned managed identity, you will need to set an environment variable AZURE_CLIENT_ID to be the
+However:
+- If you are using a User-assigned managed identity, you will need to set an environment variable AZURE_CLIENT_ID to be the
 user-assigned managed identity clientID. You can do that through the Azure portal:
+  1. Go to Azure App Service -> Settings | Configuration -> Application  Settings
+  2. Add or update the `AZURE_CLIENT_ID` app setting to the user assigned managed identity ID.
 
-1. Go to Azure App Service -> Settings | Configuration -> Application  Settings
-2. Add or update the `AZURE_CLIENT_ID` app setting to the user assigned managed identity ID.
+- When used on your developer machine, you have several accounts in Visual Studio, you'll need to specify 
+  which account to use, by setting another environement variable `AZURE_USERNAME`
 
 ##### Specifying client certificate from Key Vault by configuration
 
