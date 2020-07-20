@@ -9,7 +9,7 @@
    git clone https://github.com/AzureAD/microsoft-identity-web.git
    ```
 
- the project is cloned into into a local folder.
+ the project is cloned into a local folder.
 
 ### Build it
 
