@@ -23,6 +23,7 @@
 - [Utility classes](utility-classes)
 - [Using certificates](Using-certificates)
 - [SameSite cookies](SameSite-Cookies)
+- [Managing incremental consent and conditional access](Managing-incremental-consent-and-conditional-access)
 
 ### News
 - [Microsoft Identity Web 0.1.x to 0.2.x migration](Migrating-from-0.1.x-to-0.2.x)
