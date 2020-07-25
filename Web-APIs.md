@@ -233,3 +233,22 @@ public class HomeController : Controller
 When your web API tries to get a token for the downstream API, the token acquisition service may throw a `MsalUiRequiredException`. The `MsalUiRequiredException` indicates that the user on the client calling the web API needs to perform additional actions, for example, multi-factor authentication.
 
 Given that the web API isn't capable of performing such interaction itself, the exception needs to be passed to the client. To propagate the exception back to the client, catch the exception and call the `ITokenAcquisition.ReplyForbiddenWithWwwAuthenticateHeaderAsync` method.
+
+### Web APÏs that acquire tokens on their own behalf
+
+If your Web API wants to call a downstream web API on behalf of itself (not of behalf of a user), you can use `ITokenAcquisition.GetAccessTokenForAppAsync in the controller. The code in the startup.cs file is the same as when you call an API on behalf of a user, and the constructor of your controller or Razor page injects an `ITokenAcquisition` service.
+
+```CSharp
+[Authorize]
+public class HomeController : Controller
+{
+  readonly ITokenAcquisition tokenAcquisition;
+  ...
+  public async Task<IActionResult> Action()
+  {
+   string[] scopes = new []{"users.read.all"};
+   string token = await tokenAcquisition.GetAccessTokenForAppAsync(scopes);
+   ...
+   // call the downstream API with the bearer token in the Authorize header
+  }
+```
