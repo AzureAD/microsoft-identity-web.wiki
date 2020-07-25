@@ -234,7 +234,7 @@ When your web API tries to get a token for the downstream API, the token acquisi
 
 Given that the web API isn't capable of performing such interaction itself, the exception needs to be passed to the client. To propagate the exception back to the client, catch the exception and call the `ITokenAcquisition.ReplyForbiddenWithWwwAuthenticateHeaderAsync` method.
 
-### Web APÏs that acquire tokens on their own behalf
+### Web APÏs that acquire tokens on their own behalf (daemon scenarios, client credential flow)
 
 If your Web API wants to call a downstream web API on behalf of itself (not of behalf of a user), you can use `ITokenAcquisition.GetAccessTokenForAppAsync in the controller. The code in the startup.cs file is the same as when you call an API on behalf of a user, and the constructor of your controller or Razor page injects an `ITokenAcquisition` service.
 
