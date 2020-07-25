@@ -1,10 +1,18 @@
 ## Incremental consent and conditional access: they require user interaction
 
-### Incremental consent
+### Incremental consent and static permissions
 
-The Microsoft identity platform allows users to incrementally consent to your application access more resources / web APIs on their behalf (that is to consent to more scopes) as they are needed. This is named incremental consent. This means that, in a Web app a controller action could require some scopes, and then another controller action could require more scopes, and this will trigger an interaction with the user of the web application so that they consent for these new scopes.
+#### Incremental consent
 
-You can also decide not to handle incremental consent. In that case you define the permissions at app registration, and have the tenant administrator consent to them all (admin consent). Then, as you request tokens, you'll can use the `{resource}/.default syntax` to get a token for all pre-approved scopes for this given resource. You can also request specific pre-approved scopes if you wish. If, at some point, your app requests more scopes than what the admin has consented, you'll receive an MsalUiRequiredException.
+The Microsoft identity platform allows users to incrementally consent to your application access more resources / web APIs on their behalf (that is to consent to more scopes) as they are needed. This is named incremental consent. This means that, in a Web app a controller action could require some scopes, and then another controller action could require more scopes, and this will trigger an interaction with the user of the web application so that they consent for these new scopes
+
+#### Static permissions
+
+You can also decide to not handle incremental consent. In that case you define the permissions at app registration, and have the tenant administrator consent to them all (admin consent). Then, as you request tokens, you'll can use the `{resource}/.default syntax` to get an access token for all pre-approved scopes for this given resource. You can also request specific pre-approved scopes if you wish. 
+
+If, at some point, your app requests more scopes than what the admin has consented, you'll receive an MsalUiRequiredException, and you'll know that you need to have more scopes pre-approved by the tenant admin.
+
+If you are a Microsoft employee building an first party application, static permissions are the way to go.
 
 ### Conditional access
 
