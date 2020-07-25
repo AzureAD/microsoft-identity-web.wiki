@@ -287,7 +287,7 @@ The controller action is decorated with the `AuthorizeForScopesAttribute` which 
 
 ### Web apps that acquire tokens on their own behalf
 
-If your application wants to call a web API on behalf of itself (not of behalf of a user), you can use `ITokenAcquisition.GetAccessTokenForAppAsync in the controller. In the same way as above, you inject the `ITokenAcquisition` service from the constructor of your controller (or your Razor page)
+If your application wants to call a web API on behalf of itself (not of behalf of a user), you can use `ITokenAcquisition.GetAccessTokenForAppAsync in the controller. The code in the startup.cs file is the same as when you call an API on behalf of a user, and the constructor of your controller or Razor page injects an `ITokenAcquisition` service.
 
 ```CSharp
 [Authorize]
