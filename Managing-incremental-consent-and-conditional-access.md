@@ -4,9 +4,11 @@
 
 The Microsoft identity platform allows users to incrementally consent to your application access more resources / web APIs on their behalf (that is to consent to more scopes) as they are needed. This is named incremental consent. This means that, in a Web app a controller action could require some scopes, and then another controller action could require more scopes, and this will trigger an interaction with the user of the web application so that they consent for these new scopes.
 
+You can also decide not to handle incremental consent. In that case you define the permissions at app registration, and have the tenant administrator consent to them all (admin consent). Then, as you request tokens, you'll can use the `{resource}/.default syntax` to get a token for all pre-approved scopes for this given resource. You can also request specific pre-approved scopes if you wish. If, at some point, your app requests more scopes than what the admin has consented, you'll receive an MsalUiRequiredException.
+
 ### Conditional access
 
-It can also happen that, when requesting a token to call a (downstream) web API, your web app or web API receives a claims challenge exception instructing the app that the user needs to provide more claims (for instance the user needs to perform multi factor authentication). This happens for some specific web APIs for which the tenant administrator had added conditional access policies. From your point of view, as an application developer, this looks the same as incremental consent: the user needs will get through a consent screen, which will trigger more user flows, such as performing multi-factor authentication.
+It can also happen that, when requesting a token to call a (downstream) web API, your web app or web API receives a claims challenge exception instructing the app that the user needs to provide more claims (for instance the user needs to perform multi factor authentication). This happens for some specific web APIs for which the tenant administrator had added conditional access policies. From your point of view, as an application developer, this looks the same as handing incremental consent: the user needs will get through a consent screen, which will trigger more user flows, such as performing multi-factor authentication.
 
 ### How to handle them: this depends on your type of app / technology
 
@@ -15,7 +17,6 @@ The way for your app to handle conditional access and incremental consent is dif
 - or a web API (where interaction is not possible, and therefore where the information needs to be propagated back to the client). 
 
 For web apps, it's also different depending if you implement an ASP.NET Core MVC controller, a Blazor page, or a Razor page.
-
 
 ## Handling incremental consent or conditional access in web apps
 
