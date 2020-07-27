@@ -86,11 +86,90 @@ In
 
 ### In Razor pages
 
-In MVC controllers, you'll need to use the [AuthorizeForScopes] attribute on the class representing the Razor page.
+In Razor pages, you'll need to use the [AuthorizeForScopes] attribute on the class representing the Razor page.
 
-### In Blazor
+```CSharp
+namespace RazorSample.Pages
+{
+    [AuthorizeForScopes(ScopeKeySection = "CalledApi:CalledApiScopes")]
+    public class IndexModel : PageModel
+    {
+        private readonly GraphServiceClient _graphServiceClient;
 
-In Blazor, you'll need to inject a service, and catch the exceptions so that the user is re-signed-in and consents / performs conditional access
+        public IndexModel(GraphServiceClient graphServiceClient)
+        {
+            _graphServiceClient = graphServiceClient;
+        }
+
+        public async Task OnGet()
+        {
+            var user = await _graphServiceClient.Me.Request().GetAsync();
+
+            ViewData["ApiResult"] = user.DisplayName;
+        }
+    }
+```
+
+### In Blazor server
+
+In Blazor server, you'll need to inject a service, and catch the exceptions so that the user is re-signed-in and consents / performs conditional access. The code below presents a Blazor page named **callwebapi** in a Blazor server assembly.
+
+You need to:
+- add a using for Microsoft.Identity.Web
+- inject the `MicrosoftIdentityConsentAndConditionalAccessHandler` service.
+  ```CSharp
+  @using Microsoft.Identity.Web
+  @inject MicrosoftIdentityConsentAndConditionalAccessHandler ConsentHandler
+  ```
+
+- When you acquire your token, if you get an exception, you'll need to process it with the `MicrosoftIdentityConsentAndConditionalAccessHandler `:
+  ```CSharp
+    catch (Exception ex)
+    {
+     ConsentHandler.HandleException(ex);
+    }
+  ```
+
+For instance:
+
+```CSharp
+@page "/callwebapi"
+
+@using MySample
+@using Microsoft.Identity.Web
+@inject MicrosoftIdentityConsentAndConditionalAccessHandler ConsentHandler
+@inject IDownstreamWebApi downstreamAPI
+
+<h1>Call an API</h1>
+
+<p>This component demonstrates fetching data from a Web API.</p>
+
+@if (apiResult == null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <h2>API Result</h2>
+    @apiResult
+}
+
+@code {
+    private string apiResult;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            apiResult = await downstreamAPI.CallWebApiAsync("me");
+        }
+        catch (Exception ex)
+        {
+            ConsentHandler.HandleException(ex);
+        }
+    }
+}
+```
 
 ## Handling incremental consent or conditional access in web APIs
 
