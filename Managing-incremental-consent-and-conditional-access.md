@@ -49,7 +49,7 @@ public class HomeController : Controller
   _tokenAcquisition = tokenAcquisition;
  }
 
- [AuthorizeForScopes(ScopeKeySection = "CalledApi:CalledApiScopes")]
+ [AuthorizeForScopes(Scopes = new string[] {"user.read"})]
  public async Task<IActionResult> Index()
  {
   var accessToken = tokenAcquisition.GetAccessTokenForUserAsync(new string[] {"user.read"});
@@ -59,7 +59,7 @@ public class HomeController : Controller
 }
 ```
 
-Alternatively, you can specify the scopes in the appsetttings.json file:
+Alternatively, you can specify the scopes in the appsetttings.json file as a space separated strings
 ```JSON
 {
   "AzureAd": {
@@ -74,10 +74,12 @@ Alternatively, you can specify the scopes in the appsetttings.json file:
         App ID URI of a legacy v1 Web application
       Applications are registered in the https:portal.azure.com portal.
     */
-    "CalledApiScopes": "user.read",
+    "CalledApiScopes": "user.read mail.read",
     "CalledApiUrl": "https://graph.microsoft.com/v1.0"
   },
 ```
+
+In 
 
 ```CSharp
  [AuthorizeForScopes(ScopeKeySection = "CalledApi:CalledApiScopes")]
