@@ -173,4 +173,24 @@ else
 
 ## Handling incremental consent or conditional access in web APIs
 
-In a Web API, your controller action will need to explicity call ITokenAcquisition.WwwAuthenticate
+In a Web API, your controller action will need to explicity call `ITokenAcquisition.ReplyForbiddenWithWwwAuthenticateHeaderAsync` so that the Web API replies to the client with a wwwAuthenticate header containing information about missing claims.
+
+```CSharp
+public async Task<string> CallGraphApiOnBehalfOfUser()
+{
+ string[] scopes = { "user.read" };
+
+ // we use MSAL.NET to get a token to call the API On Behalf Of the current user
+ try
+ {
+  string accessToken = await _tokenAcquisition.GetAccessTokenForUserAsync(scopes);
+  dynamic me = await CallGraphApiOnBehalfOfUser(accessToken);
+  return me.UserPrincipalName;
+ }
+ catch (MsalUiRequiredException ex)
+ {
+  await _tokenAcquisition.ReplyForbiddenWithWwwAuthenticateHeaderAsync(scopes, ex);
+  return string.Empty;
+ }
+}
+```
