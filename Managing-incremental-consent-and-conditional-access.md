@@ -64,16 +64,9 @@ Alternatively, you can specify the scopes in the appsetttings.json file as a spa
 {
   "AzureAd": {
     "Instance": "https://login.microsoftonline.com/",
-    // more here
+    /* more here*/
   },
   "CalledApi": {
-    /*
-     'CalledApiScopes' contains space separated scopes of the Web API you want to call. This can be:
-      - a scope for a V2 application (for instance api:b3682cc7-8b30-4bd2-aaba-080c6bf0fd31/access_as_user)
-      - a scope corresponding to a V1 application (for instance <App ID URI>/.default, where  <App ID URI> is the
-        App ID URI of a legacy v1 Web application
-      Applications are registered in the https:portal.azure.com portal.
-    */
     "CalledApiScopes": "user.read mail.read",
     "CalledApiUrl": "https://graph.microsoft.com/v1.0"
   },
@@ -85,7 +78,7 @@ In
  [AuthorizeForScopes(ScopeKeySection = "CalledApi:CalledApiScopes")]
  public async Task<IActionResult> Index()
  {
-  var accessToken = tokenAcquisition.GetAccessTokenForUserAsync(new string[] {"user.read"});
+  var accessToken = tokenAcquisition.GetAccessTokenForUserAsync(scopesFromResources);
   // Call API
   return View();
  }
