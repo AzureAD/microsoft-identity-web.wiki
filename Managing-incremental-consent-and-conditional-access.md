@@ -1,4 +1,4 @@
-## Incremental consent and conditional access: they require user interaction
+## Incremental consent and conditional access: require user interaction
 
 ### Incremental consent and static permissions
 
