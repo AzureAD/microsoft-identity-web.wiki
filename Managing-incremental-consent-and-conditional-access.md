@@ -38,6 +38,27 @@ For web apps, it's also different depending if you implement an ASP.NET Core MVC
 
 In MVC controllers, you'll need to use the [AuthorizeForScopes] attribute on each controller action.
 
+```CSharp
+[Authorize]
+public class HomeController : Controller
+{
+ private readonly ITokenAcquisition _tokenAcquisition;
+
+ public HomeController(ITokenAcquisition tokenAcquisition)
+ {
+  _tokenAcquisition = tokenAcquisition;
+ }
+
+ [AuthorizeForScopes(ScopeKeySection = "CalledApi:CalledApiScopes")]
+ public async Task<IActionResult> Index()
+ {
+  var accessToken = tokenAcquisition.GetAccessTokenForUserAsync(new string[] {"user.read"});
+  // Call API
+  return View();
+ }
+}
+```
+
 ### In Razor pages
 
 In MVC controllers, you'll need to use the [AuthorizeForScopes] attribute on the class representing the Razor page.
