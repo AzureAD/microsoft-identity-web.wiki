@@ -114,6 +114,28 @@ namespace RazorSample.Pages
 
 In Blazor server, you'll need to inject a service, and catch the exceptions so that the user is re-signed-in and consents / performs conditional access. The code below presents a Blazor page named **callwebapi** in a Blazor server assembly.
 
+#### In the Startup.cs file
+
+You'll need to register the Microsoft Identity consent and conditional access handler service. For this, in startup.cs
+
+Replace
+
+
+```CSharp
+ services.AddServerSideBlazor();
+```
+
+by
+
+```CSharp
+ services.AddServerSideBlazor()
+         .AddMicrosoftIdentityConsentHandler();
+```
+
+#### In the Blazor page itself
+
+In each Blazor page acquiring tokens, you'll use the Microsoft Identity consent and conditional access handler service to handle the exception:
+
 You need to:
 - add a using for Microsoft.Identity.Web
 - inject the `MicrosoftIdentityConsentAndConditionalAccessHandler` service.
@@ -122,7 +144,7 @@ You need to:
   @inject MicrosoftIdentityConsentAndConditionalAccessHandler ConsentHandler
   ```
 
-- When you acquire your token, if you get an exception, you'll need to process it with the `MicrosoftIdentityConsentAndConditionalAccessHandler `:
+- When you acquire your token (or call a method that acquires a token), if you get an exception, you'll need to process it with the `MicrosoftIdentityConsentAndConditionalAccessHandler `:
   ```CSharp
     catch (Exception ex)
     {
@@ -161,6 +183,7 @@ else
     {
         try
         {
+            // downstreamAPI.CallWebApiAsync calls ITokenAcquisition.GetAccessTokenForUserAsync
             apiResult = await downstreamAPI.CallWebApiAsync("me");
         }
         catch (Exception ex)
