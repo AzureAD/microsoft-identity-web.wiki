@@ -102,9 +102,9 @@ cd webapp-calls-api
 dotnet new webapp2--auth  SingleOrg --called-api-url "https://localhost:12345" --called-api-scopes "api://{someguid}/access_as_user"
 ```
 
-## Use the Web app Blazor template
+## Use the Web app Blazor server template
 
-Blazor web app (Microsoft identity platform, Single Org)
+Blazor server web app (Microsoft identity platform, Single Org)
 
 ```Shell
 mkdir blazorserver
@@ -112,7 +112,7 @@ cd blazorserver
 dotnet new blazorserver2 --auth SingleOrg
 ```
 
-Blazor web app (Microsoft identity platform, Multiple Orgs)
+Blazor server web app (Microsoft identity platform, Multiple Orgs)
 
 ```Shell
 mkdir blazorserver-multi-org
@@ -120,14 +120,14 @@ cd blazorserver-multi-org
 dotnet new blazorserver2 --auth MultiOrg
 ```
 
-Blazor Web app Azure AD B2C
+Blazor server Web app Azure AD B2C
 
 ```Shell
 mkdir blazorserver-b2c
 cd blazorserver-b2c
 dotnet new blazorserver2 --auth IndividualB2C
 
-Web Blazor app calling Microsoft Graph
+Blazor server web app calling Microsoft Graph
 
 ```Shell
 mkdir blazorserver-graph
@@ -135,7 +135,7 @@ cd blazorserver-graph
 dotnet new blazorserver2 --auth  SingleOrg --calls-graph
 ```
 
-Web Blazor app calling a web API
+Blazor server web app calling a web API
 
 ```Shell
 mkdir blazorserver2 -calls-api
@@ -143,6 +143,55 @@ cd blazorserver2 -calls-api
 dotnet new blazorserver2 --auth  SingleOrg --called-api-url "https://localhost:12345" --called-api-scopes "api://{someguid}/access_as_user"
 ```
 
+## Use of the Blazor web assembly with hosted web api template
+
+echo "Test blazorwasm2, single-org"
+mkdir blazorwasm2-singleorg
+cd blazorwasm2-singleorg
+dotnet new blazorwasm2 --auth SingleOrg
+cd ..
+
+echo "Test blazorwasm2, single-org, calling Microsoft graph"
+mkdir blazorwasm2-singleorg-callsgraph
+cd blazorwasm2-singleorg-callsgraph
+dotnet new blazorwasm2 --auth SingleOrg --calls-graph
+cd ..
+
+echo "Test blazorwasm2, single-org, calling a downstream web API"
+mkdir blazorwasm2-singleorg-callswebapi
+cd blazorwasm2-singleorg-callswebapi
+dotnet new blazorwasm2 --auth SingleOrg --called-api-url "https://graph.microsoft.com/beta/me" --called-api-scopes "user.read"
+cd ..
+
+echo "Test blazorwasm2, single-org, with hosted blazor web server web api"
+mkdir blazorwasm2-singleorg-hosted
+cd blazorwasm2-singleorg-hosted
+dotnet new blazorwasm2 --auth SingleOrg  --hosted
+cd ..
+
+echo "Test blazorwasm2, single-org, with hosted blazor web server web api, calling microsoft graph"
+mkdir blazorwasm2-singleorg-callsgraph-hosted
+cd blazorwasm2-singleorg-callsgraph-hosted
+dotnet new blazorwasm2 --auth SingleOrg --calls-graph --hosted
+cd ..
+
+echo "Test blazorwasm2, single-org, with hosted blazor web server web api, calling a downstream web api"
+mkdir blazorwasm2-singleorg-callswebapi-hosted
+cd blazorwasm2-singleorg-callswebapi-hosted
+dotnet new blazorwasm2 --auth SingleOrg --called-api-url "https://graph.microsoft.com/beta/me" --called-api-scopes "user.read" --hosted
+cd ..
+
+echo "Test blazorwasm2, b2c"
+mkdir blazorwasm2-b2c
+cd blazorwasm2-b2c
+dotnet new blazorwasm2 --auth IndividualB2C
+cd ..
+
+echo "Test blazorwasm2, b2c, with hosted blazor web server web api"
+mkdir blazorwasm2-b2c-hosted
+cd blazorwasm2-b2c-hosted
+dotnet new blazorwasm2 --auth IndividualB2C  --hosted
+cd ..
 
 ### Example of a fully configured B2C Razor Web app
 
@@ -165,3 +214,4 @@ Navigate back to `ProjectTemplates\bin\Debug` and run:
 ```Shell
 dotnet new -u Microsoft.Identity.Web.ProjectTemplates
 ```
+
