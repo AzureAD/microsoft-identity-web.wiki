@@ -143,55 +143,72 @@ cd blazorserver2 -calls-api
 dotnet new blazorserver2 --auth  SingleOrg --called-api-url "https://localhost:12345" --called-api-scopes "api://{someguid}/access_as_user"
 ```
 
-## Use of the Blazor web assembly with hosted web api template
+## Use of the Blazor web assembly template
 
-echo "Test blazorwasm2, single-org"
+Blazor web assembly - single-org
+
+```Shell
 mkdir blazorwasm2-singleorg
 cd blazorwasm2-singleorg
 dotnet new blazorwasm2 --auth SingleOrg
-cd ..
+```
 
-echo "Test blazorwasm2, single-org, calling Microsoft graph"
+
+Blazor web assembly single-org, calling Microsoft graph"
+
+```Shell
 mkdir blazorwasm2-singleorg-callsgraph
 cd blazorwasm2-singleorg-callsgraph
 dotnet new blazorwasm2 --auth SingleOrg --calls-graph
-cd ..
+```
 
-echo "Test blazorwasm2, single-org, calling a downstream web API"
+Blazor web assembly single-org, calling a downstream web API"
+
+```Shell
 mkdir blazorwasm2-singleorg-callswebapi
 cd blazorwasm2-singleorg-callswebapi
 dotnet new blazorwasm2 --auth SingleOrg --called-api-url "https://graph.microsoft.com/beta/me" --called-api-scopes "user.read"
-cd ..
+```
 
-echo "Test blazorwasm2, single-org, with hosted blazor web server web api"
+Blazor web assembly, single-org, with hosted Blazor web server web API
+
+```Shell
 mkdir blazorwasm2-singleorg-hosted
 cd blazorwasm2-singleorg-hosted
 dotnet new blazorwasm2 --auth SingleOrg  --hosted
-cd ..
+```
 
-echo "Test blazorwasm2, single-org, with hosted blazor web server web api, calling microsoft graph"
+Blazor web assembly, single-org, with hosted Blazor web server web API calling microsoft graph"
+
+```Shell
 mkdir blazorwasm2-singleorg-callsgraph-hosted
 cd blazorwasm2-singleorg-callsgraph-hosted
 dotnet new blazorwasm2 --auth SingleOrg --calls-graph --hosted
-cd ..
+```
 
-echo "Test blazorwasm2, single-org, with hosted blazor web server web api, calling a downstream web api"
+Blazor web assembly, single-org, with hosted Blazor web server web API calling a downstream web api
+
+```Shell
 mkdir blazorwasm2-singleorg-callswebapi-hosted
 cd blazorwasm2-singleorg-callswebapi-hosted
 dotnet new blazorwasm2 --auth SingleOrg --called-api-url "https://graph.microsoft.com/beta/me" --called-api-scopes "user.read" --hosted
-cd ..
+```
 
-echo "Test blazorwasm2, b2c"
+Blazor web assembly, B2C
+
+```Shell
 mkdir blazorwasm2-b2c
 cd blazorwasm2-b2c
 dotnet new blazorwasm2 --auth IndividualB2C
-cd ..
+```
 
-echo "Test blazorwasm2, b2c, with hosted blazor web server web api"
+Blazor web assembly, B2C, with hosted Blazor web server B2C web API
+
+```Shell
 mkdir blazorwasm2-b2c-hosted
 cd blazorwasm2-b2c-hosted
 dotnet new blazorwasm2 --auth IndividualB2C  --hosted
-cd ..
+```
 
 ### Example of a fully configured B2C Razor Web app
 
