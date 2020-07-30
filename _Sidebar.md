@@ -11,6 +11,7 @@
 - [Web app template](web-app-template)
 - [Web app troubleshooting](web-app-troubleshooting)
 - [Deploy to App Services Linux containers or with proxies](Deploying-Web-apps-to-App-services-as-Linux-containers)
+- [Adding support to call an API to a Web app](adding-call-api-to-web-app)
 
 #### Web APIs / daemon apps
 - [Web APIs](web-apis)
