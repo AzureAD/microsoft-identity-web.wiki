@@ -14,6 +14,14 @@ dotnet pack
 ```
 
 ## Install the templates in dotnet core
+
+```Shell
+cd bin
+cd Debug
+dotnet new -i Microsoft.Identity.Web.ProjectTemplates::0.2.0-preview
+```
+or
+
 ```Shell
 cd bin
 cd Debug
