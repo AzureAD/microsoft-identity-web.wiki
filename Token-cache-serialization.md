@@ -52,3 +52,5 @@ To use the session token cache, update `Startup.cs`:
    - add the `services.AddSessionTokenCaches();` after `.AddMicrosoftWebAppCallsWebApi(Configuration);`
 - in the `Configure(IApplicationBuilder app, IWebHostEnvironment env)`
    - add `app.UseSession();` before `app.UseAuthentication();`
+
+**Note:** Because session token caches are added with scoped lifetime, they should not be used when `TokenAcquisition` is also used as a singleton (for example, when using Microsoft Graph SDK).
