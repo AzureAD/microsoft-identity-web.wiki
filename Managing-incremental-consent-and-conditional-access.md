@@ -27,10 +27,13 @@ You can choose to not handle incremental consent, however, you should handle con
 ### How to handle conditional access and incremental consent: depends on your type of app / technology
 
 The way for your app to handle conditional access and incremental consent is different depending on if you are building:
-- a web app (where interaction is possible with the user), 
-- or a web API (where interaction is not possible, and therefore where the information needs to be propagated back to the client). 
+- a [web app](#handling-incremental-consent-or-conditional-access-in-web-apps) (where interaction is possible with the user), 
+- or a [web API](#handling-incremental-consent-or-conditional-access-in-web-apis) (where interaction is not possible, and therefore where the information needs to be propagated back to the client). 
 
-For web apps, it's also different depending if you implement an ASP.NET Core MVC controller, a Blazor page, or a Razor page.
+For web apps, it's also different depending on the technology you use:
+- ASP.NET Core [MVC controller](#in-mvc-controllers), 
+- [Razor page](#in-razor-pages)
+- or a [Blazor page](#in-blazor-server).
 
 ## Handling incremental consent or conditional access in web apps
 
