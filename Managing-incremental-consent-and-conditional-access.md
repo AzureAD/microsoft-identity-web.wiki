@@ -37,9 +37,9 @@ For web apps, it's also different depending on the technology you use:
 
 ## Handling incremental consent or conditional access in web apps
 
-### 
+### Startup.cs
 
-In web apps, handling conditional access and incremental consent requires an AccountController in the **MicrosoftIdentity** area. Microsoft.Identity.Web provides a default account controller [AccountController](https://github.com/AzureAD/microsoft-identity-web/blob/master/src/Microsoft.Identity.Web.UI/Areas/MicrosoftIdentity/Controllers/AccountController.cs) in **Microsoft.Identity.Web.UI**. To use it you'll need to add `.AddMicrosoftIdentityUI()` to `AddControllersWithViews` in the ` ConfigureServices(IServiceCollection services)` method in your **startup.cs** file:
+In web apps, handling conditional access and incremental consent requires an `AccountController` in the **MicrosoftIdentity** area. Microsoft.Identity.Web provides a default account controller [AccountController](https://github.com/AzureAD/microsoft-identity-web/blob/master/src/Microsoft.Identity.Web.UI/Areas/MicrosoftIdentity/Controllers/AccountController.cs) in **Microsoft.Identity.Web.UI**, as well as default Razor [pages](https://github.com/AzureAD/microsoft-identity-web/tree/master/src/Microsoft.Identity.Web.UI/Areas/MicrosoftIdentity/Pages/Account), which you can [override](https://docs.microsoft.com/aspnet/core/razor-pages/ui-class?tabs=visual-studio#override-views-partial-views-and-pages) in your application . To use it you'll need to add `.AddMicrosoftIdentityUI()` to `AddControllersWithViews` in the ` ConfigureServices(IServiceCollection services)` method in your **startup.cs** file:
 
 ```CSharp
 public void ConfigureServices(IServiceCollection services)
