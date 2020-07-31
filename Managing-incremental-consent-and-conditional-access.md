@@ -39,10 +39,15 @@ For web apps, it's also different depending on the technology you use:
 
 ### In MVC controllers
 
-In MVC controllers, you'll need to use the [AuthorizeForScopes] attribute on each controller action.
+In MVC controllers, you'll need to use the `[AuthorizeForScopes]` attribute:
+- on the controller itself. This will provide the default scope for all actions in the controller, unless you add an `[AuthorizeForScopes]` attribute on a particular action
+- on controller actions when you want an action to have a different (probably more granular) scope.
+
+The code snippet shows the Authorize for scopes attribute using "user.read" on all actions but `{"user.read", "user.write"}` on the `Write` controller action:
 
 ```CSharp
 [Authorize]
+[AuthorizeForScopes(Scopes = new string[] {"user.read"})]
 public class HomeController : Controller
 {
  private readonly ITokenAcquisition _tokenAcquisition;
@@ -52,17 +57,25 @@ public class HomeController : Controller
   _tokenAcquisition = tokenAcquisition;
  }
 
- [AuthorizeForScopes(Scopes = new string[] {"user.read"})]
  public async Task<IActionResult> Index()
  {
   var accessToken = tokenAcquisition.GetAccessTokenForUserAsync(new string[] {"user.read"});
   // Call API
   return View();
  }
+
+ [AuthorizeForScopes(Scopes = new string[] {"user.write"})]
+ public async Task<IActionResult> Write()
+ {
+  var accessToken = tokenAcquisition.GetAccessTokenForUserAsync(new string[] {"user.read", "user.write"});
+  // Call API
+  return View();
+ }
 }
 ```
 
-Alternatively, you can specify the scopes in the appsetttings.json file as a space separated strings
+Alternatively to hard coding the scopes in the code, you can specify the scopes in the appsetttings.json file as a space separated strings, and reference the corresponding configuration section/key in the code using the `ScopeKeySection` property of the `AuthorizeForScopes` attribute.
+
 ```JSON
 {
   "AzureAd": {
