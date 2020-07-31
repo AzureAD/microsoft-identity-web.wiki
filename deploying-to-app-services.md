@@ -1,4 +1,4 @@
-When you deploy your web app or web API to Azure web services, make sure that you turn off the App Services authentication even if the messsage in app sercices tells you that anonymous access is enabled. Indeed it is enabled at that level, but your web app or web API is protected by Microsoft.identity.Web
+When you deploy your web app or web API to Azure web services, make sure that you **turn off** the App Services authentication even if the message in app services tells you that anonymous access is enabled. Indeed it is enabled at that level, but your web app or web API is protected by Microsoft.identity.Web
 
 ![image](https://user-images.githubusercontent.com/13203188/89042701-a6097d80-d347-11ea-88e7-b2c12ec767c8.png)
 
