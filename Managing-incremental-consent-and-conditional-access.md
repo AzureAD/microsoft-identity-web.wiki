@@ -64,7 +64,7 @@ public class HomeController : Controller
   return View();
  }
 
- [AuthorizeForScopes(Scopes = new string[] {"user.write"})]
+ [AuthorizeForScopes(Scopes = new string[] {"user.read", "user.write"})]
  public async Task<IActionResult> Write()
  {
   var accessToken = tokenAcquisition.GetAccessTokenForUserAsync(new string[] {"user.read", "user.write"});
