@@ -37,6 +37,42 @@ For web apps, it's also different depending on the technology you use:
 
 ## Handling incremental consent or conditional access in web apps
 
+### 
+
+In web apps, handling conditional access and incremental consent requires an AccountController in the **MicrosoftIdentity** area. Microsoft.Identity.Web provides a default account controller [AccountController](https://github.com/AzureAD/microsoft-identity-web/blob/master/src/Microsoft.Identity.Web.UI/Areas/MicrosoftIdentity/Controllers/AccountController.cs) in **Microsoft.Identity.Web.UI**. To use it you'll need to add `.AddMicrosoftIdentityUI()` to `AddControllersWithViews` in the ` ConfigureServices(IServiceCollection services)` method in your **startup.cs** file:
+
+```CSharp
+public void ConfigureServices(IServiceCollection services)
+{
+ services.AddMicrosoftWebAppAuthentication(Configuration, "AzureAd")
+         .AddMicrosoftWebAppCallsWebApi(Configuration,
+                                        scopes,
+                                       "AzureAd")
+         .AddInMemoryTokenCaches();
+
+ // more here
+ services.AddControllersWithViews()
+         .AddMicrosoftIdentityUI();
+}
+```
+
+You'll also need to make sure that routes are mapped to the controller, which might not be the case by default if you author a Blazor application and don't use the Microsoft.Identity.Web templates. For this make sure that in the `app.UseEndPoints` delegate in the `Configure(IApplicationBuilder app, IWebHostEnvironment env)` method, you call `endpoints.MapControllers()` 
+
+```CSharp
+public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
+{
+  app.UseAuthentication();
+  app.UseAuthorization();
+
+  // more here
+  app.UseEndpoints(endpoints =>
+  {
+   endpoints.MapControllers();
+   // More here
+  });
+}
+```
+
 ### In MVC controllers
 
 In MVC controllers, you'll need to use the `[AuthorizeForScopes]` attribute:
