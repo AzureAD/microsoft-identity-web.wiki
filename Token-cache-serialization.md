@@ -4,7 +4,7 @@ For web apps that call web APIs and web APIs that call downstream APIs, the libr
 | ---------------- | --------- | ------------ |
 | `AddInMemoryTokenCaches` | `TokenCacheProviders.InMemory` | This implementation is great in samples. It's also good for production applications provided you don't mind if the token cache is lost when the web app is restarted. `AddInMemoryTokenCaches` takes an optional parameter of type `MsalMemoryTokenCacheOptions` that enables you to specify the duration after which the cache entry will expire unless it's used.
 | `AddSessionTokenCaches` | `TokenCacheProviders.Session` | This token cache is bound to the user session. This option isn't ideal if the ID token is too large because it contains too many claims as the cookie would be too large.
-| `AddDistributedTokenCaches` | `TokenCacheProviders.Distributed` | This token cache is an for the ASP.NET Core `IDistributedCache` implementation, therefore enabling you to choose between a distributed memory cache, a Redis cache, a distributed NCache, or a SQL Server cache. For details about the `IDistributedCache` implementations, see [Distributed Memory Cache](https://docs.microsoft.com/aspnet/core/performance/caching/distributed#distributed-memory-cache) documentation.
+| `AddDistributedTokenCaches` | `TokenCacheProviders.Distributed` | This token cache is for the ASP.NET Core `IDistributedCache` implementation, therefore enabling you to choose between a distributed memory cache, a Redis cache, a distributed NCache, Azure Cosmos DB or a SQL Server cache. For details about the `IDistributedCache` implementations, see [Distributed Memory Cache](https://docs.microsoft.com/aspnet/core/performance/caching/distributed#distributed-memory-cache) documentation.
 
 ### In-memory token cache
 
@@ -33,6 +33,14 @@ services.AddStackExchangeRedisCache(options =>
 {
  options.Configuration = "localhost";
  options.InstanceName = "SampleInstance";
+});
+// Or a Cosmos DB cache
+services.AddCosmosCache((CosmosCacheOptions cacheOptions) =>
+{
+    cacheOptions.ContainerName = Configuration["CosmosCacheContainer"];
+    cacheOptions.DatabaseName = Configuration["CosmosCacheDatabase"];
+    cacheOptions.ClientBuilder = new CosmosClientBuilder(Configuration["CosmosConnectionString"]);
+    cacheOptions.CreateIfNotExists = true;
 });
 
 // Or even a SQL Server token cache
