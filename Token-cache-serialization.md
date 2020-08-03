@@ -34,6 +34,7 @@ services.AddStackExchangeRedisCache(options =>
  options.Configuration = "localhost";
  options.InstanceName = "SampleInstance";
 });
+
 // Or a Cosmos DB cache
 services.AddCosmosCache((CosmosCacheOptions cacheOptions) =>
 {
