@@ -18,14 +18,14 @@ dotnet pack
 ```Shell
 cd bin
 cd Debug
-dotnet new -i Microsoft.Identity.Web.ProjectTemplates::0.2.0-preview
+dotnet new -i Microsoft.Identity.Web.ProjectTemplates::0.2.1-preview
 ```
 or
 
 ```Shell
 cd bin
 cd Debug
-dotnet new -i Microsoft.Identity.Web.ProjectTemplates.0.2.0-preview.nupkg
+dotnet new -i Microsoft.Identity.Web.ProjectTemplates.0.2.1-preview.nupkg
 ```
 
 ## Use the Web API template
