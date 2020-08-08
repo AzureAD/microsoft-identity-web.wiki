@@ -274,3 +274,14 @@ public async Task<string> CallGraphApiOnBehalfOfUser()
  }
 }
 ```
+
+Note that in some cases (Blazor applications, SignalR), `ReplyForbiddenWithWwwAuthenticateHeaderAsync` cannot access the HttpContext, and you'll get an InvalidOperationException with the following message: "IDW10002: Current HttpContext and HttpResponse argument are null. Pass an HttpResponse argument. ". If that's the case, you can pass the HTtpResponse as the last argument:
+
+```CSharp
+ catch (MsalUiRequiredException ex)
+ {
+  await _tokenAcquisition.ReplyForbiddenWithWwwAuthenticateHeaderAsync(scopes, ex, HttpContext.Reponse);
+  return string.Empty;
+ }
+}
+```
