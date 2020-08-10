@@ -21,6 +21,7 @@
 
 ### Advanced topics
 - [Customization](customization)
+- [Daemon scenarios](daemon-scenarios)
 - [Utility classes](utility-classes)
 - [Using certificates](Using-certificates)
 - [SameSite cookies](SameSite-Cookies)
