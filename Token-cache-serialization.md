@@ -63,3 +63,24 @@ To use the session token cache, update `Startup.cs`:
    - add `app.UseSession();` before `app.UseAuthentication();`
 
 **Note:** Because session token caches are added with scoped lifetime, they should not be used when `TokenAcquisition` is also used as a singleton (for example, when using Microsoft Graph SDK).
+
+
+## Managing the expiry
+
+To manage the expiry, you can change the propeorties of the `MsalDistributedTokenCacheAdapterOptions`. For instance
+
+In `appsettings.json` you could add a new section
+
+
+```JSon
+  "RedisOptions": {
+    "AbsoluteExpirationRelativeToNow":  "72:00:00"
+  }
+```
+
+Which is then referenced in the `startup.cs` file:
+
+```CSharp
+services.Configure<MsalDistributedTokenCacheAdapterOptions>(Configuration.GetSection("RedisOptions"));
+```
+
