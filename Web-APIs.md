@@ -137,6 +137,67 @@ public class Startup
 }
 ```
 
+### Verification of scopes or app roles in the controller actions
+
+In the controller methods, protected web APIs needs to verify that the the token used to called them has the right:
+- scopes in the case of APIs called on behalf of a user
+- app roles, in the case of APIs called by daemon applications
+
+#### Verify scopes in Web APIs called on behalf of users
+
+A Web API that is called on behalf of users needs to verify the scopes in the controller actions using the `VerifyUserHasAnyAcceptedScope` extension method on the HttpContext.
+
+```CSharp
+[Authorize]
+public class HomeController : Controller
+{
+ static string[] scopeRequiredByAPI = new string[] { "access_as_user" };
+  ...
+  public async Task<IActionResult> Action()
+  {
+   HttpContext.VerifyUserHasAnyAcceptedScope(scopeRequiredByAPI);
+  {
+  }
+```
+
+#### Web APIs called by daemon apps (using client credential flow)
+
+A Web API that accepts daemon applications need to verify the application roles in the controller actions
+
+```CSharp
+[Authorize]
+public class HomeController : Controller
+{
+  public async Task<IActionResult> Action()
+  {
+   HttpContext.ValidateAppRole("acceptedRole1")
+   // Do the work
+  }
+```
+
+Alternatively, it can use the `[Authorize("role")]` attributes on the controller or an action (or a razor page)
+
+```CSharp
+[Authorize("role")]
+MyController
+```
+
+But for this, you'll need to map the Role claim to "roles" in the startup.cs
+
+
+```CSharp
+ services.Configure<OpenIdConnectOptions>(OpenIdConnectDefaults.AuthenticationScheme, options =>
+ {
+    // The claim in the Jwt token where App roles are available.
+    options.TokenValidationParameters.RoleClaimType = "roles";
+ });
+```
+
+this is not the best solution if you also need to do authorization based on groups.
+
+For details see the Web app incremental tutorial on [authorization by roles and groups](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2/tree/master/5-WebApp-AuthZ).
+
+
 ### Protected web APIs that call downstream APIs on behalf of a user - Startup.cs
 
 #### Azure AD
@@ -236,6 +297,16 @@ Given that the web API isn't capable of performing such interaction itself, the 
 
 ### Web APIs that acquire tokens on their own behalf (daemon scenarios, client credential flow)
 
+A Web API that accepts daemon applications need to verify the application roles in the controller actions
+
+```CSharp
+HttpContext.ValidateAppRole("acceptedRole1")
+```
+
+
+
+
+
 If your Web API wants to call a downstream web API on behalf of itself (not of behalf of a user), you can use `ITokenAcquisition.GetAccessTokenForAppAsync in the controller. The code in the startup.cs file is the same as when you call an API on behalf of a user, and the constructor of your controller or Razor page injects an `ITokenAcquisition` service.
 
 ```CSharp
@@ -247,6 +318,8 @@ public class HomeController : Controller
   public async Task<IActionResult> Action()
   {
    string[] scopes = new []{"users.read.all"};
+   HttpContext.ValidateAppRole("acceptedRole1")
+
    string token = await tokenAcquisition.GetAccessTokenForAppAsync(scopes);
    ...
    // call the downstream API with the bearer token in the Authorize header
