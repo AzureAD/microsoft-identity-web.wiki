@@ -4,7 +4,7 @@ The Microsoft Identity Web library also enables web APIs to work with the Micros
 
 ![WebApiAuthentionBuilderExtensions](https://user-images.githubusercontent.com/19942418/78593281-3c46f000-77fb-11ea-81d2-17dff33f721e.png)
 
-### Protected web APIs - Startup.cs
+## Protected web APIs - Startup.cs
 
 Assuming you have a similar configuration in `appsettings.json`:
 
@@ -83,7 +83,7 @@ See also:
 - [ASP.NET Core Web API incremental tutorial](https://github.com/Azure-Samples/active-directory-dotnet-native-aspnetcore-v2) chapter 1.1, [Protect the web API](https://github.com/Azure-Samples/active-directory-dotnet-native-aspnetcore-v2/tree/master/1.%20Desktop%20app%20calls%20Web%20API)
 - [Protected web API](https://docs.microsoft.com/azure/active-directory/develop/scenario-protected-web-api-overview) scenario overview in the Microsoft identity platform documentation, and related articles
 
-#### What if the App ID URI of your application is not api://{ClientID}
+### What if the App ID URI of your application is not api://{ClientID}
 
 The configuration file above assumes that the App ID URI for your application (the base segment of scopes exposed by your Web API) is api://{ClientID}. This is the default when your register your application with the application registration portal. However, you can override it. In that case, you'll want to explicitly set the `Audience` in your configuration to match the App ID URI for your Web API
 
@@ -198,9 +198,9 @@ this is not the best solution if you also need to do authorization based on grou
 For details see the Web app incremental tutorial on [authorization by roles and groups](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2/tree/master/5-WebApp-AuthZ).
 
 
-### Protected web APIs that call downstream APIs on behalf of a user - Startup.cs
+## Protected web APIs that call downstream APIs on behalf of a user - Startup.cs
 
-#### Azure AD
+### Azure AD
 
 If you want your web API to, moreover, call downstream web APIs, add the `.AddMicrosoftWebApiCallsWebApi()` line, and then choose a token cache implementation, for example `.AddInMemoryTokenCaches()`:
 
@@ -227,7 +227,7 @@ As with web apps, you can choose various token cache implementations.
 If you're certain that your web API will need some specific scopes, you can optionally pass them as arguments to `AddMicrosoftWebApiCallsWebApi`.
 
 
-#### Azure AD B2C
+### Azure AD B2C
 
 For Azure AD B2C, the code will be:
 
@@ -289,7 +289,7 @@ public class HomeController : Controller
   }
 ```
 
-#### Handle conditional access
+### Handle conditional access
 
 When your web API tries to get a token for the downstream API, the token acquisition service may throw a `MsalUiRequiredException`. The `MsalUiRequiredException` indicates that the user on the client calling the web API needs to perform additional actions, for example, multi-factor authentication.
 
@@ -302,10 +302,6 @@ A Web API that accepts daemon applications need to verify the application roles 
 ```CSharp
 HttpContext.ValidateAppRole("acceptedRole1")
 ```
-
-
-
-
 
 If your Web API wants to call a downstream web API on behalf of itself (not of behalf of a user), you can use `ITokenAcquisition.GetAccessTokenForAppAsync in the controller. The code in the startup.cs file is the same as when you call an API on behalf of a user, and the constructor of your controller or Razor page injects an `ITokenAcquisition` service.
 
