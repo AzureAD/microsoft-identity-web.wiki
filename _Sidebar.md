@@ -31,6 +31,7 @@
 
 ### News
 - [Microsoft Identity Web 0.1.x to 0.2.x migration](Migrating-from-0.1.x-to-0.2.x)
+- [Microsoft Identity Web 0.3.0](0.3.0-preview)
 
 ### Contribute
 - [Overview](Contributing-Overview)
