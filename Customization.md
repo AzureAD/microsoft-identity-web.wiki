@@ -1,6 +1,6 @@
 If you want to customize options, like `OpenIdConnectOptions` or `JwtBearerOptions`, but still want to benefit from the implementation provided by Microsoft Identity Web; you can do so by using `Configure` and `PostConfigure` methods in `Startup.cs`.
 
-Let's take, for example, the `AddMicrosoftWebApi` or `AddMicrosoftWebApiAuthentication` methods (used to be `AddProtectedWebApi` in Microsoft Identity Web 0.1.x). In it, you'll see this event set up:
+Let's take, for example, the `AddMicrosoftIdentityWebApi` or `AddMicrosoftIdentityWebApiAuthentication` methods (used to be `AddProtectedWebApi` in Microsoft Identity Web 0.1.x). In it, you'll see this event set up:
 
 ```csharp
 options.Events.OnTokenValidated = async context =>
@@ -20,7 +20,7 @@ options.Events.OnTokenValidated = async context =>
 Say you want to augment the current `ClaimsPrincipal` by adding claims to it, and you have to do it on `OnTokenValidated`. However, you don't want to lose the `UnauthorizedAccessException` check existing in the event. To do so, in your `Startup.cs`, you'd have:
 
 ```csharp
-services.AddMicrosoftWebApiAuthentication(Configuration);
+services.AddMicrosoftIdentityWebApiAuthentication(Configuration);
 services.Configure<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme, options =>
 {
   var existingOnTokenValidatedHandler = options.Events.OnTokenValidated ;

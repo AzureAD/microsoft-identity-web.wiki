@@ -62,7 +62,7 @@ public class Startup
   public void ConfigureServices(IServiceCollection services)
   {
    ...
-      services.AddMicrosoftWebAppAuthentication(Configuration);
+      services.AddMicrosoftIdentityWebAppAuthentication(Configuration);
    ...
   }
   ...
@@ -75,14 +75,14 @@ This method adds authentication with the Microsoft identity platform. This inclu
 
 ##### Using delegate events
 
-`AddMicrosoftWebApp` (applied to authentication builders) has another override, which takes delegates instead of a configuration section. The override with
-a configuration section actually calls the override with delegates. See the source code for [AddMicrosoftWebApp with configuration section](https://github.com/AzureAD/microsoft-identity-web/blob/2f133d17230bf753acbd7b70ceb5a0a3378adaba/src/Microsoft.Identity.Web/WebAppExtensions/WebAppAuthenticationBuilderExtensions.cs#L36)
+`AddMicrosoftIdentityWebApp` (applied to authentication builders) has another override, which takes delegates instead of a configuration section. The override with
+a configuration section actually calls the override with delegates. See the source code for [AddMicrosoftIdentityWebApp with configuration section](https://github.com/AzureAD/microsoft-identity-web/blob/2f133d17230bf753acbd7b70ceb5a0a3378adaba/src/Microsoft.Identity.Web/WebAppExtensions/WebAppAuthenticationBuilderExtensions.cs#L36)
 
 In advanced scenarios you might want to add configuration by code, or if you want to subscribe to OpenIdConnect events. For instance if you want to provide a custom processing when the token is validated, you could use code like the following:
 
 ```csharp
 services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
-        .AddMicrosoftWebApp(options =>
+        .AddMicrosoftIdentityWebApp(options =>
 {
     Configuration.Bind("AzureAD", options);
     options.Events ??= new OpenIdConnectEvents();
@@ -104,7 +104,7 @@ In the above code, your handler will be executed after any existing handlers. In
 
 ```csharp
 services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
-        .AddMicrosoftWebApp(options =>
+        .AddMicrosoftIdentityWebApp(options =>
 {
     Configuration.Bind("AzureAD", options);
     options.Events ??= new OpenIdConnectEvents();
@@ -132,7 +132,7 @@ public class Startup
   {
    ...
       services.AddAuthentication("MyAuthenticationScheme")
-              .AddMicrosoftWebApp(Configuration, 
+              .AddMicrosoftIdentityWebApp(Configuration, 
                  openIdConnectAuthenticationScheme: "MyAuthenticationScheme");
    ...
   }
@@ -148,7 +148,7 @@ See also:
 
 #### With Azure AD B2C
 
-The principle is the same, except that the appsettings.json has generally a section named "AzureAdB2C" (but you can choose the name you want, provided it's consistent with what you use in the `AddMicrosoftWebApp` method, and you need to declare policies.
+The principle is the same, except that the appsettings.json has generally a section named "AzureAdB2C" (but you can choose the name you want, provided it's consistent with what you use in the `AddMicrosoftIdentityWebApp` method, and you need to declare policies.
 
 ```json
 {
@@ -173,7 +173,7 @@ public class Startup
   public void ConfigureServices(IServiceCollection services)
   {
    ...
-      AddMicrosoftWebApp(Configuration, "AzureAdB2C");
+      AddMicrosoftIdentityWebApp(Configuration, "AzureAdB2C");
    ...
   }
   ...
@@ -188,7 +188,7 @@ See also:
 
 ### Web apps that sign in users and call web APIs on behalf of the signed-in user - Startup.cs
 
-If you want your web app to call web APIs, add the `.AddMicrosoftWebAppCallsWebApi()` line, and then choose a token cache implementation, for example `.AddInMemoryTokenCaches()`:
+If you want your web app to call web APIs, add the `.EnableTokenAcquisitionToCallDownstreamApi()` line, and then choose a token cache implementation, for example `.AddInMemoryTokenCaches()`:
 
 ![WebAppBuilderExtensionsMethods](https://user-images.githubusercontent.com/19942418/78593320-4b2da280-77fb-11ea-9c65-7a7714cc6514.png)
 
@@ -204,24 +204,23 @@ public class Startup
   public void ConfigureServices(IServiceCollection services)
   {
    ...
-   services.AddMicrosoftWebAppAuthentication(Configuration)
-           .AddMicrosoftWebAppCallsWebApi(Configuration,
-                                          new string[] { scopesToRequest })
-           .AddInMemoryTokenCaches();
+   services.AddMicrosoftIdentityWebAppAuthentication(Configuration)
+                .EnableTokenAcquisitionToCallDownstreamApi(new string[] { scopesToRequest })
+                     .AddInMemoryTokenCaches();
    ...
   }
   ...
 }
 ```
 
-By default, `AddMicrosoftWebAppAuthentication` and the override of `AddMicrosoftWebApp` taking a configuration object get the configuration from the "AzureAD" section of the configuration files. It has
+By default, `AddMicrosoftIdentityWebAppAuthentication` and the override of `AddMicrosoftIdentityWebApp` taking a configuration object get the configuration from the "AzureAD" section of the configuration files. It has
 several parameters you can change.
 
 The proposed token cache serialization is in memory. You can also use the session cache, or various distributed caches.
 
 #### Optimization
 
-Note that you don't need to pass-in the scopes to request when calling `AddMicrosoftWebAppCallsWebApi`. You can do that just in time in the controller (see [Web app controller](#web-app-controller) below)
+Note that you don't need to pass-in the scopes to request when calling `EnableTokenAcquisitionToCallDownstreamApi`. You can do that just in time in the controller (see [Web app controller](#web-app-controller) below)
 
 
 ```CSharp
@@ -233,9 +232,9 @@ public class Startup
   public void ConfigureServices(IServiceCollection services)
   {
    ...
-   services.AddMicrosoftWebAppAuthentication(Configuration)
-           .AddWebAppCallsWebApi(Configuration)
-           .AddInMemoryTokenCaches();
+   services.AddMicrosoftIdentityWebAppAuthentication(Configuration)
+                .EnableTokenAcquisitionToCallDownstreamApi()
+                  .AddInMemoryTokenCaches();
    ...
   }
   ...
@@ -263,7 +262,7 @@ public class HomeController : Controller
   ...
 ```
 
-Then, in your controller actions, call `ITokenAcquisition.GetAccessTokenForUserAsync`, passing the scopes for which to request a token. The other methods of ITokenAcquisition are used from the `AddMicrosoftWebAppCallsWebApi()` method and similar methods for web APIs (see below).
+Then, in your controller actions, call `ITokenAcquisition.GetAccessTokenForUserAsync`, passing the scopes for which to request a token. The other methods of ITokenAcquisition are used from the `EnableTokenAcquisitionToCallDownstreamApi()` method and similar methods for web APIs (see below).
 
 ```CSharp
 [Authorize]

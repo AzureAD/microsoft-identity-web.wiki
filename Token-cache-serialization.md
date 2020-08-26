@@ -11,7 +11,7 @@ For web apps that call web APIs and web APIs that call downstream APIs, the libr
 To use the in-memory token cache, update `Startup.cs`:
 - add `using Microsoft.Identity.Web.TokenCacheProviders.InMemory;`
 - in the `ConfigureServices(IServiceCollection services)` method:
-   - add the `services.AddInMemoryTokenCaches();` after `.AddMicrosoftWebAppCallsWebApi(Configuration);`
+   - add the `services.AddInMemoryTokenCaches();` after `.EnableTokenAcquisitionToCallDownstreamApi();`
 
 ### Distributed token cache
 
@@ -19,9 +19,9 @@ Examples of possible distributed caches:
 
 ```CSharp
 // or use a distributed Token Cache by adding
-    services.AddMicrosoftWebAppAuthentication(Configuration);
-    services.AddMicrosoftWebAppCallsWebApi(Configuration, new string[] { scopesToRequest })
-            .AddDistributedTokenCaches();
+    services.AddMicrosoftIdentityWebAppAuthentication(Configuration);
+            .EnableTokenAcquisitionToCallDownstreamApi(new string[] { scopesToRequest })
+               .AddDistributedTokenCaches();
 
 // and then choose your implementation
 
@@ -58,7 +58,7 @@ services.AddDistributedSqlServerCache(options =>
 To use the session token cache, update `Startup.cs`:
 - add `using Microsoft.Identity.Web.TokenCacheProviders.Session;`
 - in the `ConfigureServices(IServiceCollection services)` method:
-   - add the `services.AddSessionTokenCaches();` after `.AddMicrosoftWebAppCallsWebApi(Configuration);`
+   - add the `services.AddSessionTokenCaches();` after `.EnableTokenAcquisitionToCallDownstreamApi();`
 - in the `Configure(IApplicationBuilder app, IWebHostEnvironment env)`
    - add `app.UseSession();` before `app.UseAuthentication();`
 

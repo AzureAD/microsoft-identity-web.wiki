@@ -8,7 +8,7 @@ Your startup.cs has the following content:
 public void ConfigureServices(IServiceCollection services)
 {
  services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
-   .AddMicrosoftWebApi(Configuration, "AzureAd");
+   .AddMicrosoftIdentityWebApi(Configuration, "AzureAd");
  /// 
 }
 ```
@@ -44,11 +44,11 @@ And you now want call a web API. Here is how to proceed.
 
 ## Update the startup.cs to add support for calling a Web API:
 
-Add the following methods after `AddMicrosoftWebApi`:
+Add the following methods after `AddMicrosoftIdentityWebApi`:
 
 ```CSharp
-   .AddMicrosoftWebApiCallsWebApi(Configuration)
-   .AddInMemoryTokenCaches();
+   .EnableTokenAcquisitionToCallDownstreamApi()
+       .AddInMemoryTokenCaches();
 ```
 producing:
 
@@ -56,9 +56,9 @@ producing:
 public void ConfigureServices(IServiceCollection services)
 {
  services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
-   .AddMicrosoftWebApi(Configuration, "AzureAd")
-   .AddMicrosoftWebApiCallsWebApi(Configuration)
-   .AddInMemoryTokenCaches();
+   .AddMicrosoftIdentityWebApi(Configuration, "AzureAd")
+       .EnableTokenAcquisitionToCallDownstreamApi()
+           .AddInMemoryTokenCaches();
 }
 ```
 

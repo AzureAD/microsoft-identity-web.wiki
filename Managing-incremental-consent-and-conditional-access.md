@@ -44,11 +44,9 @@ In web apps, handling conditional access and incremental consent requires an `Ac
 ```CSharp
 public void ConfigureServices(IServiceCollection services)
 {
- services.AddMicrosoftWebAppAuthentication(Configuration, "AzureAd")
-         .AddMicrosoftWebAppCallsWebApi(Configuration,
-                                        scopes,
-                                       "AzureAd")
-         .AddInMemoryTokenCaches();
+ services.AddMicrosoftIdentityWebAppAuthentication(Configuration, "AzureAd")
+           .EnableTokenAcquisitionToCallDownstreamApi(scopes)
+             .AddInMemoryTokenCaches();
 
  // more here
  services.AddControllersWithViews()

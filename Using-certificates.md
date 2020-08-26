@@ -76,7 +76,7 @@ See [Specifying certificates](#specifying-certificates) below for all the ways t
 
 #### Describing client certificates to use programmatically
 
-You can also specify the certificate description programmatically. For this you add `CertificateDescription` instances to the `ClientCertificates` property of `MicrosoftIdentityOptions`. You can then use some of the overloads of `AddMicrosoftWebApp`, `AddMicrosoftWebAppCallsWebApi` and `AddMicrosoftWebApiCallsWebApi` using delegates to set the `MicrosoftIdentityOptions` (used to be `AddSignIn`, `AddWebAppCallsProtectedWebApi` and `AddWebApiCallsProtectedWebApi` in Microsoft.Identity.Web 0.1.x)
+You can also specify the certificate description programmatically. For this you add `CertificateDescription` instances to the `ClientCertificates` property of `MicrosoftIdentityOptions`. You can then use some of the overloads of `AddMicrosoftIdentityWebApp`, `EnableTokenAcquisitionToCallDownstreamApi` using delegates to set the `MicrosoftIdentityOptions` (used to be `AddSignIn`, `AddWebAppCallsProtectedWebApi` and `AddWebApiCallsProtectedWebApi` in Microsoft.Identity.Web 0.1.x)
 
 ```Csharp
 MicrosoftIdentityOptions options = new MicrosoftIdentityOptions();

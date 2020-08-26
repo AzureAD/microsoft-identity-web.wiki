@@ -51,7 +51,7 @@ public class Startup
   {
    ...
    services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
-           .AddMicrosoftWebApi(Configuration);
+           .AddMicrosoftIdentityWebApi(Configuration);
    ...
   }
   ...
@@ -69,7 +69,7 @@ public class Startup
   public void ConfigureServices(IServiceCollection services)
   {
    ...
-      services.AddMicrosoftWebApiAuthentication(Configuration);
+      services.AddMicrosoftIdentityWebApiAuthentication(Configuration);
    ...
   }
   ...
@@ -202,7 +202,7 @@ For details see the Web app incremental tutorial on [authorization by roles and 
 
 ### Azure AD
 
-If you want your web API to, moreover, call downstream web APIs, add the `.AddMicrosoftWebApiCallsWebApi()` line, and then choose a token cache implementation, for example `.AddInMemoryTokenCaches()`:
+If you want your web API to, moreover, call downstream web APIs, add the `.EnableTokenAcquisitionToCallDownstreamApi()` line, and then choose a token cache implementation, for example `.AddInMemoryTokenCaches()`:
 
 ```CSharp
 using Microsoft.Identity.Web;
@@ -213,9 +213,9 @@ public class Startup
   public void ConfigureServices(IServiceCollection services)
   {
    ...
-   services.AddMicrosoftWebApiAuthentication(Configuration)
-           .AddMicrosoftWebApiCallsWebApi()
-           .AddInMemoryTokenCaches();
+   services.AddMicrosoftIdentityWebApiAuthentication(Configuration)
+              .EnableTokenAcquisitionToCallDownstreamApi()
+                  .AddInMemoryTokenCaches();
    ...
   }
   ...
@@ -224,7 +224,7 @@ public class Startup
 
 As with web apps, you can choose various token cache implementations.
 
-If you're certain that your web API will need some specific scopes, you can optionally pass them as arguments to `AddMicrosoftWebApiCallsWebApi`.
+If you're certain that your web API will need some specific scopes, you can optionally pass them as arguments to `EnableTokenAcquisitionToCallDownstreamApi`.
 
 
 ### Azure AD B2C
@@ -240,9 +240,9 @@ public class Startup
   public void ConfigureServices(IServiceCollection services)
   {
    ...
-   services.AddMicrosoftWebApiAuthentication(Configuration, "AzureAdB2C")
-           .AddMicrosoftWebApiCallsWebApi()
-           .AddInMemoryTokenCaches();
+   services.AddMicrosoftIdentityWebApiAuthentication(Configuration, "AzureAdB2C")
+             .EnableTokenAcquisitionToCallDownstreamApi()
+                .AddInMemoryTokenCaches();
    ...
   }
   ...
