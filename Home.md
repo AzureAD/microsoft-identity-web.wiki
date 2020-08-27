@@ -56,8 +56,9 @@ Date | Release | Blog post| Main features
 *(Not Started)* | *Microsoft Identity Web vFuture* | |
 *(Next/In progress)* | [See milestones](https://github.com/AzureAD/microsoft-identity-web/milestones) | |
 *Releases* | [All releases](https://github.com/AzureAD/microsoft-identity-web/releases) |   |
-Coming soon | [0.3.2-preview](https://github.com/AzureAD/microsoft-identity-web/milestone/20) | **0.3.2-preview** | Features and bug fixes.
-Coming soon | [0.3.1-preview](https://github.com/AzureAD/microsoft-identity-web/milestone/21) | **0.3.1-preview** | Project templates for 0.3.x, and fixes a B2C issue with Edit Profile, Reset password in Web apps that only sign-in users.
+Coming soon | [0.3.3-preview](https://github.com/AzureAD/microsoft-identity-web/milestone/20) |  | Features and bug fixes.
+Coming soon | [0.3.2-preview](https://github.com/AzureAD/microsoft-identity-web/milestone/21) |  | Project templates for 0.3.x, and fixes a B2C issue with Edit Profile, Reset password in Web apps that only sign-in users.
+August 27th 2020 | [0.3.1-preview](https://github.com/AzureAD/microsoft-identity-web/milestone/21) | | See [release notes for details](https://github.com/AzureAD/microsoft-identity-web/releases/tag/0.3.1-preview).
 August 25th, 2020 | [0.3.0-preview](https://github.com/AzureAD/microsoft-identity-web/milestone/19) | **0.3.0-preview** | See  https://aka.ms/ms-id-web/0.3.0-preview for specific details. See [release notes](https://github.com/AzureAD/microsoft-identity-web/releases/tag/0.3.0-preview) for more info.
 August 10th, 2020 | [0.2.3-preview](https://github.com/AzureAD/microsoft-identity-web/milestone/18) | **0.2.3-preview** | ReplyForbiddenWithWwwAuthenticateHeaderAsync has an additional optional HttpResponse parameters. Microsoft.Identity.Web works for .NET 5.0.0-* (including Preview 8). See [release notes](https://github.com/AzureAD/microsoft-identity-web/releases/tag/0.2.3-preview) for details.
 August 7th, 2020 | [0.2.2-preview](https://github.com/AzureAD/microsoft-identity-web/milestone/17) | **0.2.2-preview** | AadIssuerValidator exposed publicly (to be used in Azure Functions), MicrosoftIdentityConsentAndConditionalAccessHandler can now take an httpContextAccessor, and exposes BaseUri and User. Bug fixes. See [release notes](https://github.com/AzureAD/microsoft-identity-web/releases/tag/0.2.2-preview) for details.
