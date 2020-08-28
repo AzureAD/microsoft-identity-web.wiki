@@ -137,6 +137,34 @@ public class Startup
 }
 ```
 
+### Using multiple authentication schemes
+In some scenarios, apps might need to support multiple authentication schemes. For example, users can be authenticated from Azure AD and Azure AD B2C. In Microsoft Identity Web, this can be setup like so:
+
+```csharp
+services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+        .AddMicrosoftIdentityWebApi(Configuration, "AzureAd")
+            .EnableTokenAcquisitionToCallDownstreamApi()
+            .AddInMemoryTokenCaches();
+services.AddAuthentication()
+        .AddMicrosoftIdentityWebApi(Configuration, "AzureAdB2C", "B2CScheme")
+            .EnableTokenAcquisitionToCallDownstreamApi();
+```
+The schemes specified above can also be added to the default authorization policy. This means that you can decorate the controllers with the `[Authorize]` attribute and it will accept requests from all default schemes.
+```csharp
+services.AddAuthorization(options =>
+{
+    options.DefaultPolicy = new AuthorizationPolicyBuilder(
+        JwtBearerDefaults.AuthenticationScheme,
+        "B2CScheme")
+        .RequireAuthenticatedUser()
+        .Build();
+});
+```
+
+More details can be found in ASP.NET documentation:
+- [Authorize with a specific scheme in ASP.NET Core](https://docs.microsoft.com/en-us/aspnet/core/security/authorization/limitingidentitybyscheme?view=aspnetcore-3.1)
+- [Create an ASP.NET Core web app with user data protected by authorization](https://docs.microsoft.com/en-us/aspnet/core/security/authorization/secure-data?view=aspnetcore-3.1#require-authenticated-users)
+
 ### Verification of scopes or app roles in the controller actions
 
 In the controller methods, protected web APIs needs to verify that the the token used to called them has the right:
