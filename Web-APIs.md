@@ -4,6 +4,14 @@ The Microsoft Identity Web library also enables web APIs to work with the Micros
 
 ![WebApiAuthentionBuilderExtensions](https://user-images.githubusercontent.com/19942418/78593281-3c46f000-77fb-11ea-81d2-17dff33f721e.png)
 
+## Why to use Microsoft.Identity.Web in web APIs?
+
+Currently, ASP.NET Core 3.1 web app templates (`dot net new webapi -auth`) create web APIs that are protected with the Azure AD v1.0 endpoint, allowing users to sign in with their organizational accounts (also called *Work or school accounts*).
+
+This library adds `ServiceCollection` and `AuthenticationBuilder` extension methods for use in the ASP.NET Core web app **Startup.cs** file. These extension methods enable the web app to sign in users with the Microsoft identity platform and, optionally, enable the web app to call APIs on behalf of the signed-in user.
+
+> .NET Core 5.0 Preview 8 now has project templates using directly Microsoft.Identity.Web
+
 ## Protected web APIs - Startup.cs
 
 Assuming you have a similar configuration in `appsettings.json`:
@@ -20,63 +28,67 @@ Assuming you have a similar configuration in `appsettings.json`:
 }
 ```
 
-To enable the web API to accept tokens emitted by the Microsoft identity platform, replace this code in your web API's *Startup.cs* file:
+To enable users to sign in with the Microsoft identity platform:
 
-```CSharp
-using Microsoft.Identity.Web;
+1. Add the Microsoft.Identity.Web and Microsoft.Identity.Web.UI NuGet packages (currently in Preview)
+2. Remove the AzureAD.UI and AzureADB2C.UI NuGet packages
+3. Replace this code in your web API's *Startup.cs* file:
 
-public class Startup
-{
-  ...
-  public void ConfigureServices(IServiceCollection services)
-  {
-   ...
-   services.AddAuthentication(AzureADDefaults.AuthenticationScheme)
+   ```CSharp
+   using Microsoft.Identity.Web;
+
+   public class Startup
+   {
+     ...
+     public void ConfigureServices(IServiceCollection services)
+     {
+      ...
+      services.AddAuthentication(AzureADDefaults.AuthenticationScheme)
            .AddAzureAdBearer(options => Configuration.Bind("AzureAd", options));
-   ...
-  }
-  ...
-}
-```
+      ...
+     }
+     ...
+   }
+   ```
 
-...with this code, using the `AuthenticationBuilder`:
+   ...with this code, using the `AuthenticationBuilder`:
 
-```CSharp
-using Microsoft.Identity.Web;
+   ```CSharp
+   using Microsoft.Identity.Web;
 
-public class Startup
-{
-  ...
-  public void ConfigureServices(IServiceCollection services)
-  {
-   ...
-   services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
-           .AddMicrosoftIdentityWebApi(Configuration);
-   ...
-  }
-  ...
-}
-```
+   public class Startup
+   {
+     ...
+     public void ConfigureServices(IServiceCollection services)
+     {
+      ...
+      services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+              .AddMicrosoftIdentityWebApi(Configuration);
+      ...
+     }
+     ...
+   }
+   ```
 
-or with this code, using the services directly:
+   or with this code, using the services directly:
 
-```CSharp
-using Microsoft.Identity.Web;
+   ```CSharp
+   using Microsoft.Identity.Web;
 
-public class Startup
-{
-  ...
-  public void ConfigureServices(IServiceCollection services)
-  {
-   ...
-      services.AddMicrosoftIdentityWebApiAuthentication(Configuration);
-   ...
-  }
-  ...
-}
-```
+   public class Startup
+   {
+     ...
+     public void ConfigureServices(IServiceCollection services)
+     {
+      ...
+         services.AddMicrosoftIdentityWebApiAuthentication(Configuration);
+      ...
+     }
+     ...
+   }
+   ```
 
-This method enables your web API to be protected using the Microsoft identity platform. This includes validating the token in all scenarios (single- and multi-tenant applications) in the Azure public and national clouds.
+   This method enables your web API to be protected using the Microsoft identity platform. This includes validating the token in all scenarios (single- and multi-tenant applications) in the Azure public and national clouds.
 
 See also:
 
