@@ -34,44 +34,49 @@ Assuming you have a similar configuration in `appsettings.json` to enable the we
 }
 ```
 
-To enable users to sign in with the Microsoft identity platform, replace this code in your web application's *Startup.cs* file:
+To enable users to sign in with the Microsoft identity platform:
 
-```CSharp
-using Microsoft.Identity.Web;
+1. Add the Microsoft.Identity.Web and Microsoft.Identity.Web.UI NuGet packages (currently in Preview)
+2. Remove the AzureAD.UI and AzureADB2C.UI NuGet packages
+3. Replace this code in your web application's *Startup.cs* file:
 
-public class Startup
-{
-  ...
-  public void ConfigureServices(IServiceCollection services)
-  {
-   ...
-   services.AddAuthentication(AzureADDefaults.AuthenticationScheme)
+   ```CSharp
+   using Microsoft.Identity.Web;
+
+   public class Startup
+   {
+     ...
+     public void ConfigureServices(IServiceCollection services)
+     {
+      ...
+      services.AddAuthentication(AzureADDefaults.AuthenticationScheme)
            .AddAzureAD(options => Configuration.Bind("AzureAd", options));
-   ...
-  }
-  ...
-}
-```
+      ...
+     }
+     ...
+   }
+   ```
 
-... by the following code:
+   ... by the following code:
 
-```CSharp
-using Microsoft.Identity.Web;
+   ```CSharp
+   using Microsoft.Identity.Web;
 
-public class Startup
-{
-  ...
-  public void ConfigureServices(IServiceCollection services)
-  {
-   ...
-      services.AddMicrosoftIdentityWebAppAuthentication(Configuration);
-   ...
-  }
-  ...
-}
-```
+   public class Startup
+   {
+     ...
+     public void ConfigureServices(IServiceCollection services)
+     {
+      ...
+         services.AddMicrosoftIdentityWebAppAuthentication(Configuration);
+      ...
+     }
+     ...
+   }
 
-This method adds authentication with the Microsoft identity platform. This includes validating the token in all scenarios (single- and multi-tenant applications) in the Azure public and national clouds.
+   ```
+
+   This method adds authentication with the Microsoft identity platform. This includes validating the token in all scenarios (single- and multi-tenant applications) in the Azure public and national clouds.
 
 #### Advanced scenarios
 
