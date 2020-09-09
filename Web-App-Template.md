@@ -5,8 +5,8 @@ You can download the [Microsoft.Identity.Web.ProjectTemplates-0.3.1-preview](htt
 alternatively if you want to build it yourself clone the Microsoft.Identity.Web repo, and then
 
 ```Shell
+dotnet pack /p:ClientSemVer=0.4.0-preview
 cd ProjectTemplates
-dotnet pack
 ```
 
 ## Install the templates in dotnet core
