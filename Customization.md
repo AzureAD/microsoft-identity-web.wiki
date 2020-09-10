@@ -35,49 +35,49 @@ services.Configure<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme, opt
 
 Other types of options can be customized in similar fashion:
 - cookie related options
-```csharp
-services.Configure<CookiePolicyOptions>(options =>
-{
-    // Custom code here.
-});
-```
-```csharp
-services.Configure<CookieAuthenticationOptions>(CookieAuthenticationDefaults.AuthenticationScheme, options =>
-{
-    // Custom code here.
-});
-```
-- `OpenIdConnectOptions`
-```csharp
-services.Configure<OpenIdConnectOptions>(OpenIdConnectDefaults.AuthenticationScheme, options =>
-{
-    // Custom code here.
-});
-```
-
-For example to add extra query parameters to the URL sent to Azure AD:
-
-```CSharp
-services.Configure<OpenIdConnectOptions>(OpenIdConnectDefaults.AuthenticationScheme, options =>
-{
- var previous = options.Events.OnRedirectToIdentityProvider;
- options.Events.OnRedirectToIdentityProvider = async context =>
- {
-  if (previous != null)
+  ```csharp
+  services.Configure<CookiePolicyOptions>(options =>
   {
-   await previous(context);
-  }
-  context.ProtocolMessage.Parameters.Add("slice", "testslice");
- };
-});
-```
+      // Custom code here.
+  });
+  ```
+  ```csharp
+  services.Configure<CookieAuthenticationOptions>(CookieAuthenticationDefaults.AuthenticationScheme, options =>
+  {
+      // Custom code here.
+  });
+  ```
+- `OpenIdConnectOptions`
+  ```csharp
+  services.Configure<OpenIdConnectOptions>(OpenIdConnectDefaults.AuthenticationScheme, options =>
+  {
+      // Custom code here.
+  });
+  ```
+
+  For example to add extra query parameters to the URL sent to Azure AD:
+
+  ```CSharp
+  services.Configure<OpenIdConnectOptions>(OpenIdConnectDefaults.AuthenticationScheme, options =>
+  {
+   var previous = options.Events.OnRedirectToIdentityProvider;
+   options.Events.OnRedirectToIdentityProvider = async context =>
+   {
+    if (previous != null)
+    {
+     await previous(context);
+    }
+    context.ProtocolMessage.Parameters.Add("slice", "testslice");
+   };
+  });
+  ```
 
 - `MicrosoftIdentityOptions`
-```csharp
-services.Configure<MicrosoftIdentityOptions>(options =>
-{
-    // Custom code here.
-});
-```
+  ```csharp
+  services.Configure<MicrosoftIdentityOptions>(options => 
+  {
+      // Custom code here.
+  });
+  ```
 
 When configuring options, verify that the correct authentication scheme is passed in, or none at all. Additionally, the middleware configuration methods are invoked in the order in which they were called, with `PostConfigure` methods executing after all the `Configure` methods.
