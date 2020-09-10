@@ -54,6 +54,24 @@ services.Configure<OpenIdConnectOptions>(OpenIdConnectDefaults.AuthenticationSch
     // Custom code here.
 });
 ```
+
+For example to add extra query parameters to the URL sent to Azure AD:
+
+```CSharp
+services.Configure<OpenIdConnectOptions>(OpenIdConnectDefaults.AuthenticationScheme, options =>
+{
+ var previous = options.Events.OnRedirectToIdentityProvider;
+ options.Events.OnRedirectToIdentityProvider = async context =>
+ {
+  if (previous != null)
+  {
+   await previous(context);
+  }
+  context.ProtocolMessage.Parameters.Add("slice", "testslice");
+ };
+});
+```
+
 - `MicrosoftIdentityOptions`
 ```csharp
 services.Configure<MicrosoftIdentityOptions>(options =>
