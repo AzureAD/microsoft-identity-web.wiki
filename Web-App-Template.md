@@ -240,3 +240,18 @@ Navigate back to `ProjectTemplates\bin\Debug` and run:
 dotnet new -u Microsoft.Identity.Web.ProjectTemplates
 ```
 
+## Update dotnet core templates
+
+First un-install:
+
+Navigate back to `ProjectTemplates\bin\Debug` and run:
+
+```Shell
+dotnet new -u Microsoft.Identity.Web.ProjectTemplates
+```
+
+Then install the new templates:
+
+```Shell
+dotnet new -i Microsoft.Identity.Web.ProjectTemplates.0.4.0-preview.nupkg
+```
