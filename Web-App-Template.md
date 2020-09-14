@@ -134,6 +134,7 @@ Blazor server Web app Azure AD B2C
 mkdir blazorserver-b2c
 cd blazorserver-b2c
 dotnet new blazorserver2 --auth IndividualB2C
+```
 
 Blazor server web app calling Microsoft Graph
 
