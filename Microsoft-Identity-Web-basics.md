@@ -10,6 +10,12 @@ Today, without Microsoft Identity Web, when doing
 
 and creating a Web App from an ASP.NET core template, the application is targeting the Azure AD v1.0 endpoint, which means sign-in with a work or school account is the only option for customers. There is also no issuer validation happening in multi-tenant applications. The Web Apps and Web APIs that are created do not call downstream Web APIs, if a developer wanted to call a downstream Web API, they would need to leverage MSAL.
 
+## Microsoft.Identity.Web provides project templates
+
+Microsoft.Identity.Web project templates bring many features that were not available in ASP.NET Core 3.1 project templates
+
 ![image](https://user-images.githubusercontent.com/13203188/93343934-5a486000-f831-11ea-9a09-a6a231d198f7.png)
+
+Here are the available project templates 
 
 ![image](https://user-images.githubusercontent.com/13203188/93343955-603e4100-f831-11ea-9cd8-7025f6361453.png)
