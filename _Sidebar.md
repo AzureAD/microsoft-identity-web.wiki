@@ -24,6 +24,7 @@
 - [Daemon scenarios](daemon-scenarios)
 - [Utility classes](utility-classes)
 - [Using certificates](Using-certificates)
+- [Mixing web app and web api](Mixing-web-app-and-web-api-in-the-same-ASP.NET-core-app)
 - [SameSite cookies](SameSite-Cookies)
 - [Managing incremental consent and conditional access](Managing-incremental-consent-and-conditional-access)
 - [Deploying to Azure App Services](deploying-to-app-services)
