@@ -14,7 +14,7 @@ When using Microsoft Identity Web, the configuration in Startup.cs can be setup 
                       .AddMicrosoftGraph(Configuration.GetSection("DownstreamApi"))
                       .AddInMemoryTokenCaches();
 
-services.AddAuthentication()
+  services.AddAuthentication()
             .AddMicrosoftIdentityWebApi(Configuration.GetSection("AzureAd"),
                                         JwtBearerDefaults.AuthenticationScheme)
             .EnableTokenAcquisitionToCallDownstreamApi()
