@@ -6,13 +6,18 @@ You'll probably want your web app and web api to have the same ClientId, and the
 When using Microsoft Identity Web, the configuration in Startup.cs can be setup like so:
 
 ```CSharp
-services.AddAuthentication(OpenIDConnectDefaults.AuthenticationScheme)
-        .AddMicrosoftIdentityWebApp(Configuration, "AzureAd")
-            .EnableTokenAcquisitionToCallDownstreamApi()
-            .AddInMemoryTokenCaches();
+ public void ConfigureServices(IServiceCollection services)
+ {
+  services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
+              .AddMicrosoftIdentityWebApp(Configuration.GetSection("AzureAd"))
+                  .EnableTokenAcquisitionToCallDownstreamApi(initialScopes)
+                      .AddMicrosoftGraph(Configuration.GetSection("DownstreamApi"))
+                      .AddInMemoryTokenCaches();
 
 services.AddAuthentication()
-        .AddMicrosoftIdentityWebApi(Configuration, "AzureAd", JwtBearerDefaults.AuthenticationScheme)
-            .EnableTokenAcquisitionToCallDownstreamApi();
+            .AddMicrosoftIdentityWebApi(Configuration.GetSection("AzureAd"),
+                                        JwtBearerDefaults.AuthenticationScheme)
+            .EnableTokenAcquisitionToCallDownstreamApi()
+               ;
 ```
 
