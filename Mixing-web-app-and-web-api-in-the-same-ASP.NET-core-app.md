@@ -1,11 +1,18 @@
-In some scenarios, you want the same ASP.NET Core app to be both a web app and a web API. This requires supporting multiple authentication schemes. When using Microsoft Identity Web, this can be setup like so:
+You might want the same ASP.NET Core app to be both a web app and a web API. This requires supporting multiple authentication schemes, for instance `OpenIdConnectDefaults.AuthenticationScheme` and `JwtBearerDefaults.AuthenticationScheme`. 
 
+You'll probably want your web app and web api to have the same ClientId, and therefore the configuration section name can be the same (for instance 
+**"AzureAd"**
+
+When using Microsoft Identity Web, the configuration in Startup.cs can be setup like so:
+
+```CSharp
 services.AddAuthentication(OpenIDConnectDefaults.AuthenticationScheme)
         .AddMicrosoftIdentityWebApp(Configuration, "AzureAd")
             .EnableTokenAcquisitionToCallDownstreamApi()
             .AddInMemoryTokenCaches();
 
 services.AddAuthentication()
-        .AddMicrosoftIdentityWebApi(Configuration, "AzureAdApi", JwtBearerDefaults.AuthenticationScheme)
+        .AddMicrosoftIdentityWebApi(Configuration, "AzureAd", JwtBearerDefaults.AuthenticationScheme)
             .EnableTokenAcquisitionToCallDownstreamApi();
+```
 
