@@ -9,6 +9,7 @@ For web apps that call web APIs and web APIs that call downstream APIs, the libr
 ### In-memory token cache
 
 To use the in-memory token cache, update `Startup.cs`:
+
 - add `using Microsoft.Identity.Web.TokenCacheProviders.InMemory;`
 - in the `ConfigureServices(IServiceCollection services)` method:
    - add the `services.AddInMemoryTokenCaches();` after `.EnableTokenAcquisitionToCallDownstreamApi();`
@@ -56,6 +57,7 @@ services.AddDistributedSqlServerCache(options =>
 ### Session token cache
 
 To use the session token cache, update `Startup.cs`:
+
 - add `using Microsoft.Identity.Web.TokenCacheProviders.Session;`
 - in the `ConfigureServices(IServiceCollection services)` method:
    - add the `services.AddSessionTokenCaches();` after `.EnableTokenAcquisitionToCallDownstreamApi();`
@@ -64,13 +66,11 @@ To use the session token cache, update `Startup.cs`:
 
 **Note:** Because session token caches are added with scoped lifetime, they should not be used when `TokenAcquisition` is also used as a singleton (for example, when using Microsoft Graph SDK).
 
-
 ## Managing the expiry
 
 To manage the expiry, you can change the propeorties of the `MsalDistributedTokenCacheAdapterOptions`. For instance
 
 In `appsettings.json` you could add a new section
-
 
 ```JSon
   "RedisOptions": {
@@ -83,4 +83,3 @@ Which is then referenced in the `startup.cs` file:
 ```CSharp
 services.Configure<MsalDistributedTokenCacheAdapterOptions>(Configuration.GetSection("RedisOptions"));
 ```
-

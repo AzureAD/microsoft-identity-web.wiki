@@ -1,6 +1,3 @@
-**Important**
-This page is for Microsoft.Identity.Web 0.2.x. For previous versions of the API, see [Migrating from Microsoft Identity Web 0.1.x to Microsoft Identity Web 2.x](Migrating-from-0.1.x-to-0.2.x)
-
 ## Why to use Microsoft.Identity.Web in web apps?
 
 Currently, ASP.NET Core 3.1 web app templates (`dot net new mvc -auth`) create web apps that sign in users with the Azure AD v1.0 endpoint, allowing users to sign in with their organizational accounts (also called *Work or school accounts*).
@@ -125,7 +122,7 @@ This override also allows you to set an optional delegate to initialize the `Coo
 
 ##### Specify the authentication scheme
 
-In more advanced scenarios, for instance if you use several IdPs, you might want to specify an 
+In more advanced scenarios, for instance if you use several IdPs, you might want to specify an
 authentication scheme (here using the default authentication scheme, which makes this code
 snippet equivalent to the previous one)
 
@@ -150,6 +147,7 @@ public class Startup
 ### Additional resources to sign-in user to a web app with Microsoft identity platform
 
 See also:
+
 - [ASP.NET Core Web app incremental tutorial](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2/tree/master/1-WebApp-OIDC/1-1-MyOrg) chapter 1.1, *Sign in users in your organization*
 - [Web App that signs-in users](https://docs.microsoft.com/azure/active-directory/develop/scenario-web-app-sign-user-overview) scenario overview in the Microsoft identity platform documentation, and related articles
 
@@ -191,8 +189,6 @@ See also:
 
 - [ASP.NET Core Web app incremental tutorial](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2/tree/master/1-WebApp-OIDC/1-5-B2C) chapter 1.5, *Sign in users with Azure AD B2C*
 
-
-
 ### Web apps that sign in users and call web APIs on behalf of the signed-in user - Startup.cs
 
 If you want your web app to call web APIs, add the `.EnableTokenAcquisitionToCallDownstreamApi()` line, and then choose a token cache implementation, for example `.AddInMemoryTokenCaches()`:
@@ -228,7 +224,6 @@ The proposed token cache serialization is in memory. You can also use the sessio
 #### Optimization
 
 Note that you don't need to pass-in the scopes to request when calling `EnableTokenAcquisitionToCallDownstreamApi`. You can do that just in time in the controller (see [Web app controller](#web-app-controller) below)
-
 
 ```CSharp
 using Microsoft.Identity.Web;
@@ -293,7 +288,7 @@ The controller action is decorated with the `AuthorizeForScopesAttribute` which 
 
 ### Web apps that acquire tokens on their own behalf (daemon scenarios, client credential flow)
 
-If your application wants to call a web API on behalf of itself (not of behalf of a user), you can use `ITokenAcquisition.GetAccessTokenForAppAsync in the controller. The code in the startup.cs file is the same as when you call an API on behalf of a user, and the constructor of your controller or Razor page injects an `ITokenAcquisition` service.
+If your application wants to call a web API on behalf of itself (not of behalf of a user), you can use `ITokenAcquisition.GetAccessTokenForAppAsync` in the controller. The code in the startup.cs file is the same as when you call an API on behalf of a user, and the constructor of your controller or Razor page injects an `ITokenAcquisition` service.
 
 ```CSharp
 [Authorize]

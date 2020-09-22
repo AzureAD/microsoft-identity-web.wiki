@@ -1,4 +1,5 @@
 ## What is the issue?
+
 Normally, Microsoft Identity Web computes the redirect URI automatically depending on the deployed URL.
 
 However, when you deploy web apps to App Services as Linux containers, your application will be called by App Services on an HTTP address, whereas its registered redirect URI in the app registration will be HTTPS.

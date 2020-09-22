@@ -1,10 +1,10 @@
-The following animated image shows how you can build the NuGet package containing the project templates for .NET Core, install them locally, and create a new Web API. It also shows the important part of the code. You can open the image in a new tab if you want to get a full resolution image.
+The following animated image shows how you can build the NuGet package containing the project templates for .NET Core, install them locally, and create a new web API. It also shows the important part of the code. You can open the image in a new tab if you want to get a full resolution image.
 
 ![Microsoft Identity Web-2](https://user-images.githubusercontent.com/13203188/81092446-e4d29780-8f00-11ea-993d-b4cea18c8b2e.gif)
 
-## Download or build the NuGet package containing the .NET Core template:
+## Download or build the NuGet package containing the .NET Core template
 
-You can download the [Microsoft.Identity.Web.ProjectTemplates-0.4.0-preview](https://www.nuget.org/api/v2/package/Microsoft.Identity.Web.ProjectTemplates/0.4.0-preview) NuGet package from NuGet.org
+You can download the [Microsoft.Identity.Web.ProjectTemplates-1.0.0](https://www.nuget.org/api/v2/package/Microsoft.Identity.Web.ProjectTemplates/1.0.0) NuGet package from NuGet.org
 
 alternatively if you want to build it yourself clone the Microsoft.Identity.Web repo, and then
 
@@ -18,19 +18,19 @@ dotnet pack
 ```Shell
 cd bin
 cd Debug
-dotnet new -i Microsoft.Identity.Web.ProjectTemplates::0.4.0-preview
+dotnet new -i Microsoft.Identity.Web.ProjectTemplates::1.0.0
 ```
 or
 
 ```Shell
 cd bin
 cd Debug
-dotnet new -i Microsoft.Identity.Web.ProjectTemplates.0.4.0-preview.nupkg
+dotnet new -i Microsoft.Identity.Web.ProjectTemplates.1.0.0.nupkg
 ```
 
-## Use the Web API template
+## Use the web API template
 
-Microsoft identity platform Web API
+Microsoft identity platform web API
 
 ```Shell
 mkdir webapi
@@ -38,7 +38,7 @@ cd webapi
 dotnet new webapi2 --auth SingleOrg
 ```
 
-Microsoft identity platform Web API calling Microsoft Graph
+Microsoft identity platform web API calling Microsoft Graph
 
 ```Shell
 mkdir webapi-graph
@@ -46,15 +46,13 @@ cd webapi-graph
 dotnet new webapi2 --auth SingleOrg --calls-graph
 ```
 
-Microsoft identity platform Web API calling a downstream API
+Microsoft identity platform web API calling a downstream API
 
 ```Shell
 mkdir webapi-calls-api
 cd webapi-calls-api
 dotnet new webapi2 --auth SingleOrg --called-api-url "https://localhost:12345" --called-api-scopes "api://{someguid}/access_as_user"
 ```
-
-
 
 AzureAD B2C B2C
 

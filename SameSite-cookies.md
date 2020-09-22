@@ -5,6 +5,7 @@ Since some previous versions of browsers are incompatible with new SameSite beha
 
 ### Updating cookie options
 If a developer wants to modify the behavior of ASP.NET authentication cookie, [`AddMicrosoftIdentityWebApp`](https://github.com/AzureAD/microsoft-identity-web/blob/2f133d17230bf753acbd7b70ceb5a0a3378adaba/src/Microsoft.Identity.Web/WebAppExtensions/WebAppAuthenticationBuilderExtensions.cs#L62) method accepts a configuration action. The code snippet below shows how the authentication cookie can be set to `SameSite=None`.
+
 ```csharp
 services
     .AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
@@ -18,7 +19,9 @@ services
             options.Cookie.IsEssential = true;
         });
 ```
+
 Alternatively, a `Configure` or `PostConfigure` method can be used to achieve the same result.
+
 ```CSharp
 services.Configure<CookieAuthenticationOptions>(CookieAuthenticationDefaults.AuthenticationScheme, options => {
     options.Cookie.SameSite = SameSiteMode.None;
@@ -28,7 +31,9 @@ services.Configure<CookieAuthenticationOptions>(CookieAuthenticationDefaults.Aut
 ```
 
 ### Further reading
+
 More information can be found in these articles:
+
 - [Work with SameSite cookies in ASP.NET Core](https://docs.microsoft.com/en-us/aspnet/core/security/samesite?view=aspnetcore-3.1)
 - [Upcoming SameSite Cookie Changes in ASP.NET and ASP.NET Core](https://devblogs.microsoft.com/aspnet/upcoming-samesite-cookie-changes-in-asp-net-and-asp-net-core/)
 - [2019 SameSite spec](https://tools.ietf.org/html/draft-west-cookie-incrementalism-00)

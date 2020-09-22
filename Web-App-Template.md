@@ -1,11 +1,11 @@
 ## Download or build the NuGet package containing the .NET Core template:
 
-You can download the [Microsoft.Identity.Web.ProjectTemplates-0.4.0-preview](https://www.nuget.org/api/v2/package/Microsoft.Identity.Web.ProjectTemplates/0.4.0-preview) NuGet package from NuGet.org
+You can download the [Microsoft.Identity.Web.ProjectTemplates-1.0.0](https://www.nuget.org/api/v2/package/Microsoft.Identity.Web.ProjectTemplates/1.0.0) NuGet package from NuGet.org.
 
-alternatively if you want to build it yourself clone the Microsoft.Identity.Web repo, and then
+Alternatively if you want to build it yourself clone the Microsoft.Identity.Web repo, and then
 
 ```Shell
-dotnet pack /p:ClientSemVer=0.4.0-preview
+dotnet pack /p:ClientSemVer=1.0.0
 cd ProjectTemplates
 ```
 
@@ -14,14 +14,15 @@ cd ProjectTemplates
 ```Shell
 cd bin
 cd Debug
-dotnet new -i Microsoft.Identity.Web.ProjectTemplates::0.4.0-preview
+dotnet new -i Microsoft.Identity.Web.ProjectTemplates::1.0.0
 ```
+
 or
 
 ```Shell
 cd bin
 cd Debug
-dotnet new -i Microsoft.Identity.Web.ProjectTemplates.0.4.0-preview.nupkg
+dotnet new -i Microsoft.Identity.Web.ProjectTemplates.1.0.0.nupkg
 ```
 
 ## Use the Web app MVC template
@@ -66,7 +67,6 @@ cd mvcwebapp-calls-api
 dotnet new mvc2 --auth  SingleOrg --called-api-url "https://localhost:12345" --called-api-scopes "api://{someguid}/access_as_user"
 ```
 
-
 ## Use the Web app Razor template
 
 Razor Web app (Microsoft identity platform, Single Org)
@@ -93,8 +93,7 @@ cd webapp-b2c
 dotnet new webapp2 --auth  IndividualB2C
 ```
 
-
-Web Blazor app calling Microsoft Graph
+Web Razor app calling Microsoft Graph
 
 ```Shell
 mkdir webapp-graph
@@ -102,7 +101,7 @@ cd webapp-graph
 dotnet new webapp2 --auth  SingleOrg --calls-graph
 ```
 
-Web Blazor app calling a web API
+Web Razor app calling a web API
 
 ```Shell
 mkdir webapp-calls-api
@@ -110,7 +109,7 @@ cd webapp-calls-api
 dotnet new webapp2--auth  SingleOrg --called-api-url "https://localhost:12345" --called-api-scopes "api://{someguid}/access_as_user"
 ```
 
-## Use the Web app Blazor server template
+## Use the web app Blazor server template
 
 Blazor server web app (Microsoft identity platform, Single Org)
 
@@ -161,7 +160,6 @@ mkdir blazorwasm2-singleorg
 cd blazorwasm2-singleorg
 dotnet new blazorwasm2 --auth SingleOrg
 ```
-
 
 Blazor web assembly single-org, calling Microsoft graph"
 
@@ -222,16 +220,16 @@ dotnet new blazorwasm2 --auth IndividualB2C  --hosted
 ### Example of a fully configured B2C Razor Web app
 
 1. Create the app
+
    ```shell
    dotnet new webapp2 --auth IndividualB2C --aad-b2c-instance "https://fabrikamb2c.b2clogin.com" --client-id "90c0fe63-bcf2-44d5-8fb7-b8bbc0b29dc6" --domain "fabrikamb2c.onmicrosoft.com" --susi-policy-id "b2c_1_susi" --reset-password-policy-id "b2c_1_reset" --edit-profile-policy-id "b2c_1_edit_profile"  
    ```
 
-2. In the launchSettings.json, change the sslPort to 44316 
+2. In the launchSettings.json, change the sslPort to 44316
 
 3. run the Web app: `dotnet run`
 
 4. navigate to `https://localhost:44316` and sign-in to the application
-
 
 ## (optional) Uninstall the templates
 
@@ -254,22 +252,5 @@ dotnet new -u Microsoft.Identity.Web.ProjectTemplates
 Then install the new templates:
 
 ```Shell
-dotnet new -i Microsoft.Identity.Web.ProjectTemplates.0.4.0-preview.nupkg
-```
-
-
-## Update dotnet core templates
-
-First un-install:
-
-Navigate back to `ProjectTemplates\bin\Debug` and run:
-
-```Shell
-dotnet new -u Microsoft.Identity.Web.ProjectTemplates
-```
-
-Then install the new templates:
-
-```Shell
-dotnet new -i Microsoft.Identity.Web.ProjectTemplates.0.4.0-preview.nupkg
+dotnet new -i Microsoft.Identity.Web.ProjectTemplates.1.0.0.nupkg
 ```

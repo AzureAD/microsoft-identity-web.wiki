@@ -8,10 +8,10 @@ This library is for specific usage with:
 
  [Conceptual documentation](#conceptual-documentation)
   - [Getting started with Microsoft Identity Web](#getting-started-with-microsoft-identity-web)
-    - [Details on signing-in users with a Web App](web-apps)
-    - [Details on calling protected Web APIs](web-apis)
+    - [Details on signing-in users with a web app](web-apps)
+    - [Details on calling protected web APIs](web-apis)
     - [Details on token cache serialization](token-cache-serialization)
-    - [Create a ASP .NET Core Web API template with Microsoft Identity Web](#asp-net-core-web-api-template)
+    - [Create a ASP .NET Core web API template with Microsoft Identity Web](#asp-net-core-web-api-template)
 - [Roadmap](#roadmap)
 - [Samples](#samples)
 
@@ -25,13 +25,15 @@ See [Why use Microsoft.Identity.Web?](Microsoft-Identity-Web-basics) ?
 
 Microsoft.Identity.Web is available as a NuGet package ([Microsoft.Identity.Web](https://www.nuget.org/packages?q=microsoft.identity.web)) for .NET Core 3.1 and .NET 5.0 (preview). Web apps can also use the ([Microsoft.Identity.Web.UI](https://www.nuget.org/packages?q=microsoft.identity.web.ui)) NuGet package
 
-#### ASP .NET Core Web app and Web API project templates
+#### ASP .NET Core web app and web API project templates
 
 You can create new web apps and web APIs using the Microsoft identity platform (formerly Azure AD v2.0) or Azure AD B2C, and leveraging Microsoft.Identity.Web. For this:
+
 - [Build and install](https://github.com/AzureAD/microsoft-identity-web/wiki/build-and-test#package-the-project-templates) the Nuget package containing these project templates.
 - use the following `dotnet new` commands.
 
 Audience: users to sign-in:
+
 - AAD = Work or School accounts
 - MSA = Personal Microsoft accounts
 - B2C = Social accounts or local accounts (Azure AD B2C)
@@ -56,8 +58,7 @@ Date | Release | Blog post| Main features
 *(Not Started)* | *Microsoft Identity Web vFuture* | |
 *(Next/In progress)* | [See milestones](https://github.com/AzureAD/microsoft-identity-web/milestones) | |
 *Releases* | [All releases](https://github.com/AzureAD/microsoft-identity-web/releases) |   |
-Coming soon | [0.3.3-preview](https://github.com/AzureAD/microsoft-identity-web/milestone/20) |  | Features and bug fixes.
-Coming soon | [0.3.2-preview](https://github.com/AzureAD/microsoft-identity-web/milestone/21) |  | Project templates for 0.3.x, and fixes a B2C issue with Edit Profile, Reset password in Web apps that only sign-in users.
+Coming soon | [1.0.0](https://github.com/AzureAD/microsoft-identity-web/milestone/22) |  | Features and bug fixes.
 September 11th 2020 | [0.4.0-preview](https://github.com/AzureAD/microsoft-identity-web/milestone/20) || See [release notes for details](https://github.com/AzureAD/microsoft-identity-web/releases/tag/0.4.0-preview).
 August 27th 2020 | [0.3.1-preview](https://github.com/AzureAD/microsoft-identity-web/milestone/21) | | See [release notes for details](https://github.com/AzureAD/microsoft-identity-web/releases/tag/0.3.1-preview).
 August 25th, 2020 | [0.3.0-preview](https://github.com/AzureAD/microsoft-identity-web/milestone/19) | **0.3.0-preview** | See  https://aka.ms/ms-id-web/0.3.0-preview for specific details. See [release notes](https://github.com/AzureAD/microsoft-identity-web/releases/tag/0.3.0-preview) for more info.
@@ -78,17 +79,17 @@ For previous, or intermediate releases, see [releases](https://github.com/AzureA
 
 ### Web App Samples
 
-To see Microsoft Identity Web in action, or learn how to sign-in users with a Web App and call a protected Web Api, use this incremental tutorial on ASP .NET Core Web Apps which signs-in users (including in your org, many orgs, orgs + personal accounts, sovereign clouds) and calls Web APIs (including Microsoft Graph), while leveraging Microsoft Identity Web. [See the incremental tutorial.](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2)
+To see Microsoft Identity Web in action, or learn how to sign-in users with a web app and call a protected web API, use this incremental tutorial on ASP .NET Core web apps which signs-in users (including in your org, many orgs, orgs + personal accounts, sovereign clouds) and calls web APIs (including Microsoft Graph), while leveraging Microsoft Identity Web. [See the incremental tutorial.](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2)
 
-- [Web App which signs in users](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2/tree/master/1-WebApp-OIDC)
-- [Web App which signs in users and calls Graph](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2/tree/master/2-WebApp-graph-user)
-- [Web App which signs in users and calls multiple Web APIs](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2/tree/master/3-WebApp-multi-APIs)
+- [Web app which signs in users](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2/tree/master/1-WebApp-OIDC)
+- [Web app which signs in users and calls Graph](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2/tree/master/2-WebApp-graph-user)
+- [Web app which signs in users and calls multiple web APIs](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2/tree/master/3-WebApp-multi-APIs)
 - See the [incremental tutorial](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2) for even more samples, including B2C.
 
 ### Web API Samples
 
-To secure Web APIs and call downstream Web APIs, use this [ASP .NET Core incremental tutorial](https://github.com/Azure-Samples/active-directory-dotnet-native-aspnetcore-v2).
+To secure web APIs and call downstream web APIs, use this [ASP .NET Core incremental tutorial](https://github.com/Azure-Samples/active-directory-dotnet-native-aspnetcore-v2).
 
-- [Protected Web API](https://github.com/Azure-Samples/active-directory-dotnet-native-aspnetcore-v2/tree/master/1.%20Desktop%20app%20calls%20Web%20API)
-- [Web API calling downstream Web API](https://github.com/Azure-Samples/active-directory-dotnet-native-aspnetcore-v2/tree/master/2.%20Web%20API%20now%20calls%20Microsoft%20Graph)
+- [Protected web API](https://github.com/Azure-Samples/active-directory-dotnet-native-aspnetcore-v2/tree/master/1.%20Desktop%20app%20calls%20Web%20API)
+- [Web API calling downstream web API](https://github.com/Azure-Samples/active-directory-dotnet-native-aspnetcore-v2/tree/master/2.%20Web%20API%20now%20calls%20Microsoft%20Graph)
 - [Web API called by a Daemon Application](https://github.com/Azure-Samples/active-directory-dotnetcore-daemon-v2/tree/master/2-Call-OwnApi)

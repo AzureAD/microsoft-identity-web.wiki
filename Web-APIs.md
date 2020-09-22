@@ -1,10 +1,10 @@
-The Microsoft Identity Web library also enables web APIs to work with the Microsoft identity platform, enabling them to process access tokens for both work and school and Microsoft personal accounts, as well as B2C.
+The Microsoft Identity Web library also enables web APIs to work with the Microsoft identity platform, enabling them to process access tokens for both work and school and Microsoft personal accounts, as well as Azure AD B2C.
 
 ![WebApiServiceCollectionExtensions](https://user-images.githubusercontent.com/19942418/78593183-128dc900-77fb-11ea-9c39-0d23c3d8399e.png)
 
 ![WebApiAuthentionBuilderExtensions](https://user-images.githubusercontent.com/19942418/78593281-3c46f000-77fb-11ea-81d2-17dff33f721e.png)
 
-## Why to use Microsoft.Identity.Web in web APIs?
+## Why use Microsoft.Identity.Web in web APIs?
 
 Currently, ASP.NET Core 3.1 web app templates (`dot net new webapi -auth`) create web APIs that are protected with the Azure AD v1.0 endpoint, allowing users to sign in with their organizational accounts (also called *Work or school accounts*).
 
@@ -30,7 +30,7 @@ Assuming you have a similar configuration in `appsettings.json`:
 
 To enable users to sign in with the Microsoft identity platform:
 
-1. Add the Microsoft.Identity.Web and Microsoft.Identity.Web.UI NuGet packages (currently in Preview)
+1. Add the Microsoft.Identity.Web and Microsoft.Identity.Web.UI NuGet packages
 2. Remove the AzureAD.UI and AzureADB2C.UI NuGet packages
 3. Replace this code in your web API's *Startup.cs* file:
 
@@ -150,6 +150,7 @@ public class Startup
 ```
 
 ### Using multiple authentication schemes
+
 In some scenarios, apps might need to support multiple authentication schemes. For example, users can be authenticated from Azure AD and Azure AD B2C. In Microsoft Identity Web, this can be setup like so:
 
 ```csharp
@@ -161,7 +162,9 @@ services.AddAuthentication()
         .AddMicrosoftIdentityWebApi(Configuration, "AzureAdB2C", "B2CScheme")
             .EnableTokenAcquisitionToCallDownstreamApi();
 ```
+
 The schemes specified above can also be added to the default authorization policy. This means that you can decorate the controllers with the `[Authorize]` attribute and it will accept requests from all default schemes.
+
 ```csharp
 services.AddAuthorization(options =>
 {
@@ -174,18 +177,20 @@ services.AddAuthorization(options =>
 ```
 
 More details can be found in ASP.NET documentation:
+
 - [Authorize with a specific scheme in ASP.NET Core](https://docs.microsoft.com/en-us/aspnet/core/security/authorization/limitingidentitybyscheme?view=aspnetcore-3.1)
 - [Create an ASP.NET Core web app with user data protected by authorization](https://docs.microsoft.com/en-us/aspnet/core/security/authorization/secure-data?view=aspnetcore-3.1#require-authenticated-users)
 
 ### Verification of scopes or app roles in the controller actions
 
 In the controller methods, protected web APIs needs to verify that the the token used to called them has the right:
-- scopes in the case of APIs called on behalf of a user
+
+- scopes, in the case of APIs called on behalf of a user
 - app roles, in the case of APIs called by daemon applications
 
 #### Verify scopes in Web APIs called on behalf of users
 
-A Web API that is called on behalf of users needs to verify the scopes in the controller actions using the `VerifyUserHasAnyAcceptedScope` extension method on the HttpContext.
+A web API that is called on behalf of users needs to verify the scopes in the controller actions using the `VerifyUserHasAnyAcceptedScope` extension method on the HttpContext.
 
 ```CSharp
 [Authorize]
@@ -202,7 +207,7 @@ public class HomeController : Controller
 
 #### Web APIs called by daemon apps (using client credential flow)
 
-A Web API that accepts daemon applications need to verify the application roles in the controller actions
+A ewb API that accepts daemon applications need to verify the application roles in the controller actions.
 
 ```CSharp
 [Authorize]
@@ -215,7 +220,7 @@ public class HomeController : Controller
   }
 ```
 
-Alternatively, it can use the `[Authorize("role")]` attributes on the controller or an action (or a razor page)
+Alternatively, it can use the `[Authorize("role")]` attributes on the controller or an action (or a razor page).
 
 ```CSharp
 [Authorize("role")]
@@ -233,10 +238,9 @@ But for this, you'll need to map the Role claim to "roles" in the startup.cs
  });
 ```
 
-this is not the best solution if you also need to do authorization based on groups.
+This is not the best solution if you also need to do authorization based on groups.
 
-For details see the Web app incremental tutorial on [authorization by roles and groups](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2/tree/master/5-WebApp-AuthZ).
-
+For details see the web app incremental tutorial on [authorization by roles and groups](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2/tree/master/5-WebApp-AuthZ).
 
 ## Protected web APIs that call downstream APIs on behalf of a user - Startup.cs
 
@@ -265,7 +269,6 @@ public class Startup
 As with web apps, you can choose various token cache implementations.
 
 If you're certain that your web API will need some specific scopes, you can optionally pass them as arguments to `EnableTokenAcquisitionToCallDownstreamApi`.
-
 
 ### Azure AD B2C
 
@@ -337,13 +340,13 @@ Given that the web API isn't capable of performing such interaction itself, the 
 
 ### Web APIs that acquire tokens on their own behalf (daemon scenarios, client credential flow)
 
-A Web API that accepts daemon applications need to verify the application roles in the controller actions
+A web API that accepts daemon applications need to verify the application roles in the controller actions
 
 ```CSharp
 HttpContext.ValidateAppRole("acceptedRole1")
 ```
 
-If your Web API wants to call a downstream web API on behalf of itself (not of behalf of a user), you can use `ITokenAcquisition.GetAccessTokenForAppAsync in the controller. The code in the startup.cs file is the same as when you call an API on behalf of a user, and the constructor of your controller or Razor page injects an `ITokenAcquisition` service.
+If your web API wants to call a downstream web API on behalf of itself (not of behalf of a user), you can use `ITokenAcquisition.GetAccessTokenForAppAsync` in the controller. The code in the startup.cs file is the same as when you call an API on behalf of a user, and the constructor of your controller or Razor page injects an `ITokenAcquisition` service.
 
 ```CSharp
 [Authorize]

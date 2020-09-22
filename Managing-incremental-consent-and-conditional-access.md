@@ -4,7 +4,7 @@
 
 #### Incremental consent
 
-The Microsoft identity platform allows users to incrementally consent to your application access more resources / web APIs on their behalf (that is to consent to more scopes) as they are needed. This is called incremental [consent](https://docs.microsoft.com/azure/active-directory/develop/v2-permissions-and-consent). This means that, in a web app a controller / Razor or Blazor page action could require some scopes, and then another controller action could require more scopes, and this will trigger an interaction with the user of the web application so that the user can consent for these new scopes.
+The Microsoft identity platform allows users to incrementally consent to your application access to more resources / web APIs on their behalf (that is to consent to more scopes) as they are needed. This is called incremental [consent](https://docs.microsoft.com/azure/active-directory/develop/v2-permissions-and-consent). This means that, in a web app, a controller / Razor or Blazor page action could require some scopes, and then another controller action could require more scopes, and this will trigger an interaction with the user of the web application so that the user can consent for these new scopes.
 
 #### Case of user flow in B2C
 
@@ -12,34 +12,36 @@ If you're building an Azure AD B2C application and use several user flows, you'l
 
 #### Static permissions
 
-You can also decide to not handle incremental consent. In that case you define the permissions at app registration, and have the tenant administrator consent to them all (admin consent). Then, as you request tokens, you'll can use the `{resource}/.default` [syntax](https://docs.microsoft.com/azure/active-directory/develop/v2-permissions-and-consent#the-default-scope) to get an access token for all pre-approved scopes for this given resource. You can also request specific pre-approved scopes if you wish. 
+You can also decide to not handle incremental consent. In that case you define the permissions at app registration, and have the tenant administrator consent to them all (admin consent). Then, as you request tokens, you'll use the `{resource}/.default` [syntax](https://docs.microsoft.com/azure/active-directory/develop/v2-permissions-and-consent#the-default-scope) to get an access token for all pre-approved scopes for this given resource. You can also request specific pre-approved scopes if you wish.
 
 If, at some point, your app requests more scopes than what the admin has consented, you'll receive an `MsalUiRequiredException`, and you'll know that you need to have more scopes pre-approved by the tenant admin.
 
-If you are a Microsoft employee building an first party application, static permissions are the way to go.
+If you are a Microsoft employee building a first party application, static permissions are the way to go.
 
 ### Conditional access
 
-It can also happen that, when requesting a token to call a (downstream) web API, your web app or web API receives a claims challenge exception instructing the app that the user needs to provide more claims (for instance the user needs to perform multi-factor authentication). This happens for some specific web APIs for which the tenant administrator had added [conditional access](https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-conditional-access-dev-guide) policies. From your point of view, as an application developer, this looks the same as handing incremental consent: the user needs will get through a consent screen, which will trigger more user flows, such as performing multi-factor authentication.
+It can also happen that, when requesting a token to call a (downstream) web API, your web app or web API receives a claims challenge exception instructing the app that the user needs to provide more claims (for instance the user needs to perform multi-factor authentication). This happens for some specific web APIs for which the tenant administrator has added [conditional access](https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-conditional-access-dev-guide) policies. From your point of view, as an application developer, this looks the same as handing incremental consent: the user needs will get through a consent screen, which will trigger more user flows, such as performing multi-factor authentication.
 
 You can choose to not handle incremental consent, however, you should handle conditional access, as your web app / API could be non-functional if installed in tenants where the tenant admins decide to enable conditional access. And given incremental consent and conditional access is handled similarly we recommend you handle these scenarios in your applications.
 
 ### How to handle conditional access and incremental consent: depends on your type of app / technology
 
 The way for your app to handle conditional access and incremental consent is different depending on if you are building:
-- a [web app](#handling-incremental-consent-or-conditional-access-in-web-apps) (where interaction is possible with the user), 
-- or a [web API](#handling-incremental-consent-or-conditional-access-in-web-apis) (where interaction is not possible, and therefore where the information needs to be propagated back to the client). 
+
+- a [web app](#handling-incremental-consent-or-conditional-access-in-web-apps) (where interaction is possible with the user),
+- or a [web API](#handling-incremental-consent-or-conditional-access-in-web-apis) (where interaction is not possible, and therefore where the information needs to be propagated back to the client).
 
 For web apps, it's also different depending on the technology you use:
-- ASP.NET Core [MVC controller](#in-mvc-controllers), 
+
+- ASP.NET Core [MVC controller](#in-mvc-controllers),
 - [Razor page](#in-razor-pages)
-- or a [Blazor page](#in-blazor-server).
+- [Blazor page](#in-blazor-server).
 
 ## Handling incremental consent or conditional access in web apps
 
 ### Startup.cs
 
-In web apps, handling conditional access and incremental consent requires an `AccountController` in the **MicrosoftIdentity** area. Microsoft.Identity.Web provides a default account controller [AccountController](https://github.com/AzureAD/microsoft-identity-web/blob/master/src/Microsoft.Identity.Web.UI/Areas/MicrosoftIdentity/Controllers/AccountController.cs) in **Microsoft.Identity.Web.UI**, as well as default Razor [pages](https://github.com/AzureAD/microsoft-identity-web/tree/master/src/Microsoft.Identity.Web.UI/Areas/MicrosoftIdentity/Pages/Account), which you can [override](https://docs.microsoft.com/aspnet/core/razor-pages/ui-class?tabs=visual-studio#override-views-partial-views-and-pages) in your application if you want to provide a different user interface. To use it you'll need to add `.AddMicrosoftIdentityUI()` to `AddControllersWithViews` in the ` ConfigureServices(IServiceCollection services)` method in your **startup.cs** file:
+In web apps, handling conditional access and incremental consent requires an `AccountController` in the **MicrosoftIdentity** area. Microsoft.Identity.Web provides a default account controller [AccountController](https://github.com/AzureAD/microsoft-identity-web/blob/master/src/Microsoft.Identity.Web.UI/Areas/MicrosoftIdentity/Controllers/AccountController.cs) in **Microsoft.Identity.Web.UI**, as well as default Razor [pages](https://github.com/AzureAD/microsoft-identity-web/tree/master/src/Microsoft.Identity.Web.UI/Areas/MicrosoftIdentity/Pages/Account), which you can [override](https://docs.microsoft.com/aspnet/core/razor-pages/ui-class?tabs=visual-studio#override-views-partial-views-and-pages) in your application if you want to provide a different user interface. To use it you'll need to add `.AddMicrosoftIdentityUI()` to `AddControllersWithViews` in the `ConfigureServices(IServiceCollection services)` method in your **startup.cs** file:
 
 ```CSharp
 public void ConfigureServices(IServiceCollection services)
@@ -54,7 +56,7 @@ public void ConfigureServices(IServiceCollection services)
 }
 ```
 
-You'll also need to make sure that routes are mapped to the controller, which might not be the case by default if you author a Blazor application and don't use the Microsoft.Identity.Web templates. For this make sure that in the `app.UseEndPoints` delegate in the `Configure(IApplicationBuilder app, IWebHostEnvironment env)` method, you call `endpoints.MapControllers()` 
+You'll also need to make sure that routes are mapped to the controller, which might not be the case by default if you create a Blazor application and don't use the Microsoft.Identity.Web templates. For this make sure that in the `app.UseEndPoints` delegate in the `Configure(IApplicationBuilder app, IWebHostEnvironment env)` method, you call `endpoints.MapControllers()`.
 
 ```CSharp
 public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
@@ -74,6 +76,7 @@ public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
 ### In MVC controllers
 
 In MVC controllers, you'll need to use the `[AuthorizeForScopes]` attribute:
+
 - on the controller itself. This will provide the default scope for all actions in the controller, unless you add an `[AuthorizeForScopes]` attribute on a particular action
 - on controller actions when you want an action to have a different (probably more granular) scope.
 
@@ -122,7 +125,7 @@ Alternatively to hard coding the scopes in the code, you can specify the scopes 
   },
 ```
 
-In 
+In the controller:
 
 ```CSharp
  [AuthorizeForScopes(ScopeKeySection = "CalledApi:CalledApiScopes")]
@@ -170,7 +173,6 @@ You'll need to register the Microsoft Identity consent and conditional access ha
 
 Replace
 
-
 ```CSharp
  services.AddServerSideBlazor();
 ```
@@ -187,14 +189,17 @@ by
 In each Blazor page acquiring tokens, you'll use the Microsoft Identity consent and conditional access handler service to handle the exception:
 
 You need to:
+
 - add a using for Microsoft.Identity.Web
 - inject the `MicrosoftIdentityConsentAndConditionalAccessHandler` service.
+
   ```CSharp
   @using Microsoft.Identity.Web
   @inject MicrosoftIdentityConsentAndConditionalAccessHandler ConsentHandler
   ```
 
-- When you acquire your token (or call a method that acquires a token), if you get an exception, you'll need to process it with the `MicrosoftIdentityConsentAndConditionalAccessHandler `:
+- When you acquire your token (or call a method that acquires a token), if you get an exception, you'll need to process it with the `MicrosoftIdentityConsentAndConditionalAccessHandler`:
+
   ```CSharp
     catch (Exception ex)
     {
@@ -246,7 +251,7 @@ else
 
 ## Handling incremental consent or conditional access in web APIs
 
-In a Web API, your controller action will need to explicity call `ITokenAcquisition.ReplyForbiddenWithWwwAuthenticateHeaderAsync` so that the Web API replies to the client with a wwwAuthenticate header containing information about missing claims.
+In a web API, your controller action will need to explicity call `ITokenAcquisition.ReplyForbiddenWithWwwAuthenticateHeaderAsync` so that the web API replies to the client with a wwwAuthenticate header containing information about missing claims.
 
 ```CSharp
 public async Task<string> CallGraphApiOnBehalfOfUser()

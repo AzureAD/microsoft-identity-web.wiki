@@ -5,7 +5,7 @@ Let's take, for example, the `AddMicrosoftIdentityWebApi` or `AddMicrosoftIdenti
 ```csharp
 options.Events.OnTokenValidated = async context =>
 {
-    // This check is required to ensure that the Web API only accepts tokens from tenants where it has been consented and provisioned.
+    // This check is required to ensure that the web API only accepts tokens from tenants where it has been consented and provisioned.
     if (!context.Principal.Claims.Any(x => x.Type == ClaimConstants.Scope)
     && !context.Principal.Claims.Any(y => y.Type == ClaimConstants.Scp)
     && !context.Principal.Claims.Any(y => y.Type == ClaimConstants.Roles))
@@ -34,20 +34,25 @@ services.Configure<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme, opt
 ```
 
 Other types of options can be customized in similar fashion:
+
 - cookie related options
+
   ```csharp
   services.Configure<CookiePolicyOptions>(options =>
   {
       // Custom code here.
   });
   ```
+
   ```csharp
   services.Configure<CookieAuthenticationOptions>(CookieAuthenticationDefaults.AuthenticationScheme, options =>
   {
       // Custom code here.
   });
   ```
+
 - `OpenIdConnectOptions`
+
   ```csharp
   services.Configure<OpenIdConnectOptions>(OpenIdConnectDefaults.AuthenticationScheme, options =>
   {
@@ -73,8 +78,9 @@ Other types of options can be customized in similar fashion:
   ```
 
 - `MicrosoftIdentityOptions`
+
   ```csharp
-  services.Configure<MicrosoftIdentityOptions>(options => 
+  services.Configure<MicrosoftIdentityOptions>(options =>
   {
       // Custom code here.
   });
