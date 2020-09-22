@@ -11,7 +11,7 @@
 - [Web app template](web-app-template)
 - [Web app troubleshooting](web-app-troubleshooting)
 - [Deploy to App Services Linux containers or with proxies](Deploying-Web-apps-to-App-services-as-Linux-containers)
-- [Adding support to call an API to a Web app](adding-call-api-to-web-app)
+- [Adding support to call an API to a web app](adding-call-api-to-web-app)
 
 #### Web APIs / daemon apps
 - [Web APIs](web-apis)
@@ -24,7 +24,7 @@
 - [Daemon scenarios](daemon-scenarios)
 - [Utility classes](utility-classes)
 - [Using certificates](Using-certificates)
-- [Mixing web app and web api](Mixing-web-app-and-web-api-in-the-same-ASP.NET-core-app)
+- [Mixing web app and web API](Mixing-web-app-and-web-api-in-the-same-ASP.NET-core-app)
 - [SameSite cookies](SameSite-Cookies)
 - [Managing incremental consent and conditional access](Managing-incremental-consent-and-conditional-access)
 - [Deploying to Azure App Services](deploying-to-app-services)

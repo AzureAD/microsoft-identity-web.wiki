@@ -1,8 +1,8 @@
-You have a web app that signs-in users and you now want to call a web API.
+You have a web app that signs-in users and now you want to call a web API...
 
 ## Initial state
 
-Your startup.cs has the following content: 
+Your startup.cs has the following content:
 
 ```CSharp
 public void ConfigureServices(IServiceCollection services)
@@ -13,7 +13,7 @@ public void ConfigureServices(IServiceCollection services)
 }
 ```
 
-the appsettings.json is like the following:
+The appsettings.json is like the following:
 
 ```JSon
     {
@@ -41,8 +41,7 @@ the appsettings.json is like the following:
 
 And you now want call a web API. Here is how to proceed.
 
-
-## Update the startup.cs to add support for calling a Web API:
+## Update the startup.cs to add support for calling a Web API
 
 Add the following methods after `AddMicrosoftIdentityWebApi`:
 
@@ -50,6 +49,7 @@ Add the following methods after `AddMicrosoftIdentityWebApi`:
    .EnableTokenAcquisitionToCallDownstreamApi()
        .AddInMemoryTokenCaches();
 ```
+
 producing:
 
 ```CSharp
@@ -93,13 +93,12 @@ In the AzureAd section add:
 
 For the moment your controller is like the following:
 
-
 ```CSharp
 [Authorize]
 [Route("api/[controller]")]
 public class TodoListController : Controller
 {
- // The Web API will only accept tokens 1) for users, and 2) having the access_as_user scope for this API
+ // The web API will only accept tokens 1) for users, and 2) having the access_as_user scope for this API
  static readonly string[] scopeRequiredByApi = new string[] { "access_as_user" };
 
  public TodoListController()
@@ -115,8 +114,9 @@ public class TodoListController : Controller
 ```
 
 If you want to call graph (scopes "user.read"), you need to:
+
 - Inject a `ITokenAcquisition` service in the constructor of the controller (or the page)
-- in the controller action, use the `ITokenAcquisition` to acquire a token for the scope.
+- In the controller action, use the `ITokenAcquisition` to acquire a token for the specified scope.
 - Add `[AuthorizeForScopes(Scopes = new string[]{"user.read" })]` on the controller action, or the Razor page. This is to automatically handle conditional access and incremental consent. For details see [Managing incremental consent and conditional access](https://github.com/AzureAD/microsoft-identity-web/wiki/Managing-incremental-consent-and-conditional-access)
 
 ```CSharp
@@ -125,7 +125,7 @@ If you want to call graph (scopes "user.read"), you need to:
 [AuthorizeForScopes(Scopes = new string[]{"user.read" })]
 public class TodoListController : Controller
 {
- // The Web API will only accept tokens 1) for users, and 2) having the access_as_user scope for this API
+ // The web API will only accept tokens 1) for users, and 2) having the access_as_user scope for this API
  static readonly string[] scopeRequiredByApi = new string[] { "access_as_user" };
 
  private readonly ITokenAcquisition _tokenAcquisition;

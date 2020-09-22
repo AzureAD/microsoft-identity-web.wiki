@@ -1,4 +1,4 @@
-Microsoft Identity Web welcomes new contributors.  This document will guide you
+Microsoft Identity Web welcomes new contributors. This document will guide you
 through the process.
 
 ### Contributor License agreement
@@ -6,9 +6,9 @@ through the process.
 Please visit [https://cla.microsoft.com/](https://cla.microsoft.com/) and sign the Contributor License
 Agreement.  You only need to do that once. We can not look at your code until you've submitted this request.
 
-### Setup, Building and Testing 
+### Setup, Building and Testing
 
-Please see the [Build & Run](build-and-test) wiki page. 
+Please see the [Build & Run](build-and-test) wiki page.
 
 ### Decide on which branch to create
 
@@ -32,7 +32,6 @@ and start hacking:
 ```
 $ git checkout -b my-feature-branch 
 ```
-
 
 ### Commit
 
@@ -99,7 +98,6 @@ Pull requests are usually reviewed within a few days.  If there are comments
 to address, apply your changes in a separate commit and push that to your
 feature branch.  Post a comment in the pull request afterwards; GitHub does
 not send out notifications when you add commits.
-
 
 [on GitHub]: https://github.com/AzureAD/microsoft-identity-web
 [issue tracker]: https://github.com/AzureAD/microsoft-identity-web/issues
