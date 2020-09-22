@@ -4,7 +4,7 @@ Microsoft Identity Web provides the glue between the ASP.NET Core middleware and
 
 Microsoft Identity Web leverages [Microsoft Authentication Library (MSAL)](https://github.com/azuread/microsoft-authentication-library-for-dotnet), which will fetch the tokens and provides token cache extensibility.
 
-Today, without Microsoft Identity Web, when doing
+Today, with ASP.NET Core 3.1, without Microsoft Identity Web, when running:
 
    `dotnet new --auth`
 
