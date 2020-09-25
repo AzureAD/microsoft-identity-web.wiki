@@ -92,6 +92,8 @@ When configuring options, verify that the correct authentication scheme is passe
 
 ## Customizations to acquire tokens
 
+### Using the ITokenAcquisition interface
+
 You have, from Microsoft.Identity.Web 1.0.0, the possibilty of passing tokenAcquisitionOptions to the ITokenAcquisition.GetAccessTokenForUserAsync() and .GetAccessTokenForAppAsync() methods in order to specify a `CorrelationId`, or extra query parameters.
 
 ```CSharp
@@ -109,3 +111,29 @@ You have, from Microsoft.Identity.Web 1.0.0, the possibilty of passing tokenAcqu
             .ConfigureAwait(false);
   // Do something with the token
  }
+
+### Using the IDownstream API interface
+
+If you are using the `IDownstreamApi` interface, you'l`l have the same capability in the `TokenAcquisitionOptions` member of the `DownstreamApiOptions` passed to the delegate that enable you to configure the web API to call:
+
+```CSharp
+public async Task<ActionResult> Details(int id)
+{
+ var value = await _downstreamWebApi.CallWebApiForUserAsync<object, Todo>(
+    ServiceName,
+    null,
+    options =>
+    {
+     options.HttpMethod = HttpMethod.Get;
+     options.RelativePath = $"api/todolist/{id}";
+     options.TokenAcquisitionOptions.CorrelationId = correlationId;
+     options.TokenAcquisitionOptions.ExtraQueryParameters = 
+       new Dictionary<string, string> { { "slide", "test_slice" } };
+    });
+ return View(value);
+}
+```
+
+```
+
+
