@@ -1,3 +1,5 @@
+## Customization in the Startup.cs
+
 If you want to customize options, like `OpenIdConnectOptions` or `JwtBearerOptions`, but still want to benefit from the implementation provided by Microsoft Identity Web; you can do so by using `Configure` and `PostConfigure` methods in `Startup.cs`.
 
 Let's take, for example, the `AddMicrosoftIdentityWebApi` or `AddMicrosoftIdentityWebApiAuthentication` methods (used to be `AddProtectedWebApi` in Microsoft Identity Web 0.1.x). In it, you'll see this event set up:
@@ -87,3 +89,23 @@ Other types of options can be customized in similar fashion:
   ```
 
 When configuring options, verify that the correct authentication scheme is passed in, or none at all. Additionally, the middleware configuration methods are invoked in the order in which they were called, with `PostConfigure` methods executing after all the `Configure` methods.
+
+## Customizations to acquire tokens
+
+You have, from Microsoft.Identity.Web 1.0.0, the possibilty of passing tokenAcquisitionOptions to the ITokenAcquisition.GetAccessTokenForUserAsync() and .GetAccessTokenForAppAsync() methods in order to specify a `CorrelationId`, or extra query parameters.
+
+```CSharp
+ public async Task<IEnumerable<Todo>> GetAsync()
+ {
+  TokenAcquisitionOptions tokenAcquisitionOptions = new TokenAcquisitionOptions()
+  {
+   CorrelationId = correlationIdYouHaveReceived,
+   ExtraQueryParameters = new Dictionary<string, string> 
+     { { "slide", "test_slice" } }
+  };
+
+  string token = await _tokenAcquisition.GetAccessTokenForUserAsync(new string[] { "user.read" },
+                tokenAcquisitionOptions: tokenAcquisitionOptions)
+            .ConfigureAwait(false);
+  // Do something with the token
+ }
