@@ -111,6 +111,7 @@ You have, from Microsoft.Identity.Web 1.0.0, the possibilty of passing tokenAcqu
             .ConfigureAwait(false);
   // Do something with the token
  }
+```
 
 ### Using the IDownstream API interface
 
@@ -134,6 +135,6 @@ public async Task<ActionResult> Details(int id)
 }
 ```
 
-```
+
 
 
