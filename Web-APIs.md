@@ -332,6 +332,14 @@ public class HomeController : Controller
   }
 ```
 
+Note that, you'll need to:
+- create a static page in your Web API to inform the users that they have successfully signed-up to your web API
+- you need to add, in the appsettings.json, the following line:
+  ```json
+  "CallbackPath": "",
+  ```
+
+
 ### Handle conditional access
 
 When your web API tries to get a token for the downstream API, the token acquisition service may throw a `MsalUiRequiredException`. The `MsalUiRequiredException` indicates that the user on the client calling the web API needs to perform additional actions, for example, multi-factor authentication.
