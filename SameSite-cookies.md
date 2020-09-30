@@ -20,7 +20,7 @@ services
         });
 ```
 
-Alternatively, a `Configure` or `PostConfigure` method can be used to achieve the same result.
+Alternatively, a `Configure` or `PostConfigure` method can be used to achieve the same result (after the call to `AddMicrosofIdentitytWebApp`)
 
 ```CSharp
 services.Configure<CookieAuthenticationOptions>(CookieAuthenticationDefaults.AuthenticationScheme, options => {
