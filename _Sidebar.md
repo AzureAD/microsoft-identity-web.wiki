@@ -29,6 +29,7 @@
 - [Managing incremental consent and conditional access](Managing-incremental-consent-and-conditional-access)
 - [Deploying to Azure App Services](deploying-to-app-services)
 - [Azure AD B2C issuer claim support](Azure-AD-B2C-issuer-claim-support)
+- [Performance](performance)
 
 ### News
 - [Microsoft Identity Web 0.1.x to 0.2.x migration](Migrating-from-0.1.x-to-0.2.x)
