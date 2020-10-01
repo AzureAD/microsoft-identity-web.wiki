@@ -115,7 +115,7 @@ You have, from Microsoft.Identity.Web 1.0.0, the possibilty of passing tokenAcqu
 
 ### Using the IDownstream API interface
 
-If you are using the `IDownstreamApi` interface, you'l`l have the same capability in the `TokenAcquisitionOptions` member of the `DownstreamApiOptions` passed to the delegate that enable you to configure the web API to call:
+If you are using the `IDownstreamApi` interface, you'll have the same capability in the `TokenAcquisitionOptions` member of the `DownstreamApiOptions` passed to the delegate that enable you to configure the web API to call:
 
 ```CSharp
 public async Task<ActionResult> Details(int id)
