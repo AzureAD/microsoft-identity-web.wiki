@@ -10,9 +10,14 @@ For web apps that call web APIs and web APIs that call downstream APIs, the libr
 
 To use the in-memory token cache, update `Startup.cs`:
 
-- add `using Microsoft.Identity.Web.TokenCacheProviders.InMemory;`
-- in the `ConfigureServices(IServiceCollection services)` method:
-   - add the `services.AddInMemoryTokenCaches();` after `.EnableTokenAcquisitionToCallDownstreamApi();`
+```CSharp
+// or use a distributed Token Cache by adding
+    services.AddMicrosoftIdentityWebAppAuthentication(Configuration);
+            .EnableTokenAcquisitionToCallDownstreamApi(new string[] { scopesToRequest })
+               .AddInMemoryTokenCaches();
+```
+
+`AddInMemoryTokenCache` also has an override taking an `Action<MemoryCacheOptions>` so that you can specify options of the Memory cache, in particular the size limit.
 
 ### Distributed token cache
 
