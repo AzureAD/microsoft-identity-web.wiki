@@ -32,10 +32,11 @@
 - [Performance](performance)
 
 ### News
-- [Microsoft Identity Web 0.1.x to 0.2.x migration](Migrating-from-0.1.x-to-0.2.x)
-- [Microsoft Identity Web 0.3.0](0.3.0-preview)
-- [Microsoft Identity Web 0.4.0](0.4.0-preview)
 - [Microsoft Identity Web GA (1.0.0)](1.0.0)
+- [Microsoft Identity Web 0.4.0](0.4.0-preview)
+- [Microsoft Identity Web 0.3.0](0.3.0-preview)
+- [Microsoft Identity Web 0.1.x to 0.2.x migration](Migrating-from-0.1.x-to-0.2.x)
+
 
 ### Contribute
 - [Overview](Contributing-Overview)
