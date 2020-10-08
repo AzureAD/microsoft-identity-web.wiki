@@ -5,7 +5,7 @@ You can download the [Microsoft.Identity.Web.ProjectTemplates-1.0.0](https://www
 Alternatively if you want to build it yourself clone the Microsoft.Identity.Web repo, and then
 
 ```Shell
-dotnet pack /p:ClientSemVer=1.0.0
+dotnet pack /p:ClientSemVer=1.1.0
 cd ProjectTemplates
 ```
 
@@ -14,7 +14,7 @@ cd ProjectTemplates
 ```Shell
 cd bin
 cd Debug
-dotnet new -i Microsoft.Identity.Web.ProjectTemplates::1.0.0
+dotnet new -i Microsoft.Identity.Web.ProjectTemplates::1.1.0
 ```
 
 or
@@ -22,7 +22,7 @@ or
 ```Shell
 cd bin
 cd Debug
-dotnet new -i Microsoft.Identity.Web.ProjectTemplates.1.0.0.nupkg
+dotnet new -i Microsoft.Identity.Web.ProjectTemplates.1.1.0.nupkg
 ```
 
 ## Use the Web app MVC template
