@@ -4,7 +4,7 @@ The following animated image shows how you can build the NuGet package containin
 
 ## Download or build the NuGet package containing the .NET Core template
 
-You can download the [Microsoft.Identity.Web.ProjectTemplates-1.0.0](https://www.nuget.org/api/v2/package/Microsoft.Identity.Web.ProjectTemplates/1.0.0) NuGet package from NuGet.org
+You can download the [Microsoft.Identity.Web.ProjectTemplates-1.1.0](https://www.nuget.org/api/v2/package/Microsoft.Identity.Web.ProjectTemplates/1.1.0) NuGet package from NuGet.org
 
 alternatively if you want to build it yourself clone the Microsoft.Identity.Web repo, and then
 
@@ -18,14 +18,14 @@ dotnet pack
 ```Shell
 cd bin
 cd Debug
-dotnet new -i Microsoft.Identity.Web.ProjectTemplates::1.0.0
+dotnet new -i Microsoft.Identity.Web.ProjectTemplates::1.1.0
 ```
 or
 
 ```Shell
 cd bin
 cd Debug
-dotnet new -i Microsoft.Identity.Web.ProjectTemplates.1.0.0.nupkg
+dotnet new -i Microsoft.Identity.Web.ProjectTemplates.1.1.0.nupkg
 ```
 
 ## Use the web API template
