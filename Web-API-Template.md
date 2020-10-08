@@ -2,31 +2,33 @@ The following animated image shows how you can build the NuGet package containin
 
 ![Microsoft Identity Web-2](https://user-images.githubusercontent.com/13203188/81092446-e4d29780-8f00-11ea-993d-b4cea18c8b2e.gif)
 
-## Download or build the NuGet package containing the .NET Core template
+## Download or build the NuGet package containing the .NET Core template:
 
-You can download the [Microsoft.Identity.Web.ProjectTemplates-1.1.0](https://www.nuget.org/api/v2/package/Microsoft.Identity.Web.ProjectTemplates/1.1.0) NuGet package from NuGet.org
+You have two ways if installing the templates:
+- either from NuGet
+- or build them from the repository
 
-alternatively if you want to build it yourself clone the Microsoft.Identity.Web repo, and then
+## Option 1: Install the templates in dotnet core
 
-```Shell
-cd ProjectTemplates
-dotnet pack
-```
-
-## Install the templates in dotnet core
+You can download the [Microsoft.Identity.Web.ProjectTemplates-1.1.0](https://www.nuget.org/api/v2/package/Microsoft.Identity.Web.ProjectTemplates/1.1.0) NuGet package from NuGet.org.
+The following command will install the templates from NuGet.org (or anything referenced as .NET sources, for instance in **NuGet.config**)
 
 ```Shell
-cd bin
-cd Debug
 dotnet new -i Microsoft.Identity.Web.ProjectTemplates::1.1.0
 ```
-or
+
+## Option 2: Build and install the templates from the repository
+
+Alternatively if you want to build it yourself clone the Microsoft.Identity.Web repo, and then
 
 ```Shell
+dotnet pack /p:ClientSemVer=1.1.0
+cd ProjectTemplates
 cd bin
 cd Debug
 dotnet new -i Microsoft.Identity.Web.ProjectTemplates.1.1.0.nupkg
 ```
+
 
 ## Use the web API template
 
