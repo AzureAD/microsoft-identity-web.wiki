@@ -252,5 +252,5 @@ dotnet new -u Microsoft.Identity.Web.ProjectTemplates
 Then install the new templates:
 
 ```Shell
-dotnet new -i Microsoft.Identity.Web.ProjectTemplates.1.0.0.nupkg
+dotnet new -i Microsoft.Identity.Web.ProjectTemplates.1.1.0.nupkg
 ```
