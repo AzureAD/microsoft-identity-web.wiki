@@ -4,7 +4,7 @@ The following animated image shows how you can build the NuGet package containin
 
 ## Download or build the NuGet package containing the .NET Core template:
 
-You have two ways if installing the templates:
+You have two ways of installing the templates:
 - either from NuGet
 - or build them from the repository
 
