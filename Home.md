@@ -58,6 +58,7 @@ Date | Release | Blog post| Main features
 *(Not Started)* | *Microsoft Identity Web vFuture* | |
 *(Next/In progress)* | [See milestones](https://github.com/AzureAD/microsoft-identity-web/milestones) | |
 *Releases* | [All releases](https://github.com/AzureAD/microsoft-identity-web/releases) |   |
+Oct 8th 2020 | [1.1.0](https://github.com/AzureAD/microsoft-identity-web/milestone/24) | 1.1.0 | Improvement to the blazorwasm hosted template, bug fixes
 September 30th 2020 | [1.0.0](https://github.com/AzureAD/microsoft-identity-web/milestone/22) | [1.0.0 (GA)](https://github.com/AzureAD/microsoft-identity-web/wiki/1.0.0) | Features and bug fixes.
 September 11th 2020 | [0.4.0-preview](https://github.com/AzureAD/microsoft-identity-web/milestone/20) || See [release notes for details](https://github.com/AzureAD/microsoft-identity-web/releases/tag/0.4.0-preview).
 August 27th 2020 | [0.3.1-preview](https://github.com/AzureAD/microsoft-identity-web/milestone/21) | | See [release notes for details](https://github.com/AzureAD/microsoft-identity-web/releases/tag/0.3.1-preview).
