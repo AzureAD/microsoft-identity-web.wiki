@@ -1,6 +1,8 @@
 The following animated image shows how you can build the NuGet package containing the project templates for .NET Core, install them locally, and create a new web API. It also shows the important part of the code. You can open the image in a new tab if you want to get a full resolution image.
 
+<!--
 ![Microsoft Identity Web-2](https://user-images.githubusercontent.com/13203188/81092446-e4d29780-8f00-11ea-993d-b4cea18c8b2e.gif)
+-->
 
 ## Download or build the NuGet package containing the .NET Core template:
 
