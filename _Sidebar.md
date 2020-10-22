@@ -32,6 +32,7 @@
 - [Performance](performance)
 
 ### News
+- [Microsoft Identity Web 1.2.0](1.2.0)
 - [Microsoft Identity Web GA (1.0.0)](1.0.0)
 - [Microsoft Identity Web 0.4.0](0.4.0-preview)
 - [Microsoft Identity Web 0.3.0](0.3.0-preview)
