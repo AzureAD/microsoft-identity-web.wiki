@@ -233,6 +233,19 @@ MyController
 
 But for this, you'll need to map the Role claim to "roles" in the startup.cs
 
+
+```CSharp
+ services.Configure<OpenIdConnectOptions>(OpenIdConnectDefaults.AuthenticationScheme, options =>
+ {
+    // The claim in the Jwt token where App roles are available.
+    options.TokenValidationParameters.RoleClaimType = "roles";
+ });
+```
+
+This is not the best solution if you also need to do authorization based on groups.
+
+For details see the web app incremental tutorial on [authorization by roles and groups](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2/tree/master/5-WebApp-AuthZ).
+
 ##### To support ACL-based authorization
 
 If you want to enable the ACL-based authorization, you'll need to set the `AllowWebApiToBeAuthorizedByACL` to true in the configuration. otherwise, Microsoft Identity Web will no longer throw an exception when neither roles or scopes are not in the Claims provided If you set this property to true in the **appsettings.json** or programmatically, this is your responsibility to ensure the ACL mechanism.
@@ -247,19 +260,6 @@ If you want to enable the ACL-based authorization, you'll need to set the `Allow
  }
 }
 ```
-
-
-```CSharp
- services.Configure<OpenIdConnectOptions>(OpenIdConnectDefaults.AuthenticationScheme, options =>
- {
-    // The claim in the Jwt token where App roles are available.
-    options.TokenValidationParameters.RoleClaimType = "roles";
- });
-```
-
-This is not the best solution if you also need to do authorization based on groups.
-
-For details see the web app incremental tutorial on [authorization by roles and groups](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2/tree/master/5-WebApp-AuthZ).
 
 ## Protected web APIs that call downstream APIs on behalf of a user - Startup.cs
 
