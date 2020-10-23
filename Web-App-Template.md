@@ -6,11 +6,11 @@ You have two ways of installing the templates:
 
 ### Option 1: Install the templates in dotnet core
 
-You can download the [Microsoft.Identity.Web.ProjectTemplates-1.1.0](https://www.nuget.org/api/v2/package/Microsoft.Identity.Web.ProjectTemplates/1.1.0) NuGet package from NuGet.org.
+You can download the [Microsoft.Identity.Web.ProjectTemplates-1.2.0](https://www.nuget.org/api/v2/package/Microsoft.Identity.Web.ProjectTemplates/1.2.0) NuGet package from NuGet.org.
 The following command will install the templates from NuGet.org (or anything referenced as .NET sources, for instance in **NuGet.config**)
 
 ```Shell
-dotnet new -i Microsoft.Identity.Web.ProjectTemplates::1.1.0
+dotnet new -i Microsoft.Identity.Web.ProjectTemplates::1.2.0
 ```
 
 ### Option 2: Build and install the templates from the repository
@@ -18,11 +18,11 @@ dotnet new -i Microsoft.Identity.Web.ProjectTemplates::1.1.0
 Alternatively if you want to build it yourself clone the Microsoft.Identity.Web repo, and then
 
 ```Shell
-dotnet pack /p:ClientSemVer=1.1.0
+dotnet pack /p:ClientSemVer=1.2.0
 cd ProjectTemplates
 cd bin
 cd Debug
-dotnet new -i Microsoft.Identity.Web.ProjectTemplates.1.1.0.nupkg
+dotnet new -i Microsoft.Identity.Web.ProjectTemplates.1.2.0.nupkg
 ```
 
 ## Use the Web app MVC template
@@ -252,5 +252,5 @@ dotnet new -u Microsoft.Identity.Web.ProjectTemplates
 Then install the new templates:
 
 ```Shell
-dotnet new -i Microsoft.Identity.Web.ProjectTemplates.1.1.0.nupkg
+dotnet new -i Microsoft.Identity.Web.ProjectTemplates.1.2.0.nupkg
 ```
