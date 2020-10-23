@@ -207,7 +207,11 @@ public class HomeController : Controller
 
 #### Web APIs called by daemon apps (using client credential flow)
 
-A ewb API that accepts daemon applications need to verify the application roles in the controller actions.
+A web API that accepts daemon applications needs to:
+- either verify the application roles in the controller actions (See [application roles](https://docs.microsoft.com/azure/active-directory/develop/scenario-protected-web-api-verification-scope-app-roles#verify-app-roles-in-apis-called-by-daemon-apps)
+- or be protected by an ACL-based authorization pattern to [control tokens without a roles claim](https://docs.microsoft.com/azure/active-directory/develop/v2-oauth2-client-creds-grant-flow#controlling-tokens-without-the-roles-claim)
+
+##### Verification of app roles
 
 ```CSharp
 [Authorize]
@@ -228,6 +232,21 @@ MyController
 ```
 
 But for this, you'll need to map the Role claim to "roles" in the startup.cs
+
+##### To support ACL-based authorization
+
+If you want to enable the ACL-based authorization, you'll need to set the `AllowWebApiToBeAuthorizedByACL` to true in the configuration. otherwise, Microsoft Identity Web will no longer throw an exception when neither roles or scopes are not in the Claims provided If you set this property to true in the **appsettings.json** or programmatically, this is your responsibility to ensure the ACL mechanism.
+
+```json
+{
+ "AzureAD"
+ { 
+  // other properties
+  "AllowWebApiToBeAuthorizedByACL" : true,
+  // other properties
+ }
+}
+```
 
 
 ```CSharp
