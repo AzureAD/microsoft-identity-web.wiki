@@ -30,6 +30,11 @@
 - [Deploying to Azure App Services](deploying-to-app-services)
 - [Azure AD B2C issuer claim support](Azure-AD-B2C-issuer-claim-support)
 - [Performance](performance)
+- [specify scopes and app-permissions](1.2.0you-can-now-specify-scopes-and-app-permissions-for-graphserviceclient) for the injected GraphServiceClient) for the injected GraphServiceClient
+- Integrate with [Azure App Services authentication](1.2.0#integration-with-azure-app-services-authentication-of-web-apps-running-with-microsoftidentityweb)
+- [web API protected by ACLs instead of app roles](1.2.0#support-for-web-api-protected-by-acls-and-called-by-daemon-apps)
+- [Ajax calls and incremental consent and conditional access](1.2.0#ajax-calls-can-now-participate-in-incremental-consent-and-conditional-access)
+- [Back channel proxys](1.2.0#support-for-back-channel-proxys-for-the-issuer-validator-metadata)
 
 ### News
 - [Microsoft Identity Web 1.2.0](1.2.0)
