@@ -58,6 +58,7 @@ Date | Release | Blog post| Main features
 *(Not Started)* | *Microsoft Identity Web vFuture* | |
 *(Next/In progress)* | [See milestones](https://github.com/AzureAD/microsoft-identity-web/milestones) | |
 *Releases* | [All releases](https://github.com/AzureAD/microsoft-identity-web/releases) |   |
+Oct 23rd 2020 | [1.2.0](https://github.com/AzureAD/microsoft-identity-web/milestone/25) | [1.2.0 article](1.2.0) | Scopes and app-permissions for Microsoft Graph, Comfort methods for IDownstreamAPI, Support for App Services Authentication, Support for Ajax calls in Web APIs, For web APIs protected by ACLS, for back channel proxys, and bug fixes
 Oct 8th 2020 | [1.1.0](https://github.com/AzureAD/microsoft-identity-web/milestone/24) | 1.1.0 | Improvement to the blazorwasm hosted template, bug fixes
 September 30th 2020 | [1.0.0](https://github.com/AzureAD/microsoft-identity-web/milestone/22) | [1.0.0 (GA)](https://github.com/AzureAD/microsoft-identity-web/wiki/1.0.0) | Features and bug fixes.
 September 11th 2020 | [0.4.0-preview](https://github.com/AzureAD/microsoft-identity-web/milestone/20) || See [release notes for details](https://github.com/AzureAD/microsoft-identity-web/releases/tag/0.4.0-preview).
