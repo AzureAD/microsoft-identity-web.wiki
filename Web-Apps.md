@@ -84,13 +84,13 @@ You also need to call AddMicrosoftIdentityUI() if you want to benefit from the s
 For instance for Razor pages, you'd want something like the following in `Startup.ConfigureServices(IServiceCollection services)`:
 
 ```CSharp
-            services.AddRazorPages().AddMvcOptions(options =>
-            {
-                var policy = new AuthorizationPolicyBuilder()
+  services.AddRazorPages().AddMvcOptions(options =>
+  {
+   var policy = new AuthorizationPolicyBuilder()
                     .RequireAuthenticatedUser()
                     .Build();
                 options.Filters.Add(new AuthorizeFilter(policy));
-            }).AddMicrosoftIdentityUI();
+  }).AddMicrosoftIdentityUI();
 ```
 
 Finally, in `Startup.Configure(IApplicationBuilder app, IWebHostEnvironment env)` you want to make sure that you map the controllers which are provided by Microsoft.Identity.Web.UI. 
@@ -103,10 +103,11 @@ Finally, in `Startup.Configure(IApplicationBuilder app, IWebHostEnvironment env)
      app.UseAuthentication();
      app.UseAuthorization();
 
+     // More code
      app.UseEndpoints(endpoints =>
      {
-      endpoints.MapRazorPages(); // If Razor pages
-      endpoints.MapControllers();
+      endpoints.MapRazorPages();  // If Razor pages
+      endpoints.MapControllers(); // Needs to be added
      });
     }
 ```
