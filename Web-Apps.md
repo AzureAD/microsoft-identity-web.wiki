@@ -12,6 +12,7 @@ This library adds `ServiceCollection` and `AuthenticationBuilder` extension meth
 
 #### With Azure AD
 
+##### Migrating from previous versions / adding authentication
 Assuming you have a similar configuration in `appsettings.json` to enable the web app:
 
 ```Json
@@ -73,7 +74,42 @@ To enable users to sign in with the Microsoft identity platform:
 
    ```
 
+##### Using the sign-in/sign-out UI
+
    This method adds authentication with the Microsoft identity platform. This includes validating the token in all scenarios (single- and multi-tenant applications) in the Azure public and national clouds.
+
+
+You also need to call AddMicrosoftIdentityUI() if you want to benefit from the sign-in / sign-out.
+
+For instance for Razor pages, you'd want something like the following in `Startup.ConfigureServices(IServiceCollection services)`:
+
+```CSharp
+            services.AddRazorPages().AddMvcOptions(options =>
+            {
+                var policy = new AuthorizationPolicyBuilder()
+                    .RequireAuthenticatedUser()
+                    .Build();
+                options.Filters.Add(new AuthorizeFilter(policy));
+            }).AddMicrosoftIdentityUI();
+```
+
+Finally, in `Startup.Configure(IApplicationBuilder app, IWebHostEnvironment env)` you want to make sure that you map the controllers which are provided by Microsoft.Identity.Web.UI. 
+
+```CSharp
+    public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
+    {
+     // More code
+
+     app.UseAuthentication();
+     app.UseAuthorization();
+
+     app.UseEndpoints(endpoints =>
+     {
+      endpoints.MapRazorPages(); // If Razor pages
+      endpoints.MapControllers();
+     });
+    }
+```
 
 #### Advanced scenarios
 
