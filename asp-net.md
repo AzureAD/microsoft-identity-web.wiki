@@ -3,11 +3,13 @@
 Microsoft.Identity.Web is mostly aimed at ASP.NET Core. However, some of its classes are also available for ASP.NET. These are:
 - Token cache serializers and adapters for MSAL.NET
 - Constants
-- ClaimsPrincipalExtension
+- ClaimsPrincipalExtension which add extensions methods to a ClaimsPrincipal
 
 ## Token cache serialization for MSAL.NET
 
 This [PR](https://github.com/Azure-Samples/ms-identity-aspnet-webapp-openidconnect/pull/43) shows how an ASP.NET MVC application was modified to leverage the token cache serializers.
+
+The principle is the same, except that ASP.NET will probably not use dependency injection. You'd probably instantiate the classes yourself in your code.
 
 ```CSharp
  public static async Task<IConfidentialClientApplication> BuildConfidentialClientApplication()
