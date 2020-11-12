@@ -4,7 +4,7 @@
 - [Web apps](web-apps)
 - [Web APIs](web-apis)
 - [Token cache serialization](token-cache-serialization)
-- [Minimal support for ASP.NET Classic](asp-net)
+- [Minimal support for .NET FW Classic](asp-net)
 
 #### Web apps
 - [Web apps](web-apps)
