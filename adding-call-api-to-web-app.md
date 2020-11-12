@@ -15,7 +15,7 @@ public void ConfigureServices(IServiceCollection services)
 
 The appsettings.json is like the following:
 
-```JSon
+```JSonc
     {
      "AzureAd": {
         "Instance": "https://login.microsoftonline.com/",
@@ -74,7 +74,7 @@ In the AzureAd section add:
 
 In the AzureAd section add:
 
-```JSon
+```JSonc
     "TodoList": {
         /*
       TodoListScope is the scope of the Web API you want to call. This can be: "api://a4c2469b-cf84-4145-8f5f-cb7bacf814bc/access_as_user",
