@@ -1,7 +1,7 @@
 There have been performance testing done with Microsoft Identity Web. Below is a description of test environments and findings.
 
 ### Test setup
-A web API ([IntegrationTestService](https://github.com/AzureAD/microsoft-identity-web/tree/master/tests/IntegrationTests/IntegrationTestService)) was created with controllers that have actions that perform only a specific operation. The testing was specifically focused on common operations like getting an access token for user by using a `TokenAcquisition` class ([WeatherForecastController](https://github.com/AzureAD/microsoft-identity-web/blob/master/tests/IntegrationTests/IntegrationTestService/Controllers/WeatherForecastController.cs)). 
+A web API ([PerformanceTestService](https://github.com/AzureAD/microsoft-identity-web/tree/master/tests/PerformanceTests/PerformanceTestService)) was created with controllers that have actions that perform only a specific operation. The testing was specifically focused on common operations like getting an access token for user by using a `TokenAcquisition` class ([WeatherForecastController](https://github.com/AzureAD/microsoft-identity-web/blob/master/tests/PerformanceTests/PerformanceTestService/Controllers/WeatherForecastController.cs)). 
 
 A [test runner client](https://github.com/AzureAD/microsoft-identity-web/tree/master/tests/Perf/Microsoft.Identity.Web.Perf.Client) was created to send authenticated requests to the web API. Test user accounts were created in Azure Active Directory. The test runner acquires a token for users by using MSAL.NET Public Client Application and also caches it for future calls. Then an HTTP client sends continuous requests to the specified web API endpoint for a specified duration.
 
