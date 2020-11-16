@@ -8,4 +8,4 @@ To see Microsoft Identity Web in action, or to learn how to sign-in users with a
 - [Microsoft Graph Web hooks sample (for ASP.NET Core)](https://github.com/microsoftgraph/aspnetcore-webhooks-sample)
 
 
-If you are interested in web APIs, see [Web-API-Samples](Web-Api-Samples)
+If you are interested in web APIs, see [Web-API-Samples](Web-api-Samples)
