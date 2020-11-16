@@ -6,3 +6,6 @@ To see Microsoft Identity Web in action, or to learn how to sign-in users with a
 - See the [incremental tutorial](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2) for even more samples, including B2C.
 - [Azure Storage sample](https://github.com/Azure-Samples/storage-dotnet-azure-ad-msal). See in particular the [controller](https://github.com/Azure-Samples/storage-dotnet-azure-ad-msal/blob/master/Controllers/HomeController.cs), as well as the [TokenAcquisitionTokenCredential](https://github.com/Azure-Samples/storage-dotnet-azure-ad-msal/blob/master/TokenAcquisitionTokenCredential.cs) class which adapts a `ITokenAcquisition` to an Azure SDK `TokenCredential`.
 - [Microsoft Graph Web hooks sample (for ASP.NET Core)](https://github.com/microsoftgraph/aspnetcore-webhooks-sample)
+
+
+If you are interested in web APIs, see [Web-API-Samples](Web-Api-Samples)
