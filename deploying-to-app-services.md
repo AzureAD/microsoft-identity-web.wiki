@@ -16,4 +16,4 @@ If you turned on App Services authentication, and manipulate OpenIdConenct setti
 
 ## Deploying web apps to App Services as Linux containers
 
-If you choose to deploy your web app in Linux containers, there is a little more work to do. For details see [Deploying web apps to App Services as Linux containers](Deploying-Web-apps-to-App-services-as-Linux-containers) 
+If you choose to deploy your web app in Linux containers, (without enabling app services authentication), you'll also need to use forward headers. For details see [Deploying web apps to App Services as Linux containers](Deploying-Web-apps-to-App-services-as-Linux-containers) 
