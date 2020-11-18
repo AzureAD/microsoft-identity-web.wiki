@@ -13,3 +13,7 @@ When you deploy your web app or web API to Azure web services and have advanced 
 ![image](https://user-images.githubusercontent.com/13203188/89042701-a6097d80-d347-11ea-88e7-b2c12ec767c8.png)
 
 If you turned on App Services authentication, and manipulate OpenIdConenct settings this won't work.
+
+## Deploying web apps to App Services as Linux containers
+
+If you choose to deploy your web app in Linux containers, there is a little more work to do. For details see [Deploying web apps to App Services as Linux containers](Deploying-Web-apps-to-App-services-as-Linux-containers) 
