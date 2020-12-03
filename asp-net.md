@@ -56,3 +56,6 @@ with
 ```
 
 See [Token cache serialization](token-cache-serialization) for details on the other token cache providers/serializers
+
+## Sample
+Using this cache in a .NET Framework and .NET Core (not ASP.NET) application is showedcased in this sample [ConfidentialClientTokenCache](https://github.com/Azure-Samples/active-directory-dotnet-v1-to-v2/tree/master/ConfidentialClientTokenCache) 
