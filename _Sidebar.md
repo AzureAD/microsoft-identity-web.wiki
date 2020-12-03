@@ -24,7 +24,7 @@
 - [Customization](customization)
 - [Daemon scenarios](daemon-scenarios)
 - [Utility classes](utility-classes)
-- [Using certificates](Using-certificates)
+- [Using certificates](Certificates)
 - [Mixing web app and web API](Mixing-web-app-and-web-api-in-the-same-ASP.NET-core-app)
 - [SameSite cookies](SameSite-Cookies)
 - [Managing incremental consent and conditional access](Managing-incremental-consent-and-conditional-access)
