@@ -9,7 +9,7 @@ If a developer wants to modify the behavior of ASP.NET authentication cookie, [`
 ```csharp
 services
     .AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
-    .AddMicrosofIdentitytWebApp(
+    .AddMicrosoftIdentityWebApp(
         options => { 
             Configuration.Bind("AzureAdB2C");
         }, 
