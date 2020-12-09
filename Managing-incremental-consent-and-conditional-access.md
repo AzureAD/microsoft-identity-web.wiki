@@ -80,6 +80,12 @@ In MVC controllers, you'll need to use the `[AuthorizeForScopes]` attribute:
 - on the controller itself. This will provide the default scope for all actions in the controller, unless you add an `[AuthorizeForScopes]` attribute on a particular action
 - on controller actions when you want an action to have a different (probably more granular) scope.
 
+#### The AuthorizeForScopes attribute - how does it work?
+
+`AuthorizeForScopesAttribute` inherits from `ExceptionFilterAttribute` which means that it processes the MSAL.NET MsalUiRequiredException to handle conditional access and incremental consent. This also means that if you catch MSAL exception, you should re-throw the caught MSAL exceptions so that the attribute can handle it
+
+#### How to use the AuthorizeForScopes attribute
+
 The code snippet shows the Authorize for scopes attribute using "user.read" on all actions but `{"user.read", "user.write"}` on the `Write` controller action:
 
 ```CSharp
