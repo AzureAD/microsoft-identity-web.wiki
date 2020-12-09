@@ -16,3 +16,5 @@ In the registration of the web API, you can add a decrypt certificate (sharing t
 When the client receives the access token, it will be encrypted (meaning the client cannot open it).
 
 When the web API receives the encrypted access token from the client, it uses the decrypt certificate to decrypt the access token and validate the claims.
+
+### More information on [Token Decryption Certificates](https://github.com/AzureAD/microsoft-identity-web/wiki/Certificates#decryption-certificates) with Microsoft Identity Web.
