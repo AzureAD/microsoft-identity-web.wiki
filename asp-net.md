@@ -29,33 +29,21 @@ The principle is the same, except that ASP.NET will probably not use dependency 
 
 with
 ```CSharp
- /// <summary>
- /// Implementation based on a Memory cache, But could be Redis, SQL, ...
- /// </summary>
- /// <returns></returns>
- private static IMemoryCache GetMemoryCache()
- {
-   if (memoryCache == null)
-   {
-     IOptions<MemoryCacheOptions> options = Options.Create(new MemoryCacheOptions());
-     memoryCache = new MemoryCache(options);
-   }
-   return memoryCache;
- }
-
- private static IMemoryCache memoryCache;
-
  private static IMsalTokenCacheProvider CreateTokenCacheSerializer()
  {
-   IOptions<MsalMemoryTokenCacheOptions> msalCacheOptions = Options.Create(new MsalMemoryTokenCacheOptions());
-   // You can override the options if you wish
+  IServiceCollection services = new ServiceCollection();
+  services.AddInMemoryTokenCaches();
 
-   MsalMemoryTokenCacheProvider memoryTokenCacheProvider = new MsalMemoryTokenCacheProvider(GetMemoryCache(), msalCacheOptions);
-   return memoryTokenCacheProvider;
+  // You could also use distributed token caches (See sample below)
+
+
+  IServiceProvider serviceProvider = services.BuildServiceProvider();
+  IMsalTokenCacheProvider msalTokenCacheProvider = serviceProvider.GetRequiredService<IMsalTokenCacheProvider>();
+  return msalTokenCacheProvider;
  }
 ```
 
 See [Token cache serialization](token-cache-serialization) for details on the other token cache providers/serializers
 
 ## Sample
-Using this cache in a .NET Framework and .NET Core (not ASP.NET) application is showedcased in this sample [ConfidentialClientTokenCache](https://github.com/Azure-Samples/active-directory-dotnet-v1-to-v2/tree/master/ConfidentialClientTokenCache) 
+Using this cache in a .NET Framework and .NET Core (not ASP.NET) application is showed-cased in this sample [ConfidentialClientTokenCache](https://github.com/Azure-Samples/active-directory-dotnet-v1-to-v2/tree/master/ConfidentialClientTokenCache) 
