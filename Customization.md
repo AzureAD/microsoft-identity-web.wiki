@@ -1,4 +1,4 @@
-## Customization in the Startup.cs
+# Customization in the Startup.cs
 
 If you want to customize options, like `OpenIdConnectOptions` or `JwtBearerOptions`, but still want to benefit from the implementation provided by Microsoft Identity Web; you can do so by using `Configure` and `PostConfigure` methods in `Startup.cs`.
 
@@ -37,7 +37,7 @@ services.Configure<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme, opt
 
 Other types of options can be customized in similar fashion:
 
-- cookie related options
+### cookie related options
 
   ```csharp
   services.Configure<CookiePolicyOptions>(options =>
@@ -53,7 +53,7 @@ Other types of options can be customized in similar fashion:
   });
   ```
 
-- `OpenIdConnectOptions`
+### `OpenIdConnectOptions`
 
   ```csharp
   services.Configure<OpenIdConnectOptions>(OpenIdConnectDefaults.AuthenticationScheme, options =>
@@ -79,7 +79,7 @@ Other types of options can be customized in similar fashion:
   });
   ```
 
-- `MicrosoftIdentityOptions`
+### `MicrosoftIdentityOptions`
 
   ```csharp
   services.Configure<MicrosoftIdentityOptions>(options =>
@@ -90,9 +90,9 @@ Other types of options can be customized in similar fashion:
 
 When configuring options, verify that the correct authentication scheme is passed in, or none at all. Additionally, the middleware configuration methods are invoked in the order in which they were called, with `PostConfigure` methods executing after all the `Configure` methods.
 
-## Customizations to acquire tokens
+#  Customizations to acquire tokens
 
-### Using the ITokenAcquisition interface
+## Using the ITokenAcquisition interface
 
 You have, from Microsoft.Identity.Web 1.0.0, the possibilty of passing tokenAcquisitionOptions to the ITokenAcquisition.GetAccessTokenForUserAsync() and .GetAccessTokenForAppAsync() methods in order to specify a `CorrelationId`, or extra query parameters.
 
@@ -113,7 +113,7 @@ You have, from Microsoft.Identity.Web 1.0.0, the possibilty of passing tokenAcqu
  }
 ```
 
-### Using the IDownstream API interface
+## Using the IDownstream API interface
 
 If you are using the `IDownstreamApi` interface, you'll have the same capability in the `TokenAcquisitionOptions` member of the `DownstreamApiOptions` passed to the delegate that enable you to configure the web API to call:
 
@@ -135,6 +135,11 @@ public async Task<ActionResult> Details(int id)
 }
 ```
 
+# UI Customization
 
+## Implement a custom `SignedOut` page
 
+The Microsoft Identity Web UI is implemented with MVC, which can cause issues for developers using Blazor, especially with navigation components.
+Adding a `Areas/MicrosoftIdentity/Pages/Account/SignedOut.cshtml` file will enable you to override the default `/MicrosoftIdentity/Account/SignedOut` page.
 
+Also, to override the markup of the `SignedOut.html` page, the page can be overridden, as shown [here](https://docs.microsoft.com/en-us/aspnet/core/razor-pages/ui-class?view=aspnetcore-3.1&tabs=visual-studio#override-views-partial-views-and-pages). 
