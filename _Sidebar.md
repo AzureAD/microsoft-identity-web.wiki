@@ -22,6 +22,7 @@
 
 ### Advanced topics
 - [Customization](customization)
+- [Token Decryption](Token-Decryption)
 - [Daemon scenarios](daemon-scenarios)
 - [Utility classes](utility-classes)
 - [Using certificates](Certificates)
