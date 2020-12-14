@@ -19,8 +19,8 @@ To enable the MSAL .NET logs, just explicitly enable the Microsoft Identity Web 
 Adding this line `"Microsoft.Identity.Web":  "Information"` will enable the MSAL .NET logs at the "information" level.
 
 MSAL .NET provides four [log settings](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/logging#logging-in-msalnet---detailed):
-- Info - recommended setting for generating key parts of the authentication flow in MSAL .NET. For debubbing and development. Use with caution in production due to high volume.
-- Verbose - contain the most detailed messages. For debubbing and development. Use with caution in production due to high volume.
+- Info - recommended setting for generating key parts of the authentication flow in MSAL .NET. For debugging and development. Use with caution in production due to high volume.
+- Verbose - contain the most detailed messages. For debugging and development. Use with caution in production due to high volume.
 - Warning - for abnormal or unexpected events. Typically includes conditions that don't cause the app to fail.
 - Error - for errors and exceptions.
 
