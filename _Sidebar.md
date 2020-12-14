@@ -5,6 +5,7 @@
 - [Web APIs](web-apis)
 - [Token cache serialization](token-cache-serialization)
 - [Minimal support for .NET FW Classic](asp-net)
+- [Logging](Logging)
 
 #### Web apps
 - [Web apps](web-apps)
