@@ -59,7 +59,7 @@ Date | Release | Blog post| Main features
 *(Next/In progress)* | [See milestones](https://github.com/AzureAD/microsoft-identity-web/milestones) | |
 *Releases* | [All releases](https://github.com/AzureAD/microsoft-identity-web/releases) |   |
 Dec 15th 2020 | [1.4.1](https://github.com/AzureAD/microsoft-identity-web/milestone/28) | | See [release notes](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.4.1) for details. MSAL.NET logs are now surfaced. See [Logging](https://github.com/AzureAD/microsoft-identity-web/wiki/Logging)
-Dec 9th 2020 | [1.4.0](https://github.com/AzureAD/microsoft-identity-web/milestone/27) | | See [release notes](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.4.0) for details.
+Dec 9th 2020 | [1.4.0](https://github.com/AzureAD/microsoft-identity-web/milestone/27) | | See [release notes](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.4.0) for details. See [Minimal support for ASP.NET](https://github.com/AzureAD/microsoft-identity-web/wiki/asp-net)
 Nov 11th 2020 | [1.3.0](https://github.com/AzureAD/microsoft-identity-web/milestone/26) | | See [release notes](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.3.0) for details.
 Oct 23rd 2020 | [1.2.0](https://github.com/AzureAD/microsoft-identity-web/milestone/25) | [1.2.0 article](1.2.0) | Scopes and app-permissions for Microsoft Graph, Comfort methods for IDownstreamAPI, Support for App Services Authentication, Support for Ajax calls in Web APIs, For web APIs protected by ACLS, for back channel proxys, and bug fixes
 Oct 8th 2020 | [1.1.0](https://github.com/AzureAD/microsoft-identity-web/milestone/24) | 1.1.0 | Improvement to the blazorwasm hosted template, bug fixes
