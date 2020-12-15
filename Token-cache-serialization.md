@@ -88,3 +88,7 @@ Which is then referenced in the `startup.cs` file:
 ```CSharp
 services.Configure<MsalDistributedTokenCacheAdapterOptions>(Configuration.GetSection("RedisOptions"));
 ```
+
+### Recommended expiration setting
+
+See [Question - Recommended expiration setting](https://github.com/AzureAD/microsoft-identity-web/issues/786) for a discussion on the recommended expiry settings for the serialization. The idea is that if you set a value lower than the expiry of the token, the user will have to re-login, so you probably want to have a higher value. You probably don't want to have an infinite value for users who would never login again. In any case Microsoft.Identity.Web will trigger the user challenge in web apps if needed, so it's your design decision
