@@ -341,3 +341,28 @@ public class HomeController : Controller
    // call the downstream API with the bearer token in the Authorize header
   }
 ```
+
+# Microsoft Identity Web and Protocols
+
+## AADB2C90088 invalid_grant error
+
+If you have an AAD B2C web app, which just signs in users (does not call a web API), and you include a valid client secret for the web app in the `appsettings.json` file, you will get this error when switching between policies:
+
+`Microsoft.AspNetCore.Authentication.OpenIdConnect.OpenIdConnectHandler: Error: Message contains error: 'invalid_grant', error_description: 'AADB2C90088: The provided grant has not been issued for this endpoint. Actual Value : B2C_1_susi_v3 and Expected Value : B2C_1_edit_profile`
+
+### How do I resolve the error?
+
+If the web app is only signing in users and NOT calling a downstream API, it does not need to have the client secret included in the `appsettings.json` file, so just remove it.
+
+### Why?
+
+This occurs because each policy, or user flow, is a separate authorization server in AAD B2C, meaning each user flow issues their own tokens. 
+When only signing-in users, your client app only needs the ID token, which contains information about the signed in user. However, if the client secret is included in the `appsettings.json`, Microsoft Identity Web assumes the web app will eventually call a downstream API, so it requests a code and ID token. ASP .NET then receives the code, but cannot complete the authorization code flow, so MSAL .NET is invoked to redeem the code for tokens.
+Except the integration with MSAL .NET is not set up, as one would need to include the following in `Startup.cs`:
+
+```csharp
+services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
+                    .AddMicrosoftIdentityWebApp(Configuration, "AzureAdB2C")
+                        .EnableTokenAcquisitionToCallDownstreamApi()
+                        .AddInMemoryTokenCaches();
+```
