@@ -352,17 +352,9 @@ If you have an AAD B2C web app, which just signs in users (does not call a web A
 
 ### How do I resolve the error?
 
-If the web app is only signing in users and NOT calling a downstream API, it does not need to have the client secret included in the `appsettings.json` file, so just remove it.
-
-### Why?
-
-This occurs because each policy, or user flow, is a separate authorization server in AAD B2C, meaning each user flow issues their own tokens. 
-When only signing-in users, your client app only needs the ID token, which contains information about the signed in user. However, if the client secret is included in the `appsettings.json`, Microsoft Identity Web assumes the web app will eventually call a downstream API, so it requests a code and ID token. ASP .NET then receives the code, but cannot complete the authorization code flow, so MSAL .NET is invoked to redeem the code for tokens, but the ID toke and the code were not provided by the same authority (for example, one for su_si policy and one for edit_profile policy), so an invalid_grant error is thrown.
-
-## How to resolve the error?
 Do one of the following:
 
-1. Remove the client secret in `appsettings.json`.
+1. Remove the client secret in `appsettings.json`. If the web app is only signing in users and NOT calling a downstream API, it does not need to have the client secret included in the `appsettings.json` file.
 
 2. Enable MSAL .NET to correctly handle the auth code redemntion by including the following in `Startup.cs`:
 
@@ -372,3 +364,9 @@ services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
                         .EnableTokenAcquisitionToCallDownstreamApi()
                         .AddInMemoryTokenCaches();
 ```
+
+### Why?
+
+This occurs because each policy, or user flow, is a separate authorization server in AAD B2C, meaning each user flow issues their own tokens. 
+When only signing-in users, your client app only needs the ID token, which contains information about the signed in user. However, if the client secret is included in the `appsettings.json`, Microsoft Identity Web assumes the web app will eventually call a downstream API, so it requests a code and ID token. ASP .NET then receives the code, but cannot complete the authorization code flow, so MSAL .NET is invoked to redeem the code for tokens, but the ID token and the code were not provided by the same authority (for example, one for su_si policy and one for edit_profile policy), so an invalid_grant error is thrown.
+
