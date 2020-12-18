@@ -1,5 +1,3 @@
-> WIP: work in progress...
-
 # As a developer of a protected web API accepting v2 tokens, I can demand my clients to acquire Encrypted tokens to call my web API
 
 ## Why would a web API developer want their web API to receive encrypted tokens?
