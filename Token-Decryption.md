@@ -47,7 +47,7 @@ Now, in the navigation sidebar, go to the web API **manifest**. In the **keyCred
 4. Save the manifest
 
 For example:
-```
+```Json
 "keyCredentials": [
 	{
 	"customKeyIdentifier": "0C8862BF6F....32A8B3BFB",
@@ -63,9 +63,9 @@ For example:
 ```
 
 ### Back in your web API
-Follow the guidance [here](https://github.com/AzureAD/microsoft-identity-web/wiki/Certificates#decryption-certificates) to connect a certificate for token decryption to your web API.
+Follow the guidance [here](https://github.com/AzureAD/microsoft-identity-web/wiki/Certificates#decryption-certificates) to connect a certificate for token decryption to your web API. Here we suppose you have moreover uploaded your decrypt certificate to KeyVault.
 
-```
+```Json
 {
   "AzureAd": {
     "Instance": "https://login.microsoftonline.com/",
