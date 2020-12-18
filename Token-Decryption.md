@@ -42,7 +42,7 @@ This certificate has an ID associated with it, copy the value and save it in Not
 
 Now, in the navigation sidebar, go to the web API manifest. In the **keyCredentials** section, you will need to do the following:
 1. Create a new **keyId**, you can use Visual Studio -> tools -> create new GUID for this.
-2. Replace the `"usage": ""` with `"usage": "Encrypt"`. See Usages of the certificate for more information.
+2. Replace the `"usage": "Verify"` with `"usage": "Encrypt"`. See Usages of the certificate for more information.
 
 For example:
 ```
@@ -62,6 +62,24 @@ For example:
 
 ### Back in your web API
 Follow the guidance [here](https://github.com/AzureAD/microsoft-identity-web/wiki/Certificates#decryption-certificates) to connect a certificate for token decryption to your web API.
+
+```
+{
+  "AzureAd": {
+    "Instance": "https://login.microsoftonline.com/",
+    "Domain": "msidentitysamplestesting.onmicrosoft.com",
+    "TenantId": "7f58f645-c190-4ce5-9de4-e2b7acd2a6ab",
+    "ClientId": "86699d80-dd21-476a-bcd1-7c1a3d471f75",
+    "TokenDecryptionCertificates": [
+      {
+        "SourceType": "KeyVault",
+        "KeyVaultUrl": "https://msidentitywebsamples.vault.azure.net",
+        "KeyVaultCertificateName": "MicrosoftIdentitySamplesCert"
+      }
+     ]
+  }
+}
+```
 
 Now when you call the web API, the access token will be encrypted.
 
