@@ -38,11 +38,13 @@ New-SelfSignedCertificate -Subject "CN=TestJWE" -CertStoreLocation "Cert:\Curren
 
 In the registration for the web API, under **Certificates & Secrets**, click on **Upload certificate** and upload the certificate that was created in step 1 above (for instance, TestJWE.cer). 
 
-This certificate has an ID associated with it, copy the value and save it in Notepad.
+This certificate has an ID associated with it, 
 
 Now, in the navigation sidebar, go to the web API manifest. In the **keyCredentials** section, you will need to do the following:
-1. Create a new **keyId**, you can use Visual Studio -> tools -> create new GUID for this.
-2. Replace the `"usage": "Verify"` with `"usage": "Encrypt"`. See Usages of the certificate for more information.
+1. Create a new **keyId**, you can use Visual Studio -> tools -> create new GUID for this. Copy the value and save it in Notepad.
+2. Replace the **keyId** value with the new GUID you just generated
+3. Replace the `"usage": "Verify"` with `"usage": "Encrypt"`. See [Usages of the certificate]() for more information.
+4. Save
 
 For example:
 ```
