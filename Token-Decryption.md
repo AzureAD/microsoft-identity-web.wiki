@@ -40,11 +40,11 @@ In the registration for the web API, under **Certificates & Secrets**, click on 
 
 This certificate has an ID associated with it, 
 
-Now, in the navigation sidebar, go to the web API manifest. In the **keyCredentials** section, you will need to do the following:
+Now, in the navigation sidebar, go to the web API **manifest**. In the **keyCredentials** section, you will need to do the following:
 1. Create a new **keyId**, you can use Visual Studio -> tools -> create new GUID for this. Copy the value and save it in Notepad.
 2. Replace the **keyId** value with the new GUID you just generated
-3. Replace the `"usage": "Verify"` with `"usage": "Encrypt"`. See [Usages of the certificate]() for more information.
-4. Save
+3. Replace the `"usage": "Verify"` with `"usage": "Encrypt"`. See [Usages of the certificate](#usages-of-the-certificate) for more information.
+4. Save the manifest
 
 For example:
 ```
