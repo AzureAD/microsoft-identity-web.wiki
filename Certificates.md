@@ -274,6 +274,7 @@ specify token decryption certificates instead of, or in addition to, client cert
 <tr>
 <td>From KeyVault</td>
 <td>
+
 ```Json
 {
  "ClientCertificates": [
@@ -285,6 +286,7 @@ specify token decryption certificates instead of, or in addition to, client cert
  ]
 }
 ```
+
 </td>
 <td>
 ```CSharp
@@ -293,11 +295,13 @@ microsoftIdentityOptions.ClientCertificates = new CertificateDescription[] {
                                      "MicrosoftIdentitySamplesCert")
 };
 ```
+
 </td>
 </tr>
 <tr>
 <td>From a path</td>
 <td>
+
 ```Json
 {
  "ClientCertificates": [
