@@ -30,7 +30,7 @@ New-SelfSignedCertificate -Subject "CN=TestJWE" -CertStoreLocation "Cert:\Curren
 
 2. **Export the public key (to share it later with Azure AD)**. You can use the "Manage User Certificates" management console in Windows, and navigate to Personal\Certificates. Locate the "TestJWE" certificate and in All Tasks, select **Export**. 
 
-Select **No, do not export the private key**, keep the defaults (DER encoded binary), and provide a file name (for instance TestJWE.cer). This file will be used for the application registration. The tokens will be encrypted by Azure AD using this public key.
+   Select **No, do not export the private key**, keep the defaults (DER encoded binary), and provide a file name (for instance TestJWE.cer). This file will be used for the application registration. The tokens will be encrypted by Azure AD using this public key.
 
 3. **Export the private key**. Still in the "Manage User Certificates" console select **Export** again. This time, choose **Yes, export the private key**, keep the defaults (DER encoded binary), provide a password and provide a file name (for instance TestJWE.pfx). This file will be used to deploy the private key to the web API. Only your web API (which is a confidential client app) will know the private key, and therefore only your web API will be able to decode the encoded JWE token.
 
