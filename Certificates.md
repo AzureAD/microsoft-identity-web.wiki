@@ -262,6 +262,7 @@ user-assigned managed identity clientID. You can do that through the Azure porta
   2. Add or update the `AZURE_CLIENT_ID` app setting to the user assigned managed identity ID.
 - When, on your developer machine, you have several accounts in Visual Studio, you'll need to specify
   which account to use, by setting another environment variable `AZURE_USERNAME`
+
 ### Specifying certificates
 The following table shows all the ways to specify client certificates by configuration or programmatically. To
 specify token decryption certificates instead of, or in addition to, client certificates, just replace `ClientCertificates` by `TokenDecryptionCertificates`.
@@ -289,6 +290,7 @@ specify token decryption certificates instead of, or in addition to, client cert
 
 </td>
 <td>
+
 ```CSharp
 microsoftIdentityOptions.ClientCertificates = new CertificateDescription[] {
  CertificateDescription.FromKeyVault("https://msidentitywebsamples.vault.azure.net",
