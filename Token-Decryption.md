@@ -19,6 +19,10 @@ When the web API receives the encrypted access token from the client, it uses th
 
 ### Generate the certificate
 
+#### Use Azure Key Vault
+See the Key Vault [documentation](https://docs.microsoft.com/en-us/azure/key-vault/certificates/certificate-scenarios) on creating certificates in Key Vault.
+
+#### Use PowerShell
 Here is an example on Windows, using PowerShell to create the certificate, and the "Mange User Certificate" management console to export the public and private keys.
 
 1. **Generate your certificate** into the certificate store
