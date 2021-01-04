@@ -16,4 +16,14 @@ The container scenario should have been addressed by default in .NET Core 3.0. S
 
 For more examples of the issue, as well as the history of how Microsoft Identity Web attempted to manage the issue in the past, see [issue #115](https://github.com/AzureAD/microsoft-identity-web/issues/115).
 
-See also this issue: [Azure AD issues with load balancing across multiple regions](https://stackoverflow.microsoft.com/questions/234690) on stack overflow 
+# Issues with load balancing across multiple regions, using Front Door
+See [Azure AD issues with load balancing across multiple regions](https://stackoverflow.microsoft.com/questions/234690) on stack overflow. 
+
+The user sometimes get the error: 
+
+```
+Status.AppServices.Middleware.ProductionExceptionMiddleware: Unhandled exception occurredSystem.Exception: An error was encountered while handling the remote login.
+---> System.Exception: Unable to unprotect the message.State.
+```
+
+To fix it, set up an additional HTTP-only routing rule in Front Door that redirects all HTTP traffic to the HTTPS-exclusive rule
