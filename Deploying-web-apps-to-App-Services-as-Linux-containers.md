@@ -15,3 +15,5 @@ The container scenario should have been addressed by default in .NET Core 3.0. S
 ## Historical perspective
 
 For more examples of the issue, as well as the history of how Microsoft Identity Web attempted to manage the issue in the past, see [issue #115](https://github.com/AzureAD/microsoft-identity-web/issues/115).
+
+See also this issue: [Azure AD issues with load balancing across multiple regions](https://stackoverflow.microsoft.com/questions/234690) on stack overflow 
