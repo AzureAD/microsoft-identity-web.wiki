@@ -89,6 +89,10 @@ Follow the guidance [here](https://github.com/AzureAD/microsoft-identity-web/wik
 
 Now when you call the web API, the access token will be encrypted.
 
+#### Helping with certificate rotation
+
+It's possible to specify if the x5c claim (public key of the certificate) should be sent to Azure AD each time the web app or web API calls Azure AD. Sending the x5c enables application developers to achieve easy certificate rollover in Azure AD. For details see [Helping certificate rotation by sending x5c](Certificates#helping-certificate-rotation-by-sending-x5c)
+
 ### More information on [Token Decryption Certificates](https://github.com/AzureAD/microsoft-identity-web/wiki/Certificates#decryption-certificates) with Microsoft Identity Web.
 
 ### Usages of the certificate
