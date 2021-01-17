@@ -3,6 +3,7 @@
 - [Why use Microsoft Identity Web?](Microsoft-Identity-Web-basics)
 - [Web apps](web-apps)
 - [Web APIs](web-apis)
+- [gRPC](grpc)
 - [Token cache serialization](token-cache-serialization)
 - [Minimal support for .NET FW Classic](asp-net)
 - [Logging](Logging)
