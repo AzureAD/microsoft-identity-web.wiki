@@ -58,8 +58,8 @@ Date | Release | Blog post| Main features
 *(Not Started)* | *Microsoft Identity Web vFuture* | |
 *(Next/In progress)* | [See milestones](https://github.com/AzureAD/microsoft-identity-web/milestones) | |
 *Releases* | [All releases](https://github.com/AzureAD/microsoft-identity-web/releases) |   |
-Jan 21th 2020 | [1.5.1](https://github.com/AzureAD/microsoft-identity-web/milestone/31) | | Update to MSAL.NET 4.25.0 
-Jan 20th 2020 | [1.5.0](https://github.com/AzureAD/microsoft-identity-web/milestone/30) | | See [release notes](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.5.0) for details. Support for Azure functions and gRPC. Update of the project templates (adding gRPC and use b2clogin.com). 
+Jan 21th 2020 | [1.5.1](https://github.com/AzureAD/microsoft-identity-web/milestone/31?closed=1) | | Update to MSAL.NET 4.25.0 
+Jan 20th 2020 | [1.5.0](https://github.com/AzureAD/microsoft-identity-web/milestone/30?closed=1) | | See [release notes](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.5.0) for details. Support for Azure functions and gRPC. Update of the project templates (adding gRPC and use b2clogin.com). 
 Dec 15th 2020 | [1.4.1](https://github.com/AzureAD/microsoft-identity-web/milestone/28) | | See [release notes](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.4.1) for details. MSAL.NET logs are now surfaced. See [Logging](https://github.com/AzureAD/microsoft-identity-web/wiki/Logging)
 Dec 9th 2020 | [1.4.0](https://github.com/AzureAD/microsoft-identity-web/milestone/27) | | See [release notes](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.4.0) for details. See [Minimal support for ASP.NET](https://github.com/AzureAD/microsoft-identity-web/wiki/asp-net)
 Nov 11th 2020 | [1.3.0](https://github.com/AzureAD/microsoft-identity-web/milestone/26) | | See [release notes](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.3.0) for details.
