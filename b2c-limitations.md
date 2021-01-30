@@ -4,7 +4,15 @@ Microsoft.Identity.Web makes the experience of developing web apps and web APIs 
 
 ## Azure AD B2C protected web APIs cannot call downstream APIs
 
-Azure AD B2C does not support the [On behalf of flow](https://docs.microsoft.com/azure/active-directory/develop/v2-oauth2-on-behalf-of-flow) used in [web APIs calling downwstream APIs](https://docs.microsoft.com/azure/active-directory/develop/scenario-web-api-call-api-overview). This means that Azure AD B2C Web Apis won't be able to call downstream web apis. The project webapi project template in .NET Core 5 (or webapi2 in Microsoft.Identity.Web.ProjectTemplates) is aware of this limitation and does not propose code that would call a downstream API.
+Azure AD B2C does not support the [On behalf of flow](https://docs.microsoft.com/azure/active-directory/develop/v2-oauth2-on-behalf-of-flow) used in [web APIs calling downwstream APIs](https://docs.microsoft.com/azure/active-directory/develop/scenario-web-api-call-api-overview). This means that Azure AD B2C Web Apis won't be able to call downstream web apis. Therefore, if you try to use `ITokenAcquisition.GetTokenForUserAsync` or `IDownstreamApi.CallWebApiForUserAsync`, you'll get the following exception
+
+```Text
+MSAL.NetCore.4.25.0.0.MsalServiceException: 
+	ErrorCode: unsupported_grant_type
+Microsoft.Identity.Client.MsalServiceException: AADB2C90086: The supplied grant_type [urn:ietf:params:oauth:grant-type:jwt-bearer] is not supported
+```
+
+The project **webapi** project template in .NET Core 5 (or **webapi2** in Microsoft.Identity.Web.ProjectTemplates NuGet package) is aware of this limitation and does not propose code that would call a downstream API.
 
 ![image](https://user-images.githubusercontent.com/13203188/95241423-03212400-080e-11eb-99a3-6fbb7a38cd0c.png)
 
