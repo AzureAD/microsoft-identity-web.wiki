@@ -371,4 +371,4 @@ public class HomeController : Controller
 
 ### Azure AD B2C
 
-The Azure AD B2C does not support web api calling downstream APIs. See [Azure AD B2C limitations](b2c-limitations) for details.
+The Azure AD B2C service does not support web APIs calling downstream APIs. See [Azure AD B2C limitations](b2c-limitations) for details.
