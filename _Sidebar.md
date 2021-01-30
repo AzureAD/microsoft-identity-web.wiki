@@ -41,6 +41,9 @@
 - [Ajax calls and incremental consent and conditional access](1.2.0#ajax-calls-can-now-participate-in-incremental-consent-and-conditional-access)
 - [Back channel proxys](1.2.0#support-for-back-channel-proxys-for-the-issuer-validator-metadata)
 
+### FAQ
+- [Azure AD B2C limitations](b2c-limitations)
+
 ### News
 - [Microsoft Identity Web 1.2.0](1.2.0)
 - [Microsoft Identity Web GA (1.0.0)](1.0.0)
