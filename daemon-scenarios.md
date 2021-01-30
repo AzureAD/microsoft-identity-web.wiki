@@ -26,7 +26,7 @@ public Task<HttpResponseMessage> CallWebApiForAppAsync(
             string serviceName,
             Action<DownstreamWebApiOptions>? downstreamWebApiOptionsOverride = null,
             StringContent? content = null);
-``
+```
 
 - `serviceName` is the name of the service registered in the Startup.cs by a call to AddDownstreamApi.
 - `downstreamWebApiOptionsOverride` accepts a delegate that enables you to override default values passed-in to the underlying token acquisition interface
