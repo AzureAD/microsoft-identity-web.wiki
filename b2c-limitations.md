@@ -8,9 +8,8 @@ Azure AD B2C does not support the [On behalf of flow](https://docs.microsoft.com
 
 ## Azure AD B2C web apps need to re-sign-in the user if they call several web APIS
 
-Azure AD B2C web apps cannot call several web APIs without the users re-signing-in. 
+Azure AD B2C web apps cannot call several web APIs without the users re-signing-in. This means that you'll need to handle the user challenge. See [Managing incremental consent and conditional access](https://github.com/AzureAD/microsoft-identity-web/wiki/Managing-incremental-consent-and-conditional-access)
 
+## You cannot use ITokenAcquisition.GetTokenForAppAsync or IDownstreamApi.CallWebApiForAppAsync in Azure AD B2C web apps.
 
-## You cannot use GetTokenForAppAsync in Azure AD B2C web apps.
-
-Azure AD B2C does not support the [Client credentials flow]() used in [daemon scenarios](). Therefore you won't be able to use GetTokenForAppAsync in B2C web apps.
+Azure AD B2C does not support the [Client credentials flow](https://docs.microsoft.com/azure/active-directory/develop/v2-oauth2-client-creds-grant-flow) used in [daemon scenarios](https://docs.microsoft.com/azure/active-directory/develop/scenario-daemon-overview). Therefore you won't be able to use GetTokenForAppAsync ITokenAcquisition.GetTokenForAppAsync or IDownstreamApi.CallWebApiForAppAsync in Azure AD B2C web apps.
