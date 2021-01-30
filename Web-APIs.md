@@ -289,28 +289,6 @@ As with web apps, you can choose various token cache implementations.
 
 If you're certain that your web API will need some specific scopes, you can optionally pass them as arguments to `EnableTokenAcquisitionToCallDownstreamApi`.
 
-### Azure AD B2C
-
-For Azure AD B2C, the code will be:
-
-```CSharp
-using Microsoft.Identity.Web;
-
-public class Startup
-{
-  ...
-  public void ConfigureServices(IServiceCollection services)
-  {
-   ...
-   services.AddMicrosoftIdentityWebApiAuthentication(Configuration, "AzureAdB2C")
-             .EnableTokenAcquisitionToCallDownstreamApi()
-                .AddInMemoryTokenCaches();
-   ...
-  }
-  ...
-}
-```
-
 ### Web API controller
 
 To enable your web API to call downstream APIs:
@@ -358,7 +336,6 @@ Note that, you'll need to:
   "CallbackPath": "",
   ```
 
-
 ### Handle conditional access
 
 When your web API tries to get a token for the downstream API, the token acquisition service may throw a `MsalUiRequiredException`. The `MsalUiRequiredException` indicates that the user on the client calling the web API needs to perform additional actions, for example, multi-factor authentication.
@@ -391,3 +368,7 @@ public class HomeController : Controller
    // call the downstream API with the bearer token in the Authorize header
   }
 ```
+
+### Azure AD B2C
+
+The Azure AD B2C does not support web api calling downstream APIs. See [Azure AD B2C limitations](b2c-limitations) for details.
