@@ -149,37 +149,7 @@ public class Startup
 }
 ```
 
-### Using multiple authentication schemes
 
-In some scenarios, apps might need to support multiple authentication schemes. For example, users can be authenticated from Azure AD and Azure AD B2C. In Microsoft Identity Web, this can be setup like so:
-
-```csharp
-services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
-        .AddMicrosoftIdentityWebApi(Configuration, "AzureAd")
-            .EnableTokenAcquisitionToCallDownstreamApi()
-            .AddInMemoryTokenCaches();
-services.AddAuthentication()
-        .AddMicrosoftIdentityWebApi(Configuration, "AzureAdB2C", "B2CScheme")
-            .EnableTokenAcquisitionToCallDownstreamApi();
-```
-
-The schemes specified above can also be added to the default authorization policy. This means that you can decorate the controllers with the `[Authorize]` attribute and it will accept requests from all default schemes.
-
-```csharp
-services.AddAuthorization(options =>
-{
-    options.DefaultPolicy = new AuthorizationPolicyBuilder(
-        JwtBearerDefaults.AuthenticationScheme,
-        "B2CScheme")
-        .RequireAuthenticatedUser()
-        .Build();
-});
-```
-
-More details can be found in ASP.NET documentation:
-
-- [Authorize with a specific scheme in ASP.NET Core](https://docs.microsoft.com/en-us/aspnet/core/security/authorization/limitingidentitybyscheme?view=aspnetcore-3.1)
-- [Create an ASP.NET Core web app with user data protected by authorization](https://docs.microsoft.com/en-us/aspnet/core/security/authorization/secure-data?view=aspnetcore-3.1#require-authenticated-users)
 
 ### Verification of scopes or app roles in the controller actions
 
@@ -261,9 +231,9 @@ If you want to enable the ACL-based authorization, you'll need to set the `Allow
 }
 ```
 
-## Protected web APIs that call downstream APIs on behalf of a user - Startup.cs
+## Protected web APIs that call downstream APIs on behalf of a user (AAD)
 
-### Azure AD
+### Startup.cs
 
 If you want your web API to, moreover, call downstream web APIs, add the `.EnableTokenAcquisitionToCallDownstreamApi()` line, and then choose a token cache implementation, for example `.AddInMemoryTokenCaches()`:
 
@@ -318,7 +288,7 @@ public class HomeController : Controller
    string[] scopes = new []{"user.read"};
    try
    {
-      string accessToken = await _tokenAcquisition.GetAccessTokenOnBehalfOfUser(scopes);
+      string accessToken = await _tokenAcquisition.GetAccessTokenForUserAsync(scopes);
       // call the downstream API with the bearer token in the Authorize header
     }
     catch (MsalUiRequiredException ex)
@@ -329,12 +299,41 @@ public class HomeController : Controller
   }
 ```
 
+Alternatively you can also inject an instance of `IDownstreamWebApi`.
+
+```CSharp
+ [Authorize]
+ [AuthorizeForScopes(ScopeKeySection = "TodoList:Scopes")]
+ public class TodoListController : Controller
+ {
+     private IDownstreamWebApi _downstreamWebApi;
+     private const string ServiceName = "TodoList";
+
+     public TodoListController(IDownstreamWebApi downstreamWebApi)
+     {
+         _downstreamWebApi = downstreamWebApi;
+     }
+
+     public async Task<ActionResult> Details(int id)
+     {
+         var value = await _downstreamWebApi.CallWebApiForUserAsync(
+             ServiceName,
+             options =>
+             {
+                 options.RelativePath = $"me";
+             });
+         return View(value);
+     }
+```
+
 Note that, you'll need to:
-- create a static page in your Web API to inform the users that they have successfully signed-up to your web API
+- create a static page in your Web API to inform the users that they have successfully signed-up to your web API (like [wwwroot/index.html](https://github.com/Azure-Samples/active-directory-dotnet-native-aspnetcore-v2/blob/master/2.%20Web%20API%20now%20calls%20Microsoft%20Graph/TodoListService/wwwroot/index.html))
 - you need to add, in the appsettings.json, the following line:
   ```json
   "CallbackPath": "",
   ```
+
+For details see the following sample: [Sign a user into a Desktop application using Microsoft Identity Platform and call a protected ASP.NET Core Web API, which calls Microsoft Graph on-behalf of the user](https://github.com/Azure-Samples/active-directory-dotnet-native-aspnetcore-v2/tree/master/2.%20Web%20API%20now%20calls%20Microsoft%20Graph)
 
 ### Handle conditional access
 
@@ -372,3 +371,35 @@ public class HomeController : Controller
 ### Azure AD B2C
 
 The Azure AD B2C service does not support web APIs calling downstream APIs. See [Azure AD B2C limitations](b2c-limitations) for details.
+
+## Using multiple authentication schemes
+
+In some more advanced scenarios, apps might need to support multiple authentication schemes. For example, users can be authenticated from Azure AD and Azure AD B2C. In Microsoft Identity Web, this can be setup like so:
+
+```csharp
+services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+        .AddMicrosoftIdentityWebApi(Configuration, "AzureAd")
+            .EnableTokenAcquisitionToCallDownstreamApi()
+            .AddInMemoryTokenCaches();
+services.AddAuthentication()
+        .AddMicrosoftIdentityWebApi(Configuration, "AzureAdB2C", "B2CScheme")
+            .EnableTokenAcquisitionToCallDownstreamApi();
+```
+
+The schemes specified above can also be added to the default authorization policy. This means that you can decorate the controllers with the `[Authorize]` attribute and it will accept requests from all default schemes.
+
+```csharp
+services.AddAuthorization(options =>
+{
+    options.DefaultPolicy = new AuthorizationPolicyBuilder(
+        JwtBearerDefaults.AuthenticationScheme,
+        "B2CScheme")
+        .RequireAuthenticatedUser()
+        .Build();
+});
+```
+
+More details can be found in ASP.NET documentation:
+
+- [Authorize with a specific scheme in ASP.NET Core](https://docs.microsoft.com/en-us/aspnet/core/security/authorization/limitingidentitybyscheme?view=aspnetcore-3.1)
+- [Create an ASP.NET Core web app with user data protected by authorization](https://docs.microsoft.com/en-us/aspnet/core/security/authorization/secure-data?view=aspnetcore-3.1#require-authenticated-users)
