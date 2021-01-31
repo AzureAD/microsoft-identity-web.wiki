@@ -438,8 +438,11 @@ More details can be found in ASP.NET documentation:
 - [Authorize with a specific scheme in ASP.NET Core](https://docs.microsoft.com/en-us/aspnet/core/security/authorization/limitingidentitybyscheme?view=aspnetcore-3.1)
 - [Create an ASP.NET Core web app with user data protected by authorization](https://docs.microsoft.com/en-us/aspnet/core/security/authorization/secure-data?view=aspnetcore-3.1#require-authenticated-users)
 
-## Other forms of web APIs
+## Other forms of web APIs -gRPC services and Azure functions
 
-gRPC services and Azure functions can also be considered as web APIs (can be called by client applications). For details on how Microsoft identity web helps building protected gRPC and Azure functions see:
+gRPC services and Azure functions can also be considered as protected web APIs (as they can be called by client applications). This means that a lot of what is described above also applies to them. For details on how Microsoft identity web helps building protected gRPC and Azure functions see:
+
 - [gRPC services](https://dev.to/425show/secure-grpc-service-with-net-core-and-azure-active-directory-4p6k)
 - [Use Microsoft identity web with Azure functions](https://winsmarts.com/use-microsoft-identity-web-with-azure-functions-2a5c52824578) as well as the[maliksahil/ms-identity-azurefunctions-microsoft-identity-web](https://github.com/maliksahil/ms-identity-azurefunctions-microsoft-identity-web for a sample) code sample
+
+A project template exists for gRPC services (worker2), and we are working on a project template for Azure functions.
