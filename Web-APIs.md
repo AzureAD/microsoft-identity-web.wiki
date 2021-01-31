@@ -149,8 +149,6 @@ public class Startup
 }
 ```
 
-
-
 ### Verification of scopes or app roles in the controller actions
 
 In the controller methods, protected web APIs needs to verify that the the token used to called them has the right:
@@ -230,6 +228,10 @@ If you want to enable the ACL-based authorization, you'll need to set the `Allow
  }
 }
 ```
+
+### Encrypted tokens
+
+Web APIs can demand that they receive encrypted tokens to avoid that their client apps be tempted to crack-open the token (even if we discourage it), and therefore get access to claims about the user. For details on how to setup your web API for encyrpted tokens, see [Token encryption](Token-Decryption)
 
 ## Protected web APIs that call downstream APIs on behalf of a user (AAD)
 
@@ -435,3 +437,9 @@ More details can be found in ASP.NET documentation:
 
 - [Authorize with a specific scheme in ASP.NET Core](https://docs.microsoft.com/en-us/aspnet/core/security/authorization/limitingidentitybyscheme?view=aspnetcore-3.1)
 - [Create an ASP.NET Core web app with user data protected by authorization](https://docs.microsoft.com/en-us/aspnet/core/security/authorization/secure-data?view=aspnetcore-3.1#require-authenticated-users)
+
+## Other forms of web APIs
+
+gRPC services and Azure functions can also be considered as web APIs (can be called by client applications). For details on how Microsoft identity web helps building protected gRPC and Azure functions see:
+- [gRPC services](https://dev.to/425show/secure-grpc-service-with-net-core-and-azure-active-directory-4p6k)
+- [Use Microsoft identity web with Azure functions](https://winsmarts.com/use-microsoft-identity-web-with-azure-functions-2a5c52824578) as well as the[maliksahil/ms-identity-azurefunctions-microsoft-identity-web](https://github.com/maliksahil/ms-identity-azurefunctions-microsoft-identity-web for a sample) code sample
