@@ -255,7 +255,40 @@ public class Startup
 }
 ```
 
-As with web apps, you can choose various token cache implementations.
+You can also benefit from a higher level API to call the protected downstream API, serialiazing and deserializing parameters if needed, and handling some of the HTTP errors: the `IDownstreamWebApi`. You can register as many of these as downstream web APIs by using `AddDownstreamWebApi` in the Startup.cs file:
+
+```
+services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+          .AddMicrosoftIdentityWebApi(Configuration, "AzureAd")
+            .EnableTokenAcquisitionToCallDownstreamApi()
+               .AddDownstreamWebApi("MyApi", Configuration.GetSection("GraphBeta"))
+            .AddInMemoryTokenCaches();
+```
+
+The service can be initialized by a section in the appsettings.json like the following:
+
+```JSon
+{
+  "AzureAd": {
+    "Instance": "https://login.microsoftonline.com/",
+    "ClientId": "[Client_id-of-web-api-eg-2ec40e65-ba09-4853-bcde-bcb60029e596]",
+    "TenantId": "common",
+
+   // To call an API
+   "ClientSecret": "[Copy the client secret added to the app from the Azure portal]",
+   "ClientCertificates": [
+  ]
+ },
+ "GraphBeta": {
+    "BaseUrl": "https://graph.microsoft.com/beta",
+    "Scopes": "user.read"
+    }
+}
+```
+
+As with web apps, you can choose various token cache implementations. For details see  [Token cache serialization](token-cache-serialization).
+
+Also you can use certificate instead of client secrets. For details see [using certificates](Certificates).
 
 If you're certain that your web API will need some specific scopes, you can optionally pass them as arguments to `EnableTokenAcquisitionToCallDownstreamApi`.
 
@@ -307,7 +340,6 @@ Alternatively you can also inject an instance of `IDownstreamWebApi`.
  public class TodoListController : Controller
  {
      private IDownstreamWebApi _downstreamWebApi;
-     private const string ServiceName = "TodoList";
 
      public TodoListController(IDownstreamWebApi downstreamWebApi)
      {
@@ -317,7 +349,7 @@ Alternatively you can also inject an instance of `IDownstreamWebApi`.
      public async Task<ActionResult> Details(int id)
      {
          var value = await _downstreamWebApi.CallWebApiForUserAsync(
-             ServiceName,
+             "MyApi",
              options =>
              {
                  options.RelativePath = $"me";
