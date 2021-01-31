@@ -10,7 +10,7 @@ Currently, ASP.NET Core 3.1 web app templates (`dot net new webapi -auth`) creat
 
 This library adds `ServiceCollection` and `AuthenticationBuilder` extension methods for use in the ASP.NET Core web app **Startup.cs** file. These extension methods enable the web app to sign in users with the Microsoft identity platform and, optionally, enable the web app to call APIs on behalf of the signed-in user.
 
-> .NET Core 5.0 Preview 8 now has project templates using directly Microsoft.Identity.Web
+> .NET Core 5.0 now has project templates using directly Microsoft.Identity.Web
 
 ## Protected web APIs - Startup.cs
 
