@@ -4,6 +4,7 @@ Microsoft.Identity.Web makes the experience of developing web apps and web APIs 
 
 ## Azure AD B2C protected web APIs cannot call downstream APIs
 
+As explained in [Request an access token in Azure Active Directory B2C](https://docs.microsoft.com/azure/active-directory-b2c/access-tokens),
 Azure AD B2C does not support the [On behalf of flow](https://docs.microsoft.com/azure/active-directory/develop/v2-oauth2-on-behalf-of-flow) used in [web APIs calling downwstream APIs](https://docs.microsoft.com/azure/active-directory/develop/scenario-web-api-call-api-overview). This means that Azure AD B2C Web Apis won't be able to call downstream web apis. Therefore, if you try to use `ITokenAcquisition.GetTokenForUserAsync` or `IDownstreamApi.CallWebApiForUserAsync`, you'll get the following exception
 
 ```Text
