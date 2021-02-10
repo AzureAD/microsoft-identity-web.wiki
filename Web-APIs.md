@@ -215,7 +215,9 @@ public class HomeController : Controller
 }
 ```
 
-##### using the `VerifyUserHasAnyAcceptedScope` extension method on the HttpContext.
+##### Using the `VerifyUserHasAnyAcceptedScope` extension method on the HttpContext.
+
+In versions of Microsoft.Identity.Web prior to 1.6.0, you had to use the `VerifyUserHasAnyAcceptedScope` extension method on the HttpContext:
 
 ```CSharp
 [Authorize]
