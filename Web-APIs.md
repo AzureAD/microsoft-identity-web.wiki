@@ -158,7 +158,64 @@ In the controller methods, protected web APIs needs to verify that the the token
 
 #### Verify scopes in Web APIs called on behalf of users
 
-A web API that is called on behalf of users needs to verify the scopes in the controller actions using the `VerifyUserHasAnyAcceptedScope` extension method on the HttpContext.
+A web API that is called on behalf of users needs to verify the scopes in the controller actions. This can be done:
+- from Microsoft.Identity.Web 1.6, using the `[RequiredScopes]` attribute
+- before Microsoft.Identity.Web 1.6, using the `VerifyUserHasAnyAcceptedScope` extension method on the HttpContext.
+
+##### using the `RequiredScopes` attribute
+
+The `RequiredScopes` attribute can be set on a controller, a controller action, a razor page to declare the scopes required by a web API
+and validate that at least one of these scopes is available in the token
+
+These required scopes can be declared in two ways: 
+- hardcoding them, 
+- or declaring them in the configuration. 
+
+Depending on the way you chose, use either one or the other of the constructors.
+
+If the token obtained for this API on behalf of the authenticated user does not have any of the scopes, in its **scope** claim, the attribute 
+ensures that the HTTP response is updated providing a status code 403 (Forbidden) and writes to the response body a message telling which scopes are expected in the token.
+
+```CSharp
+[Authorize]
+[RequiredScope(HomeController.scopeRequiredByAPI)
+public class HomeController : Controller
+{
+ public const string[] scopeRequiredByAPI = new string[] { "access_as_user" };
+  /// ...
+  public async Task<IActionResult> Action()
+  {
+  }
+}
+```
+
+You can also declare these required scopes in the configuration, and reference the configuration key:
+
+For instance if, in the appsettings.json you have the following configuration:
+```json
+{
+ "AzureAd" {
+   // more settings
+   "Scopes" : "access_as_user access_as_admin"
+  }
+}
+```
+
+then, you can reference it in the attribute:
+
+```CSharp
+[Authorize]
+[RequiredScope(RequiredScopesConfigurationKey = "AzureAd:Scopes")
+public class HomeController : Controller
+{
+  /// ...
+  public async Task<IActionResult> Action()
+  {
+  }
+}
+```
+
+##### using the `VerifyUserHasAnyAcceptedScope` extension method on the HttpContext.
 
 ```CSharp
 [Authorize]
