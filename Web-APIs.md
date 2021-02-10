@@ -162,7 +162,7 @@ A web API that is called on behalf of users needs to verify the scopes in the co
 - from Microsoft.Identity.Web 1.6, using the `[RequiredScopes]` attribute
 - before Microsoft.Identity.Web 1.6, using the `VerifyUserHasAnyAcceptedScope` extension method on the HttpContext.
 
-##### using the `RequiredScopes` attribute
+##### Using the `RequiredScopes` attribute
 
 The `RequiredScopes` attribute can be set on a controller, a controller action, a razor page to declare the scopes required by a web API
 and validate that at least one of these scopes is available in the token
