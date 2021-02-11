@@ -21,6 +21,12 @@ The project **webapi** project template in .NET Core 5 (or **webapi2** in Micros
 
 Azure AD B2C web apps cannot call several web APIs without the users re-signing-in. This means that you'll need to handle the user challenge. See [Managing incremental consent and conditional access](https://github.com/AzureAD/microsoft-identity-web/wiki/Managing-incremental-consent-and-conditional-access)
 
+In other words, with B2C, it's not possible to trade a refresh token for a new access token for a different resource as it is in AAD.
+
+## All the scopes need to be requested upfront
+
+With Azure AD B2C, there is no incremental consent. The scopes need to all be requested when the user signs-in.
+
 ## You cannot use ITokenAcquisition.GetTokenForAppAsync or IDownstreamApi.CallWebApiForAppAsync in Azure AD B2C web apps.
 
 Azure AD B2C does not support the [Client credentials flow](https://docs.microsoft.com/azure/active-directory/develop/v2-oauth2-client-creds-grant-flow) used in [daemon scenarios](https://docs.microsoft.com/azure/active-directory/develop/scenario-daemon-overview). Therefore you won't be able to use GetTokenForAppAsync ITokenAcquisition.GetTokenForAppAsync or IDownstreamApi.CallWebApiForAppAsync in Azure AD B2C web apps.
