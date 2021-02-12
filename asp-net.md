@@ -29,18 +29,22 @@ The principle is the same, except that ASP.NET will probably not use dependency 
 
 with
 ```CSharp
- private static IMsalTokenCacheProvider CreateTokenCacheSerializer()
+private static IServiceProvider serviceProvider;
+
+private static IMsalTokenCacheProvider CreateTokenCacheSerializer()
+{
+ if (serviceProvider == null)
  {
+  // In memory token cache. Other forms of serialization are possible.
+  // See https://github.com/AzureAD/microsoft-identity-web/wiki/asp-net 
   IServiceCollection services = new ServiceCollection();
   services.AddInMemoryTokenCaches();
 
-  // You could also use distributed token caches (See sample below)
-
-
-  IServiceProvider serviceProvider = services.BuildServiceProvider();
-  IMsalTokenCacheProvider msalTokenCacheProvider = serviceProvider.GetRequiredService<IMsalTokenCacheProvider>();
-  return msalTokenCacheProvider;
+  serviceProvider = services.BuildServiceProvider();
  }
+ IMsalTokenCacheProvider msalTokenCacheProvider = serviceProvider.GetRequiredService<IMsalTokenCacheProvider>();
+ return msalTokenCacheProvider;
+}
 ```
 
 See [Token cache serialization](token-cache-serialization) for details on the other token cache providers/serializers
