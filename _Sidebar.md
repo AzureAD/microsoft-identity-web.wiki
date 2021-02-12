@@ -45,6 +45,7 @@
 - [Azure AD B2C limitations](b2c-limitations)
 
 ### News
+- [Microsoft Identity Web 1.6.0](1.6.0)
 - [Microsoft Identity Web 1.2.0](1.2.0)
 - [Microsoft Identity Web GA (1.0.0)](1.0.0)
 - [Microsoft Identity Web 0.4.0](0.4.0-preview)
