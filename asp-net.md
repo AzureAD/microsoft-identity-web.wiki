@@ -49,6 +49,13 @@ private static IMsalTokenCacheProvider CreateTokenCacheSerializer()
 
 See [Token cache serialization](token-cache-serialization) for details on the other token cache providers/serializers
 
-## Sample
+### Sample
 - Using this cache in a .NET Framework and .NET Core (not ASP.NET) application is showed-cased in this sample [ConfidentialClientTokenCache](https://github.com/Azure-Samples/active-directory-dotnet-v1-to-v2/tree/master/ConfidentialClientTokenCache) 
 - The following sample is an ASP.NET web app using the same technics: https://github.com/Azure-Samples/ms-identity-aspnet-webapp-openidconnect (See [WebApp/Utils/MsalAppBuilder.cs](https://github.com/Azure-Samples/ms-identity-aspnet-webapp-openidconnect/blob/master/WebApp/Utils/MsalAppBuilder.cs)
+
+## Help loading certificates
+
+Microsoft.Identity.Web 1.6.0 and later expose the `DefaultCertificateLoader` class to .NET framework. See:
+See:
+- the [Using certicates](https://github.com/AzureAD/microsoft-identity-web/wiki/Certificates) article for details.
+- the [ConfidentialClientTokenCache](https://github.com/Azure-Samples/active-directory-dotnet-v1-to-v2/tree/master/ConfidentialClientTokenCache) which showcases loading a certificate from KeyVault.
