@@ -21,7 +21,7 @@
 - [Web API samples](web-api-samples)
 - [Web API template](web-api-template)
 - [Web API troubleshooting](web-api-troubleshooting)
-- [gRPC apps](https://dev.to/425show/secure-grpc-service-with-net-core-and-azure-active-directory-4p6k)
+- [gRPC apps](grpc)
 
 ### Advanced topics
 - [Customization](customization)
