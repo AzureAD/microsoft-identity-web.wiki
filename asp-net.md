@@ -55,7 +55,24 @@ See [Token cache serialization](token-cache-serialization) for details on the ot
 
 ## Help loading certificates
 
-Microsoft.Identity.Web 1.6.0 and later expose the `DefaultCertificateLoader` class to .NET framework. See:
-See:
+Microsoft.Identity.Web 1.6.0 and later expose the `DefaultCertificateLoader` class to .NET framework. 
+
+```CSharp
+ // Certificate
+ string keyVaultContainer = "https://WebAppsApisTests.vault.azure.net";
+ string keyVaultReference = "MsIdWebScenarioTestCert";
+ CertificateDescription certDescription = CertificateDescription.FromKeyVault(keyVaultContainer, keyVaultReference);
+ ICertificateLoader certificateLoader = new DefaultCertificateLoader();
+ certificateLoader.LoadIfNeeded(certDescription);
+
+ // Create the confidential client application
+ IConfidentialClientApplication app;
+ app = ConfidentialClientApplicationBuilder.Create(clientId)
+        .WithCertificate(certDescription.Certificate)
+        .WithTenantId(tenant)
+        .Build();
+```
+
+For details, see:
 - the [Using certicates](https://github.com/AzureAD/microsoft-identity-web/wiki/Certificates) article for details.
 - the [ConfidentialClientTokenCache](https://github.com/Azure-Samples/active-directory-dotnet-v1-to-v2/tree/master/ConfidentialClientTokenCache) which showcases loading a certificate from KeyVault.
