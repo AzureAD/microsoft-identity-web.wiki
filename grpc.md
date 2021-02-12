@@ -6,6 +6,8 @@ Currently, ASP.NET Core 3.1 gRPC templates (`dot net new worker`) creates a new 
 
 This library adds `ServiceCollection` and `AuthenticationBuilder` extension methods for use in the ASP.NET Core web app **Startup.cs** file. These extension methods enable the web app to sign in users with the Microsoft identity platform and, optionally, enable the web app to call APIs on behalf of the signed-in user.
 
+### Using the worker2 project template
+
 It also adds a project template to create a gPRC application: 
 
 - `dot net new worker2 --auth SingleOrg` for AAD protected services
