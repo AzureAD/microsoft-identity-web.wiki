@@ -1,4 +1,4 @@
-# Support for ASP.NET classic and more generally .NET framework, .NET Core
+# Support for ASP.NET classic and more generally .NET 4.7.2
 
 Microsoft.Identity.Web is mostly aimed at ASP.NET Core. However, some of its classes are also available for ASP.NET. These are:
 - Token cache serializers and adapters for MSAL.NET
