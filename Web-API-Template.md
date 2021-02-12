@@ -12,11 +12,11 @@ You have two ways of installing the templates:
 
 ## Option 1: Install the templates in dotnet core
 
-You can download the [Microsoft.Identity.Web.ProjectTemplates-1.5.1](https://www.nuget.org/api/v2/package/Microsoft.Identity.Web.ProjectTemplates/1.5.1) NuGet package from NuGet.org.
+You can download the [Microsoft.Identity.Web.ProjectTemplates-1.6.0](https://www.nuget.org/api/v2/package/Microsoft.Identity.Web.ProjectTemplates/1.6.0) NuGet package from NuGet.org.
 The following command will install the templates from NuGet.org (or anything referenced as .NET sources, for instance in **NuGet.config**)
 
 ```Shell
-dotnet new -i Microsoft.Identity.Web.ProjectTemplates::1.5.1
+dotnet new -i Microsoft.Identity.Web.ProjectTemplates::1.6.0
 ```
 
 ## Option 2: Build and install the templates from the repository
@@ -24,7 +24,7 @@ dotnet new -i Microsoft.Identity.Web.ProjectTemplates::1.5.1
 Alternatively if you want to build it yourself clone the Microsoft.Identity.Web repo, and then
 
 ```Shell
-dotnet pack /p:ClientSemVer=1.5.1
+dotnet pack /p:ClientSemVer=1.6.0
 cd ProjectTemplates
 cd bin
 cd Debug
