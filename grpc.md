@@ -8,10 +8,17 @@ This library adds `ServiceCollection` and `AuthenticationBuilder` extension meth
 
 It also adds a project template to create a gPRC application: 
 
-- `dot net new worker --auth SingleOrg` for AAD protected services
-- `dot net new worker --auth IndividualB2C` for Azure AD B2C protected services
+- `dot net new worker2 --auth SingleOrg` for AAD protected services
+- `dot net new worker2 --auth IndividualB2C` for Azure AD B2C protected services
 
-If you use these project templates, you'll get a fully functional application once you have filled in the configuration. If you want to add authentication to an existing gRPC app, the following paragraph explain how to modify the code for your application.
+If you use these project templates, you'll get a fully functional application once you have filled in the configuration. 
+
+In the case of AAD protected services, you can also create gRPC services that calls Microsoft Graph or a downstream API.
+- `dot net new worker2 --auth SingleOrg --calls-graph`
+- `dot net new worker2 --auth SingleOrg --called-api-url URL --called-api-scopes SCOPES`
+This is not possible with Azure AD B2C, as the service does not allow the on-behalf of flow (web APIs calling downstream APIs)
+
+If you want to add authentication to an existing gRPC app, the following paragraph explain how to modify the code for your application.
 
 ## gRPC - Startup.cs
 
