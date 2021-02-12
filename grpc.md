@@ -125,7 +125,7 @@ public class Startup
 }
 ```
 
-### Verification of scopes or app roles in the controller actions
+### Verification of scopes or app roles
 
 In the service methods, gRPC apps needs to verify that the the token used to called them has the right:
 
@@ -137,14 +137,11 @@ In the service methods, gRPC apps needs to verify that the the token used to cal
 A gRPC service that is called on behalf of users needs to verify the scopes in the service method using the `VerifyUserHasAnyAcceptedScope` extension method on the HttpContext.
 
 ```CSharp
-static string[] scopeRequiredByAPI = new string[] { "access_as_user" };
-
 [Authorize]
+[RequiredScope("access_as_user")]
 public override Task<HelloReply> SayHello(HelloRequest request, ServerCallContext context)
 {
     var httpContext = context.GetHttpContext();
-    httpContext.VerifyUserHasAnyAcceptedScope(scopeRequiredByAPI);
-
     return Task.FromResult(new HelloReply
     {
          Message = "Hello " + request.Name
@@ -152,7 +149,7 @@ public override Task<HelloReply> SayHello(HelloRequest request, ServerCallContex
 }
 ```
 
-#### Web APIs called by daemon apps (using client credential flow)
+#### gRPC services called by daemon apps (using client credential flow)
 
 A web API that accepts daemon applications needs to:
 - either verify the application roles in the controller actions (See [application roles](https://docs.microsoft.com/azure/active-directory/develop/scenario-protected-web-api-verification-scope-app-roles#verify-app-roles-in-apis-called-by-daemon-apps)
