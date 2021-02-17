@@ -66,13 +66,13 @@ cd webapi-b2c
 dotnet new webapi2 --auth IndividualB2C
 ```
 
-gRPC Templates
+[gRPC](grpc) Templates
 - `dotnet new worker2 --auth SingleOrg` for AAD protected services
 - `dotnet new worker2 --auth IndividualB2C` for Azure AD B2C protected services
 - `dotnet new worker2 --auth SingleOrg --calls-graph`
 - `dotnet new worker2 --auth SingleOrg --called-api-url URL --called-api-scopes SCOPES`
 
-Azure Functions Templates
+[Azure Functions](Azure-Functions) Templates
 - `dotnet new func2 --auth SingleOrg` for AAD protected services
 - `dotnet new func2 --auth IndividualB2C` for Azure AD B2C protected services
 - `dotnet new func2 --auth SingleOrg --calls-graph`
