@@ -22,6 +22,7 @@
 - [Web API template](web-api-template)
 - [Web API troubleshooting](web-api-troubleshooting)
 - [gRPC apps](grpc)
+- [Azure Functions](Azure-Functions)
 
 ### Advanced topics
 - [Customization](customization)
