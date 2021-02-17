@@ -2,7 +2,7 @@ The Microsoft Identity Web library enables [Azure Functions](https://azure.micro
 
 ## Why use Microsoft.Identity.Web with Azure Functions?
 
-From the point of view of Microsoft.Identity.Web, Azure Functions are very similar to web APIs.
+From the point of view of Microsoft.Identity.Web, Azure Functions with HTTP trigger are very similar to web APIs.
 
 This library adds `ServiceCollection` and `AuthenticationBuilder` extension methods for use in the ASP.NET Core web app **Startup.cs** file. These extension methods enable the web app to sign in users with the Microsoft identity platform and, optionally, enable the web app to call APIs on behalf of the signed-in user.
 
@@ -19,9 +19,9 @@ In the case of AAD protected services, you can also create an Azure Function tha
 - `dotnet new func2 --auth SingleOrg --calls-graph`
 - `dotnet new func2 --auth SingleOrg --called-api-url URL --called-api-scopes SCOPES`
 
-This is not possible with Azure AD B2C, as the service does not allow the on-behalf of flow (web APIs calling downstream APIs).
+While the generated code demonstrates the usage of Microsoft.Identity.Web to get a token on the user's behalf using the on-behalf of flow, the code can be easily customized to support other scenarios Azure Functions and Microsoft.Identity.Web support. For instance, asking for an application permission token in a timer triggered Azure function. Additionally, getting a token on user's behalf is not possible with Azure AD B2C, as the service does not allow the on-behalf of flow (web APIs calling downstream APIs).
 
-If you want to add authentication to an existing Azure Funtions app, the following paragraph explain how to modify the code for your application.
+If you want to add authentication to an existing Azure Functions app, the following paragraph explain how to modify the code for your application.
 
 ## Azure Functions - Startup.cs
 
