@@ -62,6 +62,7 @@ You can express the client certificates in the **ClientCertificates** property. 
 
 See [Specifying certificates](#specifying-certificates) below for all the ways to describe certificates.
 
+
 ### Describing client certificates to use programmatically
 
 You can also specify the certificate description programmatically. For this, you add `CertificateDescription` instances to the `ClientCertificates` property of `MicrosoftIdentityOptions`. You can then use some of the overloads of `AddMicrosoftIdentityWebApp`, using delegates to set the `MicrosoftIdentityOptions`.
@@ -226,6 +227,12 @@ above:
                                             "MicrosoftIdentitySamplesCert")};
 ```
 See [Specifying certificates](#specifying-certificates) below for all the ways to describe certificates.
+
+### Controlling where to get the private key from.
+
+By default, for the methods that require it, Microsoft.Identity.Web gets the private from the machine key set and doesn't write it on disk (it uses the following `X509KeyStorageFlags`: `X509KeyStorageFlags.MachineKeySet | X509KeyStorageFlags.EphemeralKeySet`.
+From Microsoft.Identity.Web 1.7.0, it's possible to specify the `X509KeyStorageFlags` in the certificate description (both in the config file, or programmatically). if you want to use other storage flags than the default ones.
+
 ## Ways of specifying certificates
 You can describe the certificates to load, either by configuration, or programmatically:
 - from the certificate store (Windows) and a thumbprint ("440A5BE6C4BE2FF02A0ADBED1AAA43D6CF12E269"),
