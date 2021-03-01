@@ -4,6 +4,11 @@ The following animated image shows how you can build the NuGet package containin
 ![Microsoft Identity Web-2](https://user-images.githubusercontent.com/13203188/81092446-e4d29780-8f00-11ea-993d-b4cea18c8b2e.gif)
 -->
 
+# Creating and configuring web APIs with project templates
+
+- You can create applications with the project templates provided by Microsoft Identity Web. This is explained in this article
+- Then you can configure your applications using [msidentity-app-sync](https://github.com/AzureAD/microsoft-identity-web/blob/master/tools/app-provisioning-tool/README.md) which is a dotnet global tool that creates/updates Azure AD or Azure AD B2C apps and updates your code configuration.
+
 ## Download or build the NuGet package containing the .NET Core template:
 
 You have two ways of installing the templates:
