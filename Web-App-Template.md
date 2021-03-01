@@ -1,6 +1,6 @@
 # Creating and configuring web apps with project templates
 
-- You can create applications with the project templates provided by Microsoft Identity Web
+- You can create applications with the project templates provided by Microsoft Identity Web. This is explained in this article
 - Then you can configure your applications using [msidentity-app-sync](https://github.com/AzureAD/microsoft-identity-web/blob/master/tools/app-provisioning-tool/README.md) which is a dotnet global tool that creates/updates Azure AD or Azure AD B2C apps and updates your code configuration.
 
 ## Download or build the NuGet package containing the .NET Core template:
