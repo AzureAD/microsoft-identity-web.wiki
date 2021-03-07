@@ -215,7 +215,8 @@ public class Startup
   public void ConfigureServices(IServiceCollection services)
   {
    ...
-      AddMicrosoftIdentityWebApp(Configuration, "AzureAdB2C");
+   services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
+      .AddMicrosoftIdentityWebApp(Configuration, "AzureAdB2C");
    ...
   }
   ...
