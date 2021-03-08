@@ -16,8 +16,8 @@ and creating a web app from an ASP.NET core template, the application is targeti
 
 Microsoft.Identity.Web project templates bring many features that were not available in ASP.NET Core 3.1 project templates
 
-![image](https://user-images.githubusercontent.com/13203188/93343934-5a486000-f831-11ea-9a09-a6a231d198f7.png)
+![image](https://user-images.githubusercontent.com/19942418/110395300-c195de80-8022-11eb-92ba-115a34267ae1.png)
 
 Here are the available project templates: 
 
-![image](https://user-images.githubusercontent.com/13203188/93343955-603e4100-f831-11ea-9cd8-7025f6361453.png)
+![image](https://user-images.githubusercontent.com/13203188/107696478-4acf2500-6cb2-11eb-9e78-2f211cd3f6ab.png)
