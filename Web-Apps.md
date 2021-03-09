@@ -1,4 +1,4 @@
-## Why to use Microsoft.Identity.Web in web apps?
+## Why use Microsoft.Identity.Web in web apps?
 
 Currently, ASP.NET Core 3.1 web app templates (`dot net new mvc -auth`) create web apps that sign in users with the Azure AD v1.0 endpoint, allowing users to sign in with their organizational accounts (also called *Work or school accounts*).
 
