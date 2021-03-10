@@ -1,7 +1,7 @@
 # More performant L1/L2 token cache in Microsoft Identity Web > 1.8.0
 
 ## What?
-Starting with Microsoft Identity Web 1.8.0, when connecting to a Distributed (L2=Level 2) cache, such as Redis, SQL or Cosmos db, Microsoft Identity Web will enable an InMemory (L1=Level 1) cache. This enables a more reliable and much more performant cache lookup, as the L2 cache, being distributed, is slower. Moreover, the L2 cache can fail, for example, due to a connectivity issue. The L1 cache will enable your customers to continue to sign-in and call protected web APIs.
+Starting with Microsoft Identity Web 1.8.0, when connecting to a [Distributed cache](token-cache-serialization#distributed-token-cache) (L2=Level 2) cache, such as Redis, SQL or Cosmos db, Microsoft Identity Web will enable an InMemory (L1=Level 1) cache. This enables a more reliable and much more performant cache lookup, as the L2 cache, being distributed, is slower. Moreover, the L2 cache can fail, for example, due to a connectivity issue. The L1 cache will enable your customers to continue to sign-in and call protected web APIs.
 
 ## Why?
 
