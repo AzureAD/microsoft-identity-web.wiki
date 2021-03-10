@@ -5,55 +5,62 @@
 - [Web APIs](web-apis)
    - [gRPC services](grpc)
    - [Azure Functions](Azure-Functions)
-- [Token cache serialization](token-cache-serialization)
+- [Using certificates](Certificates)
 - [Minimal support for .NET FW Classic](asp-net)
 - [Logging](Logging)
+- [Azure AD B2C limitations](b2c-limitations)
+
+#### Token cache serialization
+- [Token cache serialization](token-cache-serialization)
+- [Distributed cache](L1-Cache-in-Distributed-(L2)-Token-Cache)
+   - [Redis with Docker](Set-up-a-Redis-cache-in-Docker)
 
 #### Web apps
 - [Web apps](web-apps)
 - [Web app samples](web-app-samples)
 - [Web app template](web-app-template)
+- [Managing incremental consent and conditional access](Managing-incremental-consent-and-conditional-access)
 - [Web app troubleshooting](web-app-troubleshooting)
 - [Deploy to App Services Linux containers or with proxies](Deploying-Web-apps-to-App-services-as-Linux-containers)
 - [Adding support to call an API to a web app](adding-call-api-to-web-app)
+- [SameSite cookies](SameSite-Cookies)
 
-#### Web APIs / daemon apps
+#### Web APIs 
 - [Web APIs](web-apis)
 - [Web API samples](web-api-samples)
 - [Web API template](web-api-template)
+- [Token Decryption](Token-Decryption)
 - [Web API troubleshooting](web-api-troubleshooting)
+- [web API protected by ACLs instead of app roles](1.2.0#support-for-web-api-protected-by-acls-and-called-by-daemon-apps)
 - [gRPC apps](grpc)
 - [Azure Functions](Azure-Functions)
 
+#### Daemon scenario
+- [Daemon scenarios](daemon-scenarios)
+
 ### Advanced topics
 - [Customization](customization)
-- [Using certificates](Certificates)
-- [Managing incremental consent and conditional access](Managing-incremental-consent-and-conditional-access)
-- [Token Decryption](Token-Decryption)
-- [Daemon scenarios](daemon-scenarios)
 - [Utility classes](utility-classes)
 - [Mixing web app and web API](Mixing-web-app-and-web-api-in-the-same-ASP.NET-core-app)
-- [SameSite cookies](SameSite-Cookies)
 - [Deploying to Azure App Services](deploying-to-app-services)
 - [Azure AD B2C issuer claim support](Azure-AD-B2C-issuer-claim-support)
 - [Performance](performance)
 - [specify Microsoft Graph scopes and app-permissions](1.2.0#you-can-now-specify-scopes-and-app-permissions-for-graphserviceclient)
 - Integrate with [Azure App Services authentication](1.2.0#integration-with-azure-app-services-authentication-of-web-apps-running-with-microsoftidentityweb)
-- [web API protected by ACLs instead of app roles](1.2.0#support-for-web-api-protected-by-acls-and-called-by-daemon-apps)
 - [Ajax calls and incremental consent and conditional access](1.2.0#ajax-calls-can-now-participate-in-incremental-consent-and-conditional-access)
 - [Back channel proxys](1.2.0#support-for-back-channel-proxys-for-the-issuer-validator-metadata)
 
 ### FAQ
-- [Azure AD B2C limitations](b2c-limitations)
 
 ### News
+- [Microsoft Identity Web 1.8.0](1.8.0)
+- [Microsoft Identity Web 1.7.0](1.7.0)
 - [Microsoft Identity Web 1.6.0](1.6.0)
 - [Microsoft Identity Web 1.2.0](1.2.0)
 - [Microsoft Identity Web GA (1.0.0)](1.0.0)
 - [Microsoft Identity Web 0.4.0](0.4.0-preview)
 - [Microsoft Identity Web 0.3.0](0.3.0-preview)
 - [Microsoft Identity Web 0.1.x to 0.2.x migration](Migrating-from-0.1.x-to-0.2.x)
-
 
 ### Contribute
 - [Overview](Contributing-Overview)
