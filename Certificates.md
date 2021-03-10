@@ -263,7 +263,7 @@ To fetch certificates from KeyVault, Microsoft.Identity.Web uses Managed Identit
 This works seamlessly on you developer machine using your developer credentials (used in Visual Studio, Azure CLI, Azure PowerShell), and also when deployed with Service fabric or App Services in Azure
 provided you've been using a System-assigned Managed identity.
 However:
-- If you're using a User-assigned managed identity, you'll need to set an environment variable AZURE_CLIENT_ID to be the
+- If you're using a User-assigned managed identity, you'll need to set the `UserAssignedManagedIdentityClientId` configuration property or set an environment variable AZURE_CLIENT_ID to be the
 user-assigned managed identity clientID. You can do that through the Azure portal:
   1. Go to Azure App Service -> Settings | Configuration -> Application  Settings
   2. Add or update the `AZURE_CLIENT_ID` app setting to the user assigned managed identity ID.
