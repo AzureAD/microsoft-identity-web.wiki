@@ -65,6 +65,8 @@ services.AddDistributedSqlServerCache(options =>
 });
 ```
 
+Distributed token caches come with an L1 in-memory cache. For details see [L1 Cache in Distributed (L2) Token Cache](L1-Cache-in-Distributed-(L2)-Token-Cache)
+
 ### Session token cache
 
 To use the session token cache, update `Startup.cs`:
