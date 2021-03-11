@@ -79,7 +79,7 @@ For details, see:
 - the [Using certicates](https://github.com/AzureAD/microsoft-identity-web/wiki/Certificates) article for details.
 - the [ConfidentialClientTokenCache](https://github.com/Azure-Samples/active-directory-dotnet-v1-to-v2/tree/master/ConfidentialClientTokenCache) which showcases loading a certificate from KeyVault.
 
-## Some of the samples illustrating token cache serialization in .NET Framework apps
+## Some of the samples illustrating token cache serialization or certificates in .NET Framework apps
 Sample | Platform | Description
 ------ | -------- | -----------
 [active-directory-dotnet-v1-to-v2](https://github.com/Azure-Samples/active-directory-dotnet-v1-to-v2) | Desktop (Console) | Visual Studio solution illustrating the migration of Azure AD v1.0 applications (using ADAL.NET) to Azure AD v2.0 applications, also named converged applications (using MSAL.NET), in particular [ConfidentialClientTokenCache](https://github.com/Azure-Samples/active-directory-dotnet-v1-to-v2/tree/master/ConfidentialClientTokenCache)
