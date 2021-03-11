@@ -4,6 +4,7 @@ Microsoft.Identity.Web is mostly aimed at ASP.NET Core. However, some of its cla
 - Token cache serializers and adapters for MSAL.NET
 - Constants
 - ClaimsPrincipalExtension which add extensions methods to a ClaimsPrincipal
+- Helper methods to load certificates
 
 ## Token cache serialization for MSAL.NET
 
