@@ -2,9 +2,10 @@
 
 Microsoft.Identity.Web is mostly aimed at ASP.NET Core. However, some of its classes are also available for ASP.NET. These are:
 - Token cache serializers and adapters for MSAL.NET
-- Constants
-- ClaimsPrincipalExtension which add extensions methods to a ClaimsPrincipal
 - Helper methods to load certificates
+- Constants. See [Contants.cs](https://github.com/AzureAD/microsoft-identity-web/blob/master/src/Microsoft.Identity.Web/Constants/Constants.cs)
+- ClaimsPrincipalExtension which add extensions methods to a ClaimsPrincipal. See [Utility classes](utility-classes)
+
 
 ## Token cache serialization for MSAL.NET
 
