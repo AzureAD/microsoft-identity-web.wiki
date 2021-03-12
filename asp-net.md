@@ -25,6 +25,7 @@ The principle is the same, except that ASP.NET will probably not use dependency 
      // After the ConfidentialClientApplication is created, we overwrite its default UserTokenCache serialization with our implementation
      IMsalTokenCacheProvider memoryTokenCacheProvider = CreateTokenCacheSerializer();
      await memoryTokenCacheProvider.InitializeAsync(clientapp.UserTokenCache);
+     await memoryTokenCacheProvider.InitializeAsync(clientapp.AppTokenCache);
      return clientapp;
   }
 ```
