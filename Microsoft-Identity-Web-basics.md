@@ -21,3 +21,13 @@ Microsoft.Identity.Web project templates bring many features that were not avail
 Here are the available project templates: 
 
 ![image](https://user-images.githubusercontent.com/13203188/107696478-4acf2500-6cb2-11eb-9e78-2f211cd3f6ab.png)
+
+## High level architecture
+
+Microsoft identity web is a library that provides a higher-level API and coordinates:
+- **ASP.Net Core** and its authentication and authorization middleware, 
+- **Identity.Model** (validates tokens), 
+- **MSAL.NET** (acquires tokens),
+- **The Azure SDK** (used to fetch certificates from **KeyVault** using **Managed Identity** when deployed to Azure, or your developer credentials when run on your local dev box)
+
+![image](https://user-images.githubusercontent.com/13203188/110962124-e3f46880-8350-11eb-8023-330646c6c16b.png)
