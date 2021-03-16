@@ -58,6 +58,7 @@ Date | Release | Blog post| Main features
 *(Not Started)* | *Microsoft Identity Web vFuture* | |
 *(Next/In progress)* | [See milestones](https://github.com/AzureAD/microsoft-identity-web/milestones) | |
 *Releases* | [All releases](https://github.com/AzureAD/microsoft-identity-web/releases) |   |
+March 16th 2021 | [1.8.1](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.8.1) | | Bug fix for refreshing the L2 cache when an cached item is found in the L1 cache.
 March 10th 2021 | [1.8.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.8.0) | | Provides a more performant L1/L2 token cache, exposes options for L1 cache, improved L2 cache failure scenarios, supports assigned managed identity for certificate loading.
 Feb 27th 2021 | [1.7.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.7.0) | | Release of [msidentity-app-sync tool](https://github.com/AzureAD/microsoft-identity-web/blob/master/tools/app-provisioning-tool/README.md), disable ADAL cache lookup by default, X509KeyStorageFlags can be specified, remove obsolete attribute from `ValidateUserScopesAndAppRoles`.
 Feb 12th 2021 | [1.6.0](https://github.com/AzureAD/microsoft-identity-web/milestone/33?closed=1) | [blog post](1.6.0) | Simplification of the API, support for decrypt certificate rotation, support and project templates for Azure functions and gRPC services, performance improvement of GetTokenForApp, and update to MSAL.NET 4.26.0
