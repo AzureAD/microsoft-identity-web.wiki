@@ -49,6 +49,7 @@
 - Integrate with [Azure App Services authentication](1.2.0#integration-with-azure-app-services-authentication-of-web-apps-running-with-microsoftidentityweb)
 - [Ajax calls and incremental consent and conditional access](1.2.0#ajax-calls-can-now-participate-in-incremental-consent-and-conditional-access)
 - [Back channel proxys](1.2.0#support-for-back-channel-proxys-for-the-issuer-validator-metadata)
+- [Client capabilities](client-capabilities)
 
 ### FAQ
 
