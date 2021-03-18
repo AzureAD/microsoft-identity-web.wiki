@@ -56,3 +56,7 @@ services.Configure<MsalDistributedTokenCacheAdapterOptions>(options =>
     };
 });
 ```
+
+## Handling L2 cache eviction
+
+See [handle L2 cache eviction](Handle-L2-cache-eviction) for details.
