@@ -13,6 +13,7 @@
 #### Token cache serialization
 - [Token cache serialization](token-cache-serialization)
    - [Distributed cache advanced options](L1-Cache-in-Distributed-(L2)-Token-Cache)
+   - [L2 cache eviction](Handle-L2-cache-eviction)
    - [Redis with Docker](Set-up-a-Redis-cache-in-Docker)
 
 #### Web apps
