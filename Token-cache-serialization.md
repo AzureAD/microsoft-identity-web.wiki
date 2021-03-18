@@ -79,9 +79,9 @@ To use the session token cache, update `Startup.cs`:
 
 **Note:** Because session token caches are added with scoped lifetime, they should not be used when `TokenAcquisition` is also used as a singleton (for example, when using Microsoft Graph SDK).
 
-## Managing the expiry
+## Managing the eviction
 
-To manage the expiry, you can change the propeorties of the `MsalDistributedTokenCacheAdapterOptions`. For instance
+To manage the eviction, you can change the properties of the `MsalDistributedTokenCacheAdapterOptions`. For instance
 
 In `appsettings.json` you could add a new section
 
@@ -96,6 +96,8 @@ Which is then referenced in the `startup.cs` file:
 ```CSharp
 services.Configure<MsalDistributedTokenCacheAdapterOptions>(Configuration.GetSection("RedisOptions"));
 ```
+
+For more details on using these values, see [L2 cache eviction](Handle-L2-cache-eviction).
 
 ### Recommended expiration setting
 
