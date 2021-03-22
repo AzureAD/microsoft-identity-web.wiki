@@ -27,3 +27,7 @@ Status.AppServices.Middleware.ProductionExceptionMiddleware: Unhandled exception
 ```
 
 To fix it, set up an additional HTTP-only routing rule in Front Door that redirects all HTTP traffic to the HTTPS-exclusive rule
+
+## Troubleshooting
+
+See [Configure ASP.NET Core to work with proxy servers and load balancers | Troubleshooting](https://docs.microsoft.com/aspnet/core/host-and-deploy/proxy-load-balancer?view=aspnetcore-5.0#troubleshoot)
