@@ -1,5 +1,13 @@
 ## Incremental consent and conditional access: require user interaction
 
+### Session cookie and token cache in web apps
+
+Sometimes, in web apps, the user can be signed-in, but the token does not contain the token to access the web APIs. This is expected and happens, in particular if:
+- you are using an in-memory token cache, and have restarted your application
+- you have setup cache eviction times, which remove tokens from the cache earlier than the session cookie (which says the user is signed-in)
+
+In that case, you'll get an CMsalUiRequiredException`, which is expected. This article explains how Microsoft identity web can handle automatically the challenge of the user, which most of the times, will be silent, and have the token cache repopulated. It also explains how to handle, in the very same way incremental consent and conditional access.
+
 ### Incremental consent and static permissions
 
 #### Incremental consent
