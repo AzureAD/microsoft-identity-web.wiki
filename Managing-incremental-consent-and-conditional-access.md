@@ -1,4 +1,4 @@
-## Incremental consent and conditional access: require user interaction
+## Cache eviction, incremental consent and conditional access: they require user interaction
 
 ### Session cookie and token cache in web apps
 
