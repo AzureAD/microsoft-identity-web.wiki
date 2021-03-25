@@ -37,7 +37,7 @@ services.Configure<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme, opt
 
 Other types of options can be customized in similar fashion:
 
-### cookie related options
+### Cookie related options
 
   ```csharp
   services.Configure<CookiePolicyOptions>(options =>
