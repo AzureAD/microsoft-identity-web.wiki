@@ -112,6 +112,28 @@ Finally, in `Startup.Configure(IApplicationBuilder app, IWebHostEnvironment env)
     }
 ```
 
+##### Enabling sign-up experience
+You can enable your web app to allow users to sign up and create a new guest account. First, set up your tenant and the app as described in [Add a self-service sign-up user flow to an app](https://aka.ms/msal-net-prompt-create). Next, set `Prompt` property in `OpenIdConnectOptions` (or in `MicrosoftIdentityOptions` which inherits from it) to `"create"` to trigger the sign-up experience. Your app can have a **Sign up** button linking to an Action which sets the `Prompt` property, like in the example below. After the user goes through the sign-up process, they will be logged into the app.
+
+```csharp
+[HttpGet("{scheme?}")]
+public IActionResult SignUp([FromRoute] string scheme)
+{
+    scheme ??= OpenIdConnectDefaults.AuthenticationScheme;
+    var parameters = new Dictionary<string, object>
+    {
+        { "prompt", "create" },
+    };
+    OAuthChallengeProperties oAuthChallengeProperties = new OAuthChallengeProperties(new Dictionary<string, string>(), parameters);
+    oAuthChallengeProperties.RedirectUri = Url.Content("~/");
+
+    return Challenge(
+        oAuthChallengeProperties,
+        scheme);
+}
+```
+
+
 #### Advanced scenarios
 
 ##### Using delegate events
