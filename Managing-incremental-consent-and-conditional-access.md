@@ -6,7 +6,7 @@ Sometimes, in web apps, the user can be signed-in, but the token does not contai
 - you are using an in-memory token cache, and have restarted your application
 - you have setup cache eviction times, which remove tokens from the cache earlier than the session cookie (which says the user is signed-in)
 
-In that case, you'll get an CMsalUiRequiredException`, which is expected. This article explains how Microsoft identity web can handle automatically the challenge of the user, which most of the times, will be silent, and have the token cache repopulated. See how do do that:
+In that case, you'll get an `MsalUiRequiredException`, which is expected. This article explains how Microsoft identity web can handle automatically the challenge of the user, which most of the times, will be silent, and have the token cache repopulated. See how do do that:
 - [in MVC controllers](#in-mvc-controllers)
 - [in Razor pages](#in-razor-pages)
 - [in Blazor server](#in-blazor-server)
