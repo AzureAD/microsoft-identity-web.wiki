@@ -377,8 +377,8 @@ For more details on the end to end scenario, see:
 ## OAuth 2.0 protocols used in web apps.
 
 In web apps, Microsoft.Identity.Web leverages the following OAuth 2.0 protocols:
-- [OAuth 2.0 authorization code flow](https://docs.microsoft.com/azure/active-directory/develop/v2-oauth2-auth-code-flow)
-- [Token refresh](https://docs.microsoft.com/azure/active-directory/develop/v2-oauth2-auth-code-flow#refresh-the-access-token)
+- [OAuth 2.0 authorization code flow](https://docs.microsoft.com/azure/active-directory/develop/v2-oauth2-auth-code-flow) and [Token refresh](https://docs.microsoft.com/azure/active-directory/develop/v2-oauth2-auth-code-flow#refresh-the-access-token) for GetTokenForUser
+- [OAuth 2.0 client credentials flow](https://docs.microsoft.com/azure/active-directory/develop/v2-oauth2-client-creds-grant-flow) for GetTokenForApp.
 
 ## AADB2C90088 invalid_grant error
 
