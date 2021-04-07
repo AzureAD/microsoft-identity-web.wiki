@@ -505,3 +505,18 @@ gRPC services and Azure functions can also be considered as protected web APIs (
 - [Use Microsoft identity web with Azure functions](https://winsmarts.com/use-microsoft-identity-web-with-azure-functions-2a5c52824578) as well as the [maliksahil/ms-identity-azurefunctions-microsoft-identity-web](https://github.com/maliksahil/ms-identity-azurefunctions-microsoft-identity-web) code sample
 
 A project template exists for gRPC services (worker2), and we are working on a project template for Azure functions.
+
+# More information about the scenarios
+
+For more details on the end to end scenario, see:
+- [Scenario: Protected web API](https://docs.microsoft.com/azure/active-directory/develop/scenario-protected-web-api-overview)
+- [Scenario: A web API that calls web APIs](https://docs.microsoft.com/azure/active-directory/develop/scenario-web-api-call-api-overview)
+- [Scenario: Daemon application that calls web APIs](https://docs.microsoft.com/azure/active-directory/develop/scenario-daemon-overview)
+
+# Microsoft Identity Web and Protocols
+
+## OAuth 2.0 protocols used in web apps.
+
+In web APIs, Microsoft.Identity.Web leverages the following OAuth 2.0 protocols:
+- [OAuth 2.0 On-Behalf-Of flow](https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-oauth2-on-behalf-of-flow) and [Token refresh](https://docs.microsoft.com/azure/active-directory/develop/v2-oauth2-auth-code-flow#refresh-the-access-token) for GetTokenForUser.
+- [OAuth 2.0 client credentials flow](https://docs.microsoft.com/azure/active-directory/develop/v2-oauth2-client-creds-grant-flow) for GetTokenForApp.
