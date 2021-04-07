@@ -4,7 +4,7 @@ Currently, ASP.NET Core 3.1 web app templates (`dot net new mvc -auth`) create w
 
 This library adds `ServiceCollection` and `AuthenticationBuilder` extension methods for use in the ASP.NET Core web app **Startup.cs** file. These extension methods enable the web app to sign in users with the Microsoft identity platform and, optionally, enable the web app to call APIs on behalf of the signed-in user.
 
-> .NET Core 5.0 Preview 8 now create project templates using directly Microsoft.Identity.Web
+> .NET Core 5.0 creates project templates using directly Microsoft.Identity.Web
 
 ## Usage
 
@@ -66,7 +66,8 @@ To enable users to sign in with the Microsoft identity platform:
      public void ConfigureServices(IServiceCollection services)
      {
       ...
-         services.AddMicrosoftIdentityWebAppAuthentication(Configuration);
+         services.AddAuthentication(AzureADDefaults.AuthenticationScheme)
+                 .AddMicrosoftIdentityWebApp(Configuration);
       ...
      }
      ...
@@ -365,7 +366,19 @@ public class HomeController : Controller
   }
 ```
 
+# More information about the scenarios
+
+For more details on the end to end scenario, see:
+- [Scenario: Web app that signs in users](https://docs.microsoft.com/azure/active-directory/develop/scenario-web-app-sign-user-overview?tabs=aspnetcore)
+- [Scenario: A web app that calls web APIs](https://docs.microsoft.com/azure/active-directory/develop/scenario-web-app-call-api-overview)
+
 # Microsoft Identity Web and Protocols
+
+## OAuth 2.0 protocols used in web apps.
+
+In web apps, Microsoft.Identity.Web leverages the following OAuth 2.0 protocols:
+- [OAuth 2.0 authorization code flow](https://docs.microsoft.com/azure/active-directory/develop/v2-oauth2-auth-code-flow)
+- [Token refresh](https://docs.microsoft.com/azure/active-directory/develop/v2-oauth2-auth-code-flow#refresh-the-access-token)
 
 ## AADB2C90088 invalid_grant error
 
