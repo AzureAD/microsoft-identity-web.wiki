@@ -29,6 +29,10 @@ cd bin
 cd Debug
 dotnet new -i Microsoft.Identity.Web.ProjectTemplates.1.8.2.nupkg
 ```
+## Overview of the web app templates
+
+![image](https://user-images.githubusercontent.com/13203188/114165522-dff63f00-992c-11eb-8485-c7a94a6b1a7b.png)
+
 
 ## Use the Web app MVC template
 
