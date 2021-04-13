@@ -79,6 +79,30 @@ Other types of options can be customized in similar fashion:
   });
   ```
 
+#### How to query Microsoft Graph on token validated
+
+```CSharp
+// Sign-in users with the Microsoft identity platform
+services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
+        .AddMicrosoftIdentityWebApp(
+           options =>
+           {
+            Configuration.Bind("AzureAd", options);
+            options.Events = new OpenIdConnectEvents();
+            options.Events.OnTokenValidated = async context =>
+            {
+             // Calls method to process groups overage claim.
+             var overageGroupClaims = await GraphHelper.GetSignedInUsersGroups(context);
+            };
+           })
+           .EnableTokenAcquisitionToCallDownstreamApi(options => Configuration.Bind("AzureAd", options), initialScopes)
+             .AddMicrosoftGraph(Configuration.GetSection("GraphAPI"))
+             .AddInMemoryTokenCaches();
+```
+
+For more details, see the active-directory-aspnetcore-webapp-openidconnect-v2 sample in chapter [5-2-Groups/Startup.cs#L41-L56](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2/blob/012df8a0682948226a5916fc751dcdddc1c98558/5-WebApp-AuthZ/5-2-Groups/Startup.cs#L41-L56).
+
+
 ### `MicrosoftIdentityOptions`
 
   ```csharp
