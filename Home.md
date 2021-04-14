@@ -58,6 +58,7 @@ Date | Release | Blog post| Main features
 *(Not Started)* | *Microsoft Identity Web vFuture* | |
 *(Next/In progress)* | [See milestones](https://github.com/AzureAD/microsoft-identity-web/milestones) | |
 *Releases* | [All releases](https://github.com/AzureAD/microsoft-identity-web/releases) |   |
+April 14th 2021 | [1.9.1](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.9.1) | | Bug fixes and work-arounding a breaking change in a dependency.
 April 12th 2021 | [1.9.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.9.0) | | Perf improvements, support for NET Framework 4.6.2, support for Regional STS.
 March 23th 2021 | [1.8.2](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.8.2) | | Update to MSAL 4.28.1.
 March 16th 2021 | [1.8.1](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.8.1) | | Bug fix for refreshing the L2 cache when an cached item is found in the L1 cache.
