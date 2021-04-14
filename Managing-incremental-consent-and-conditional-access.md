@@ -274,7 +274,7 @@ See [Ajax calls and incremental consent and conditional access](1.2.0#ajax-calls
 
 ## Handling incremental consent or conditional access in web APIs
 
-In a web API, your controller action will need to explicity call `ITokenAcquisition.ReplyForbiddenWithWwwAuthenticateHeaderAsync` so that the web API replies to the client with a wwwAuthenticate header containing information about missing claims.
+In a web API, your controller action will need to explicity call `ITokenAcquisition.ReplyForbiddenWithWwwAuthenticateHeader` so that the web API replies to the client with a wwwAuthenticate header containing information about missing claims.
 
 ```CSharp
 public async Task<string> CallGraphApiOnBehalfOfUser()
