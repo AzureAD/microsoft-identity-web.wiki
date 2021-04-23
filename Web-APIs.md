@@ -1,9 +1,5 @@
 The Microsoft Identity Web library also enables web APIs to work with the Microsoft identity platform, enabling them to process access tokens for both work and school and Microsoft personal accounts, as well as Azure AD B2C.
 
-![WebApiServiceCollectionExtensions](https://user-images.githubusercontent.com/19942418/78593183-128dc900-77fb-11ea-9c39-0d23c3d8399e.png)
-
-![WebApiAuthentionBuilderExtensions](https://user-images.githubusercontent.com/19942418/78593281-3c46f000-77fb-11ea-81d2-17dff33f721e.png)
-
 ## Why use Microsoft.Identity.Web in web APIs?
 
 Currently, ASP.NET Core 3.1 web app templates (`dot net new webapi -auth`) create web APIs that are protected with the Azure AD v1.0 endpoint, allowing users to sign in with their organizational accounts (also called *Work or school accounts*).
