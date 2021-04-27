@@ -33,11 +33,11 @@ For details, see https://github.com/AzureAD/microsoft-identity-web/issues/1160
 
 If you enable ARR affinity things go well.
 
-## Why? is this happening? state
+## Why is this happening? state parameter
 
 Upon receiving the response from Azure AD, the ASP.NET Core middleware takes care of validating the ‘state’ parameter to prevent cross-site forgery attack. The OpenID Connect OWIN middleware use .NET Data Protection API to encrypt the value stored in the ‘state’ parameter. However, data protection (DP) keys are not automatically sync'd across backend App Service instances of the same app
 
-## How to fix
+## How to fix?
 
 Add your own encryption key shared across instances, for instance hosted in blob storage and secured via Microsoft Key Vault. By ensuring the DP key is shared across all instances of the Linux App Service the Open ID Connect message `state` parameter is being properly decrypted on any backend instance of the web app. 
 
