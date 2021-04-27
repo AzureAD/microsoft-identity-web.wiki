@@ -1,3 +1,5 @@
+# Issue with HTTP redirect URI whereas HTTPS is registered
+
 ## What is the issue?
 
 Normally, Microsoft Identity Web computes the redirect URI automatically depending on the deployed URL.
@@ -14,9 +16,43 @@ The container scenario should have been addressed by default in .NET Core 3.0. S
 
 ## Historical perspective
 
-For more examples of the issue, as well as the history of how Microsoft Identity Web attempted to manage the issue in the past, see [issue #115](https://github.com/AzureAD/microsoft-identity-web/issues/115).
+For more examples of the issue, as well as the history of how Microsoft Identity Web attempted to manage the issue in the past, see [issue #115]
+(https://github.com/AzureAD/microsoft-identity-web/issues/115).
+
+# Issue with scaled out web apps in App Services
+
+## What is the issue?
+
+When scaling out a web app without App Service ARR affinity, after the user signs-in, the code is redirected back and forth between app service backend instances, causing a redirect loop. Enabling [logging](Logging) enables you to see that ASP.NET Core emits the following error:
+
+`Error from RemoteAuthentication: Unable to unprotect the message.State`
+
+This causes an authorization failure and Microsoft.Identity.Web redirects back to Azure AD which re-authenticates the user and redirects them back to the app, this time hitting the other App Service backend instance and causing the same error above.
+
+For details, see https://github.com/AzureAD/microsoft-identity-web/issues/1160
+
+If you enable ARR affinity things go well.
+
+## Why? is this happening? state
+
+Upon receiving the response from Azure AD, the ASP.NET Core middleware takes care of validating the ‘state’ parameter to prevent cross-site forgery attack. The OpenID Connect OWIN middleware use .NET Data Protection API to encrypt the value stored in the ‘state’ parameter. However, data protection (DP) keys are not automatically sync'd across backend App Service instances of the same app
+
+## How to fix
+
+Add your own encryption key shared across instances, for instance hosted in blob storage and secured via Microsoft Key Vault. By ensuring the DP key is shared across all instances of the Linux App Service the Open ID Connect message `state` parameter is being properly decrypted on any backend instance of the web app. 
+
+Example of the startup.cs:
+
+```CSharp
+services.AddDataProtection()
+    .SetApplicationName("MyApp")
+    .SetDefaultKeyLifetime(TimeSpan.FromDays(30))
+    .PersistKeysToAzureBlobStorage(new Uri("https://mystore.blob.core.windows.net/keyrings/master.xml"), new DefaultAzureCredential())
+    .ProtectKeysWithAzureKeyVault(new Uri("https://myvault.vault.azure.net/keys/MasterEncryptionKey"), new DefaultAzureCredential());
+```
 
 # Issues with load balancing across multiple regions, using Front Door
+
 See [Azure AD issues with load balancing across multiple regions](https://stackoverflow.microsoft.com/questions/234690) on stack overflow. 
 
 The user sometimes get the error: 
@@ -33,3 +69,4 @@ To fix it, set up an additional HTTP-only routing rule in Front Door that redire
 See [Configure ASP.NET Core to work with proxy servers and load balancers | Troubleshooting](https://docs.microsoft.com/aspnet/core/host-and-deploy/proxy-load-balancer?view=aspnetcore-5.0#troubleshoot)
 
 For troubleshooting Azure front door, see also https://github.com/AzureAD/microsoft-identity-web/issues/1076#issuecomment-808707902
+
