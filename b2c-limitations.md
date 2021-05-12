@@ -17,9 +17,11 @@ The project **webapi** project template in .NET Core 5 (or **webapi2** in Micros
 
 ![image](https://user-images.githubusercontent.com/13203188/95241423-03212400-080e-11eb-99a3-6fbb7a38cd0c.png)
 
-## Azure AD B2C web apps need to re-sign-in the user if they call several web APIS
+~~## Azure AD B2C web apps need to re-sign-in the user if they call several web APIS
 
-Azure AD B2C web apps cannot call several web APIs without the users re-signing-in. This means that you'll need to handle the user challenge. See [Managing incremental consent and conditional access](https://github.com/AzureAD/microsoft-identity-web/wiki/Managing-incremental-consent-and-conditional-access)
+Azure AD B2C web apps cannot call several web APIs without the users re-signing-in. This means that you'll need to handle the user challenge. See [Managing incremental consent and conditional access](https://github.com/AzureAD/microsoft-identity-web/wiki/Managing-incremental-consent-and-conditional-access)~~
+
+A recent change in B2C makes it possible to acquire tokens successively for different web APIs
 
 In other words, with B2C, it's not possible to trade a refresh token for a new access token for a different resource as it is in AAD.
 
