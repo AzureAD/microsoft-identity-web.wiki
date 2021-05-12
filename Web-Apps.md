@@ -250,6 +250,22 @@ See also:
 
 - [ASP.NET Core Web app incremental tutorial](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2/tree/master/1-WebApp-OIDC/1-5-B2C) chapter 1.5, *Sign in users with Azure AD B2C*
 
+#### Programmatically invoke a B2C journey
+
+This [example](https://github.com/AzureAD/microsoft-identity-web/blob/330eb11c464b0e3b622a608d702097a13e477d10/tests/B2CWebAppCallsWebApi/Client/Controllers/TodoListController.cs#L51-L58), demonstrates how to programmatically trigger a B2C user flow from a controller action or razor. In the `AuthorizeForScopes` attribute, you will define the scopes and B2C user flow, and then include the same in `GetAccessTokenForUserAsync`. Microsoft Identity Web will handle the challenge for you.
+
+```CSharp
+  [AuthorizeForScopes(Scopes = new string[] { Scope }, UserFlow = EditProfile)] // Must be the same user flow as used in `GetAccessTokenForUserAsync()`
+  public async Task<ActionResult> ClaimsEditProfile()
+  {
+   // We get a token, but we don't use it. It's only to trigger the user flow
+   await _tokenAcquisition.GetAccessTokenForUserAsync(
+                new string[] { Scope },
+                userFlow: EditProfile);
+   return View(Claims, null);
+  }
+```
+
 ### Web apps that sign in users and call web APIs on behalf of the signed-in user - Startup.cs
 
 If you want your web app to call web APIs, add the `.EnableTokenAcquisitionToCallDownstreamApi()` line, and then choose a token cache implementation, for example `.AddInMemoryTokenCaches()`:
