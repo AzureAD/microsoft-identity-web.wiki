@@ -167,3 +167,5 @@ The Microsoft Identity Web UI is implemented with MVC, which can cause issues fo
 Adding a `Areas/MicrosoftIdentity/Pages/Account/SignedOut.cshtml` file will enable you to override the default `/MicrosoftIdentity/Account/SignedOut` page.
 
 Also, to override the markup of the `SignedOut.html` page, the page can be overridden, as shown [here](https://docs.microsoft.com/en-us/aspnet/core/razor-pages/ui-class?view=aspnetcore-3.1&tabs=visual-studio#override-views-partial-views-and-pages). 
+
+See also the discussions in issue [#758](https://github.com/AzureAD/microsoft-identity-web/issues/758)
