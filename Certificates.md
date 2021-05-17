@@ -130,7 +130,9 @@ See [Specifying certificates](#specifying-certificates) below for all the ways t
 
 ### Helping certificate rotation by sending x5c
 
-It's possible to specify if the *x5c* claim (public key of the certificate) should be sent to Azure AD each
+If a certificate expires, Microsoft.Identity.Web will attempt to reload it once, helping certificate rotation in the case where the certificate description references KeyVault and a new version of the certificate is available.
+
+It's also possible to specify if the *x5c* claim (public key of the certificate) should be sent to Azure AD each
 time the web app or web API calls Azure AD. Sending the x5c enables application developers to achieve easy certificate
 rollover in Azure AD: this method will send the public certificate to Azure AD along with the token request,
 so that Azure AD can use it to validate the subject name based on a trusted issuer policy.
