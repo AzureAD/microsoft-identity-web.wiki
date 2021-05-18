@@ -16,8 +16,7 @@ The container scenario should have been addressed by default in .NET Core 3.0. S
 
 ## Historical perspective
 
-For more examples of the issue, as well as the history of how Microsoft Identity Web attempted to manage the issue in the past, see [issue #115]
-(https://github.com/AzureAD/microsoft-identity-web/issues/115).
+For more examples of the issue, as well as the history of how Microsoft Identity Web attempted to manage the issue in the past, see [issue #115](https://github.com/AzureAD/microsoft-identity-web/issues/115).
 
 # Issue with scaled out web apps in App Services
 
