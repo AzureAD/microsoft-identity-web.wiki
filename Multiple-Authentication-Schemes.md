@@ -2,11 +2,11 @@
 
 Microsoft Identity Web now supports multiple authentication schemes, as of **v.1.10.0**. 
 
-This means, as an app developer, you can have several authentication schemes in the same ASP.NET Core app. Such as two Azure AD web apps, or an Azure AD app and an Azure AD B2C app, or a web app and a web API. Basically mixing authentication schemes in the same ASP.NET Core app.
+This means, as an app developer, you can have several authentication schemes in the same ASP.NET Core app. Such as signing-in users with two identity providers (two Azure AD web app registration), or an Azure AD app and an Azure AD B2C app, or a web app and a web API. Basically mixing authentication schemes in the same ASP.NET Core app.
 
 ## Example
 
-See this developer test app, which shows how to have both an Azure AD B2C and Azure AD sign-in in the same app. 
+See [this developer test app](https://github.com/AzureAD/microsoft-identity-web/tree/master/tests/MultipleAuthSchemes), which shows how to have both an Azure AD B2C and Azure AD sign-in in the same app. 
 
 ### appsettings.json
 
@@ -59,7 +59,7 @@ In the `appsettings.json` you can now have two authentication schemes. In this e
 In `Startup.cs` in `ConfigureServices`, we have two sections for `.AddAuthentication`, one for `AzureAd` and one for `AzureAdB2C`. Please note that `.AddAuthentication()` has no default scheme defined.
 
 ```csharp
-services.AddAuthentication()
+services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
         .AddMicrosoftIdentityWebApp(Configuration.GetSection("AzureAd"), OpenIdConnectDefaults.AuthenticationScheme)
             .EnableTokenAcquisitionToCallDownstreamApi(Configuration.GetValue<string>("DownstreamApi:Scopes")?.Split(' '))
                 .AddMicrosoftGraph(Configuration.GetSection("DownstreamApi"))
@@ -75,7 +75,7 @@ For the AAD sign-in, the web app will call Microsoft Graph, and for AzureAD B2C,
 
 ### Controllers
 
-For the test app, there are two Home controllers. The one for B2C will now pass in the authentication scheme, and the Authorize attribute is on the controller, which defines the authentication scheme for that controller.
+For the test app, there are two Home controllers. The one for B2C will now specify the authentication scheme in the Authorize attribute, as this is not the default authorization scheme, and it will pass-in the authentication scheme to the methods acquiring tokens or calling the downstream API (`IDownstreamWebApi`)
 
 ```csharp
  [Authorize(AuthenticationSchemes = "B2C")]
