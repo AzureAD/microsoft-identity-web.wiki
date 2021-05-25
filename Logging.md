@@ -2,7 +2,8 @@
 
 Microsoft Identity Web integrates with the logging available in ASP .NET Core. Starting in Microsoft Identity Web v1.4.1, the MSAL .NET logs are also enabled to assist with troubleshooting and understanding any issues that may occur during token acquisition.
 
-## [How do I subscribe to the middleware events](https://github.com/AzureAD/microsoft-identity-web/wiki/Web-API-Troubleshooting)?
+## How do I subscribe to the middleware events?
+See the web API troubleshooting [page](https://github.com/AzureAD/microsoft-identity-web/wiki/Web-API-Troubleshooting).
 
 ## How do I enable the MSAL .NET logs?
 
