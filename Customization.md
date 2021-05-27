@@ -62,6 +62,15 @@ Other types of options can be customized in similar fashion:
   });
   ```
 
+If you want to override the default [`response_type`](https://datatracker.ietf.org/doc/html/rfc6749#section-3.1.1) of `code`, you can override it.
+In the code, for example:
+```CSharp
+services.Configure<OpenIdConnectOptions>(OpenIdConnectDefaults.AuthenticationScheme, options =>
+{
+   options.ResponseType = "code id_token";
+});
+```
+
   For example to add extra query parameters to the URL sent to Azure AD:
 
   ```CSharp
