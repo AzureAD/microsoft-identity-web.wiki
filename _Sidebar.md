@@ -5,6 +5,7 @@
 - [Web APIs](web-apis)
    - [gRPC services](grpc)
    - [Azure Functions](Azure-Functions)
+   - [Get a token in an event handler](get-token-in-event-handler)
 - [Using certificates](Certificates)
 - [Minimal support for .NET FW Classic](asp-net)
 - [Logging](Logging)
