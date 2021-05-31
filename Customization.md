@@ -1,3 +1,11 @@
+# Customization in Configuration
+
+The "AzureAd" (or "AzureADB2C") section of the appsettings.json is mapped to several classes:
+- [MicrosoftIdentityOptions](https://docs.microsoft.com/dotnet/api/microsoft.identity.web.microsoftidentityoptions?view=azure-dotnet-preview)
+- [ConfidentialClientApplicationOptions](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.confidentialclientapplicationoptions?view=azure-dotnet-preview)
+
+You can therefore use any of these settings in appsettings.json.
+
 # Customization in the Startup.cs
 
 If you want to customize options, like `OpenIdConnectOptions` or `JwtBearerOptions`, but still want to benefit from the implementation provided by Microsoft Identity Web; you can do so by using `Configure` and `PostConfigure` methods in `Startup.cs`.
