@@ -178,6 +178,14 @@ public async Task<ActionResult> Details(int id)
 
 # UI Customization
 
+## Redirect to a particular page after sign-in
+
+After sign-in you can redirect to a particular page by precising the `redirectUri` parameter of the `/MicrosoftIdentity/Account/SignIn` action:
+
+```html
+<a href="/MicrosoftIdentity/Account/SignIn?redirectUri=/TodoList">Sign In</a>
+```
+
 ## Implement a custom `SignedOut` page
 
 The Microsoft Identity Web UI is implemented with MVC, which can cause issues for developers using Blazor, especially with navigation components.
