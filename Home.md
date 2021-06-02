@@ -58,7 +58,8 @@ Date | Release | Blog post| Main features
 *(Not Started)* | *Microsoft Identity Web vFuture* | |
 *(Next/In progress)* | [See milestones](https://github.com/AzureAD/microsoft-identity-web/milestones) | |
 *Releases* | [All releases](https://github.com/AzureAD/microsoft-identity-web/releases) |   |
-May  | 1.11.0 | | Planned: Support for multiple authentication schemes.
+June 2nd | [1.12.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.12.0) | | 
+May  | [1.11.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.11.0)  | | Support for multiple authentication schemes.
 May 17th | [1.10.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.10.0) | | Help rotating client certificates (especially when the certificate description points to KeyVault).
 May 4th 2021 | [1.9.2](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.9.2) | | Support for PKCE + bug fixes.
 April 14th 2021 | [1.9.1](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.9.1) | | Bug fixes and work-arounding a breaking change in a dependency.
