@@ -42,6 +42,7 @@
 
 ### Advanced topics
 - [Customization](customization)
+- [Logging](Logging)
 - [Multiple Authentication Schemes](multiple-authentication-schemes)
 - [Utility classes](utility-classes)
 - [Mixing web app and web API](Mixing-web-app-and-web-api-in-the-same-ASP.NET-core-app)
