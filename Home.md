@@ -58,6 +58,7 @@ Date | Release | Blog post| Main features
 *(Not Started)* | *Microsoft Identity Web vFuture* | |
 *(Next/In progress)* | [See milestones](https://github.com/AzureAD/microsoft-identity-web/milestones) | |
 *Releases* | [All releases](https://github.com/AzureAD/microsoft-identity-web/releases) |   |
+June 11th | [1.13.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.13.0) | | 
 June 2nd | [1.12.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.12.0) | | 
 May  | [1.11.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.11.0)  | | Support for multiple authentication schemes.
 May 17th | [1.10.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.10.0) | | Help rotating client certificates (especially when the certificate description points to KeyVault).
