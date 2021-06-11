@@ -144,3 +144,19 @@ public class TodoListController : Controller
   var token2 = await _tokenAcquisition.GetAccessTokenForUserAsync(new string[] { "user.read" });
  }
 ```
+
+## Optionally, provide a cancellation token
+
+```CSharp
+ // GET: api/values
+ [HttpGet]
+ public async Task<IEnumerable<Todo>> Get()
+ {
+  HttpContext.VerifyUserHasAnyAcceptedScope(scopeRequiredByApi);
+
+  cancellationToken = GetTheCancellationToken(); // for instance from some context.
+
+  TokenAcquisitionOptions options = new TokenAcquisitionOptions {CancellationToken = cancellationToken}
+  var token2 = await _tokenAcquisition.GetAccessTokenForUserAsync(new string[] { "user.read" }, tokenAcquisitionOptions: options );
+ }
+```
