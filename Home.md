@@ -58,6 +58,7 @@ Date | Release | Blog post| Main features
 *(Not Started)* | *Microsoft Identity Web vFuture* | |
 *(Next/In progress)* | [See milestones](https://github.com/AzureAD/microsoft-identity-web/milestones) | |
 *Releases* | [All releases](https://github.com/AzureAD/microsoft-identity-web/releases) |   |
+June 15th | [1.13.1](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.13.1) | | Fix regression from 1.12 with `LegacyCacheCompatibilityEnabled`
 June 11th | [1.13.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.13.0) | | 
 June 2nd | [1.12.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.12.0) | | 
 May  | [1.11.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.11.0)  | | Support for multiple authentication schemes.
