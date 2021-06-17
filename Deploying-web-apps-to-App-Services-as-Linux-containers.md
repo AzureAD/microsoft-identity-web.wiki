@@ -69,3 +69,5 @@ See [Configure ASP.NET Core to work with proxy servers and load balancers | Trou
 
 For troubleshooting Azure front door, see also https://github.com/AzureAD/microsoft-identity-web/issues/1076#issuecomment-808707902
 
+For troubleshooting with Azure AD Application Gateway, see https://github.com/AzureAD/microsoft-identity-web/issues/1199
+
