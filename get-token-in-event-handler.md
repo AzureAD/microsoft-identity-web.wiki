@@ -7,6 +7,9 @@ Sometimes your web API will do long running processes on behalf of the user (thi
 `Controllers/HomeController.cs`
 
 ```CSharp
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.Identity.Web;
 using Microsoft.Identity.Web.Resource;
 using System.Collections.Generic;
@@ -21,18 +24,23 @@ namespace TodoListService.Controllers
 {
     [Authorize]
     [Route("api/[controller]")]
-    [RequiredScope("access_as_user")] 
+    [RequiredScope(RequiredScopesConfigurationKey = "AzureAd:Scopes")]
     public class TodoListController : Controller
     {
         private readonly ITokenAcquisition _tokenAcquisition; // do not remove
         // The Web API will only accept tokens 1) for users, and 2) having the access_as_user scope for this API
         // In-memory TodoList
         private static readonly Dictionary<int, Todo> TodoStore = new Dictionary<int, Todo>();
+        ILongRunningProcessContextFactory _longRunningProcessAssertionCache;
+
         public TodoListController(
             IHttpContextAccessor contextAccessor,
-            ITokenAcquisition tokenAcquisition)
+            ITokenAcquisition tokenAcquisition,
+            ILongRunningProcessContextFactory longRunningProcessAssertionCache)
         {
             _tokenAcquisition = tokenAcquisition;
+            _longRunningProcessAssertionCache = longRunningProcessAssertionCache;
+
             // Pre-populate with sample data
             if (TodoStore.Count == 0)
             {
@@ -41,17 +49,27 @@ namespace TodoListService.Controllers
             }
         }
 
-
+        // GET: api/values
+        // [RequiredScope("access_as_user")]
         [HttpGet]
         public async Task<IEnumerable<Todo>> GetAsync()
         {
             string owner = User.GetDisplayName();
- 
+            // Below is for testing multi-tenants
+            var result = await _tokenAcquisition.GetAccessTokenForUserAsync(new string[] { "user.read" }).ConfigureAwait(false); // for testing OBO
+
+            var result2 = await _tokenAcquisition.GetAccessTokenForUserAsync(new string[] { "user.read.all" },
+                tokenAcquisitionOptions: new TokenAcquisitionOptions { ForceRefresh = true }).ConfigureAwait(false); // for testing OBO
+
             RegisterPeriodicCallbackForLongProcessing();
 
-            await Task.FromResult(0);
+            // string token1 = await _tokenAcquisition.GetAccessTokenForUserAsync(new string[] { "user.read" }, "7f58f645-c190-4ce5-9de4-e2b7acd2a6ab").ConfigureAwait(false);
+            // string token2 = await _tokenAcquisition.GetAccessTokenForUserAsync(new string[] { "user.read" }, "3ebb7dbb-24a5-4083-b60c-5a5977aabf3d").ConfigureAwait(false);
+
+            await Task.FromResult(0); // fix CS1998 while the lines about the 2 tokens are commented out.
             return TodoStore.Values.Where(x => x.Owner == owner);
         }
+
 ```
 
 The content of `RegisterPeriodicCallbackForLongProcessing` is the following:
@@ -64,28 +82,27 @@ The content of `RegisterPeriodicCallbackForLongProcessing` is the following:
         private void RegisterPeriodicCallbackForLongProcessing()
         {
             // Get the token incoming to the web API - we could do better here.
-            var token = (HttpContext.Items["JwtSecurityTokenUsedToCallWebAPI"] as JwtSecurityToken).RawData;
+            string key = _longRunningProcessAssertionCache.CreateKey(HttpContext);
 
             // Build the URL to the callback controller, based on the request.
             var request = HttpContext.Request;
-            string url = request.Scheme + "://" + request.Host + request.Path.Value.Replace("todolist", "callback");
+            string url = request.Scheme + "://" + request.Host + request.Path.Value.Replace("todolist", "callback") + $"?key={key}";
 
             // Setup a timer so that the API calls back the callback every 10 mins.
             Timer timer = new Timer(async (state) =>
             {
                 HttpClient httpClient = new HttpClient();
-                httpClient.DefaultRequestHeaders.Add("Authorization", $"bearer {token}");
+                
                 var message = await httpClient.GetAsync(url);
-            }, null, 1000, 1000 * 60 * 10);
+            }, null, 1000, 1000 * 60 * 1);  // Callback every minute
         }
 ```
+
+
 
 Here is the second controller: `Controllers/Callback.cs`
 
 ```CSharp
-// Copyright (c) Microsoft Corporation. All rights reserved.
-// Licensed under the MIT License.
-
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -106,34 +123,49 @@ namespace TodoListService.Controllers
 {
     [Authorize]
     [Route("api/[controller]")]
-    [RequiredScope("access_as_user")] 
+    //[RequiredScope("access_as_user")] 
     public class CallbackController : Controller
     {
-        private readonly ITokenAcquisition _tokenAcquisition; // do not remove
-        // The Web API will only accept tokens 1) for users, and 2) having the access_as_user scope for this API
-        // In-memory TodoList
-        private static readonly Dictionary<int, Todo> TodoStore = new Dictionary<int, Todo>();
-
+        private readonly ITokenAcquisition _tokenAcquisition; 
         private ILogger _logger;
+        ILongRunningProcessContextFactory _longRunningProcessAssertionCache;
 
         public CallbackController(
             IHttpContextAccessor contextAccessor,
             ITokenAcquisition tokenAcquisition,
-            ILogger<CallbackController> logger)
+            ILogger<CallbackController> logger,
+            ILongRunningProcessContextFactory longRunningProcessAssertionCache)
         {
             _tokenAcquisition = tokenAcquisition;
             _logger = logger;
+            _longRunningProcessAssertionCache = longRunningProcessAssertionCache;
         }
 
 
         // GET: api/values
+        // [RequiredScope("access_as_user")]
         [HttpGet]
-        public async Task GetAsync()
+        [AllowAnonymous]
+        public async Task GetAsync(string key)
         {
-            _logger.LogWarning($"Callback called {DateTime.Now}");
-            string owner = User.GetDisplayName();
-            // Below is for testing multi-tenants
-            var result = await _tokenAcquisition.GetAuthenticationResultForUserAsync(new string[] { "user.read" }).ConfigureAwait(false); // for testing OBO
+            var request = HttpContext.Request;
+            string calledUrl = request.Scheme + "://" + request.Host + request.Path.Value + Request.QueryString;
+
+            _logger.LogWarning($"{DateTime.UtcNow}: {calledUrl}");
+
+            using (_longRunningProcessAssertionCache.UseKey(HttpContext, key))
+            {
+                var result = await _tokenAcquisition.GetAuthenticationResultForUserAsync(new string[] { "user.read" }).ConfigureAwait(false); // for testing OBO
+
+                _logger.LogWarning($"OBO token acquired from {result.AuthenticationResultMetadata.TokenSource} expires {result.ExpiresOn.UtcDateTime}");
+
+
+                // For breakpoint
+                if (result.AuthenticationResultMetadata.TokenSource == Microsoft.Identity.Client.TokenSource.IdentityProvider)
+                {
+                }
+
+            }
         }
     }
 }
