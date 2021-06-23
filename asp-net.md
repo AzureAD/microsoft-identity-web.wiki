@@ -9,7 +9,7 @@ Microsoft.Identity.Web is mostly aimed at ASP.NET Core. However, some of its cla
 
 ## Token cache serialization for MSAL.NET
 
-The principle is the same, except that ASP.NET will probably not use dependency injection. You'd probably instantiate the classes yourself in your code.
+The principle is the same as in ASP.NET Core.
 
 ```CSharp
 #using Microsoft.Identity.Web
@@ -17,6 +17,35 @@ The principle is the same, except that ASP.NET will probably not use dependency 
 
 ```CSharp
 
+ private static IConfidentialClientApplication clientapp;
+ public static async Task<IConfidentialClientApplication> BuildConfidentialClientApplication()
+ {
+  if (clientapp == null)
+  {
+   clientapp = ConfidentialClientApplicationBuilder.Create(AuthenticationConfig.ClientId)
+     .WithClientSecret(AuthenticationConfig.ClientSecret)
+     .WithRedirectUri(AuthenticationConfig.RedirectUri)
+     .WithAuthority(new Uri(AuthenticationConfig.Authority))
+     .Build();
+
+     // Create the confidential client application
+     IConfidentialClientApplication app;
+     app = ConfidentialClientApplicationBuilder.Create(clientId)
+       // Alternatively to the certificate you can use .WithClientSecret(clientSecret)
+       .WithCertificate(certDescription.Certificate)
+       .WithTenantId(tenant)
+       .Build();
+
+     // Add an in-memory token cache. Other options available: see below
+     app.UseInMemoryTokenCaches();
+
+     return clientapp;
+  }
+```
+
+
+
+```CSharp
  private static IConfidentialClientApplication clientapp;
  public static async Task<IConfidentialClientApplication> BuildConfidentialClientApplication()
  {
