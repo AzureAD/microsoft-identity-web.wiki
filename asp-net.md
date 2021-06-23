@@ -9,6 +9,8 @@ Microsoft.Identity.Web is mostly aimed at ASP.NET Core. However, some of its cla
 
 ## Token cache serialization for MSAL.NET
 
+### Principle
+
 The principle is the same as in ASP.NET Core.
 
 ```CSharp
@@ -17,20 +19,13 @@ The principle is the same as in ASP.NET Core.
 
 ```CSharp
 
- private static IConfidentialClientApplication clientapp;
+ private static IConfidentialClientApplication app;
  public static async Task<IConfidentialClientApplication> BuildConfidentialClientApplication()
  {
-  if (clientapp == null)
+  if (app== null)
   {
-   clientapp = ConfidentialClientApplicationBuilder.Create(AuthenticationConfig.ClientId)
-     .WithClientSecret(AuthenticationConfig.ClientSecret)
-     .WithRedirectUri(AuthenticationConfig.RedirectUri)
-     .WithAuthority(new Uri(AuthenticationConfig.Authority))
-     .Build();
-
      // Create the confidential client application
-     IConfidentialClientApplication app;
-     app = ConfidentialClientApplicationBuilder.Create(clientId)
+     app= ConfidentialClientApplicationBuilder.Create(clientId)
        // Alternatively to the certificate you can use .WithClientSecret(clientSecret)
        .WithCertificate(certDescription.Certificate)
        .WithTenantId(tenant)
@@ -38,47 +33,34 @@ The principle is the same as in ASP.NET Core.
 
      // Add an in-memory token cache. Other options available: see below
      app.UseInMemoryTokenCaches();
-
-     return clientapp;
+   }
+   return clientapp;
   }
 ```
 
+### Other forms of token cache
 
+#### In memory token cache
 
-```CSharp
- private static IConfidentialClientApplication clientapp;
- public static async Task<IConfidentialClientApplication> BuildConfidentialClientApplication()
- {
-  if (clientapp == null)
-  {
-   clientapp = ConfidentialClientApplicationBuilder.Create(AuthenticationConfig.ClientId)
-     .WithClientSecret(AuthenticationConfig.ClientSecret)
-     .WithRedirectUri(AuthenticationConfig.RedirectUri)
-     .WithAuthority(new Uri(AuthenticationConfig.Authority))
-     .Build();
-
-     // Create the confidential client application
-     IConfidentialClientApplication app;
-     app = ConfidentialClientApplicationBuilder.Create(clientId)
-       // Alternatively to the certificate you can use .WithClientSecret(clientSecret)
-       .WithCertificate(certDescription.Certificate)
-       .WithTenantId(tenant)
-       .Build();
-
+```CSharp 
      // Add an in-memory token cache
      app.UseInMemoryTokenCaches();
+```
 
-     // Or
+#### Distributed in memory token cache
 
+```CSharp 
      // In memory distributed token cache
      app.UseDistributedTokenCaches(services =>
      {
        // In net462/net472, requires to reference Microsoft.Extensions.Caching.Memory
        services.AddDistributedMemoryCache();
      });
+```
 
-     // Or
+#### SQL server
 
+```CSharp 
      // SQL Server token cache
      app.UseDistributedTokenCaches(services =>
      {
@@ -98,9 +80,11 @@ The principle is the same as in ASP.NET Core.
        options.DefaultSlidingExpiration = TimeSpan.FromMinutes(90);
       });
      });
+```
 
-     // Or 
+#### Redis cache
 
+```CSharp 
      // Redis token cache
      app.UseDistributedTokenCaches(services =>
      {
@@ -111,9 +95,11 @@ The principle is the same as in ASP.NET Core.
          options.InstanceName = "Redis";
        });
       });
+```
 
-      // Or
+#### Cosmos DB
 
+```CSharp 
       // Cosmos DB token cache
       app.UseDistributedTokenCaches(services =>
       {
@@ -126,12 +112,7 @@ The principle is the same as in ASP.NET Core.
           cacheOptions.CreateIfNotExists = true;
         });
        });
-
-     return clientapp;
-  }
 ```
-
-
 
 See [Token cache serialization](token-cache-serialization) for details on the other token cache providers/serializers
 
