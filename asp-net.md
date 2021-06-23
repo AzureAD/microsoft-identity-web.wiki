@@ -38,7 +38,7 @@ The principle is the same as in ASP.NET Core.
   }
 ```
 
-### Other forms of token cache
+### Other serialization technologies
 
 #### In memory token cache
 
