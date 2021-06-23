@@ -1,8 +1,103 @@
 ## How to get an OBO token in an event handler
 
-Sometimes your web API will do long running processes on behalf of the user (think of OneDrive which creates albums for you). To achieve that, the idea is to:
-- Get the access token that was used in the web API.
+Sometimes your web API will do long running processes on behalf of the user (think of OneDrive which creates albums for you). To achieve that, the idea is :
+- Before you start your long running process, store the access token that was used to call your web API in some kind of cache, so that you are able to retrieve it with a key.
 - Use this token to call the web API itself (in the example below a different controller after the callback
+
+For instance, you could use a concept of LongRunningProcessContext:
+
+```CSharp
+using System;
+using System.IdentityModel.Tokens.Jwt;
+using Microsoft.AspNetCore.Http;
+
+namespace TodoListService
+{
+    public class LongRunningProcessContext : IDisposable
+    {
+        JwtSecurityToken _savedToken;
+        HttpContext _httpContext;
+
+        internal LongRunningProcessContext(HttpContext httpContext, JwtSecurityToken tokenToUse)
+        {
+            _httpContext = httpContext;
+            _savedToken = httpContext.Items["JwtSecurityTokenUsedToCallWebAPI"] as JwtSecurityToken;
+            httpContext.Items["JwtSecurityTokenUsedToCallWebAPI"] = tokenToUse;
+        }
+
+        public void Dispose()
+        {
+            _httpContext.Items["JwtSecurityTokenUsedToCallWebAPI"] = _savedToken;
+        }
+    }
+}
+```
+
+To get this context, you can use a factory that enables you to store the access token used to call the web API, and gets you back a key (in this sample it's a GUID, but you could use the hash of the token, or anything you want). This key will need to be used to get back the token in your long running process. If that token has expired, of course, it won't be usable to call the web API (as the token validation won't allow it), but it will still be usable to call AcquireTokenOnBehalfOf, as a key. and AcquireTokenOnBehalfOf will refresh the OBO token as needed.
+
+```CSharp
+public interface ILongRunningProcessContextFactory
+{
+ string CreateKey(HttpContext http);
+ LongRunningProcessContext UseKey(HttpContext httpContext, string key);
+}
+```
+
+```CSharp
+using System;
+using System.Collections.Generic;
+using System.IdentityModel.Tokens.Jwt;
+using System.Linq;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
+
+namespace TodoListService
+{
+    /// <summary>
+    /// This is a naïve implementation of a cache to save user assertions used
+    /// to get an OBO token, in the case of long running processes which want to 
+    /// call OBO and get the token refreshed.
+    /// 
+    /// TODO: document this better.
+    /// Could use a IDistributed cache
+    /// Needs to add 
+    ///  services.AddSingleton<ILongRunningProcessAssertionCache, LongRunningProcessAssertionCache>();
+    /// in the Startup.cs
+    /// </summary>
+    public class LongRunningProcessContextFactory : ILongRunningProcessContextFactory
+    {
+        /// <summary>
+        /// Get a key associated with the current incoming token
+        /// </summary>
+        /// <param name="httpContext">Http context in which the controller action is running</param>
+        /// <returns>A unique string repesenting the incoming token to the web API. This
+        /// key will be used in the future to retrieve the incoming token even if it has expired therefore
+        /// enabling getting an OBO token.</returns>
+        public string CreateKey(HttpContext httpContext)
+        {
+            JwtSecurityToken token = httpContext.Items["JwtSecurityTokenUsedToCallWebAPI"] as JwtSecurityToken;
+            string key = Guid.NewGuid().ToString();
+            privateAssertionOfKey.TryAdd(key, token);
+            return key;
+        }
+
+        /// <summary>
+        /// Get a long running process context from a key
+        /// </summary>
+        /// <param name="key"></param>
+        /// <returns></returns>
+        public LongRunningProcessContext UseKey(HttpContext httpContext, string key)
+        {
+            JwtSecurityToken token = privateAssertionOfKey[key];
+            return new LongRunningProcessContext(httpContext, token);
+        }
+
+        private IDictionary<string, JwtSecurityToken> privateAssertionOfKey = new Dictionary<string, JwtSecurityToken>();
+    }
+}
+```
+
+Here how you can inject the factory in the controllers by dependency injection
 
 `Controllers/HomeController.cs`
 
@@ -72,7 +167,7 @@ namespace TodoListService.Controllers
 
 ```
 
-The content of `RegisterPeriodicCallbackForLongProcessing` is the following:
+The content of `RegisterPeriodicCallbackForLongProcessing` is the following. It uses the factory to store the token, and pass-in a key to the long running process (here simulated by a timer)
 
 ```CSharp
         /// <summary>
@@ -99,8 +194,7 @@ The content of `RegisterPeriodicCallbackForLongProcessing` is the following:
 ```
 
 
-
-Here is the second controller: `Controllers/Callback.cs`
+Here is the second controller: `Controllers/CallbackController.cs`, which uses the factory to retrieve the long running process context. In the scope of this context, the token usable by ITokenAcquisition, IDownstreamWebApi or the graph service client will be the right one for OBO to refresh the token.
 
 ```CSharp
 using Microsoft.AspNetCore.Authorization;
