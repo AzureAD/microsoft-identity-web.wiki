@@ -9,46 +9,100 @@ Microsoft.Identity.Web is mostly aimed at ASP.NET Core. However, some of its cla
 
 ## Token cache serialization for MSAL.NET
 
-This [PR](https://github.com/Azure-Samples/ms-identity-aspnet-webapp-openidconnect/pull/43) shows how an ASP.NET MVC application was modified to leverage the token cache serializers.
-
 The principle is the same, except that ASP.NET will probably not use dependency injection. You'd probably instantiate the classes yourself in your code.
 
 ```CSharp
+#using Microsoft.Identity.Web
+```
+
+```CSharp
+
+ private static IConfidentialClientApplication clientapp;
  public static async Task<IConfidentialClientApplication> BuildConfidentialClientApplication()
  {
-  IConfidentialClientApplication clientapp = ConfidentialClientApplicationBuilder.Create(AuthenticationConfig.ClientId)
+  if (clientapp == null)
+  {
+   clientapp = ConfidentialClientApplicationBuilder.Create(AuthenticationConfig.ClientId)
      .WithClientSecret(AuthenticationConfig.ClientSecret)
      .WithRedirectUri(AuthenticationConfig.RedirectUri)
      .WithAuthority(new Uri(AuthenticationConfig.Authority))
      .Build();
 
-     // After the ConfidentialClientApplication is created, we overwrite its default UserTokenCache serialization with our implementation
-     IMsalTokenCacheProvider memoryTokenCacheProvider = CreateTokenCacheSerializer();
-     await memoryTokenCacheProvider.InitializeAsync(clientapp.UserTokenCache);
-     await memoryTokenCacheProvider.InitializeAsync(clientapp.AppTokenCache);
+     // Create the confidential client application
+     IConfidentialClientApplication app;
+     app = ConfidentialClientApplicationBuilder.Create(clientId)
+       // Alternatively to the certificate you can use .WithClientSecret(clientSecret)
+       .WithCertificate(certDescription.Certificate)
+       .WithTenantId(tenant)
+       .Build();
+
+     // Add an in-memory token cache
+     app.UseInMemoryTokenCaches();
+
+     // Or
+
+     // In memory distributed token cache
+     app.UseDistributedTokenCaches(services =>
+     {
+       // In net462/net472, requires to reference Microsoft.Extensions.Caching.Memory
+       services.AddDistributedMemoryCache();
+     });
+
+     // Or
+
+     // SQL Server token cache
+     app.UseDistributedTokenCaches(services =>
+     {
+      services.AddDistributedSqlServerCache(options =>
+      {
+       // In net462/net472, requires to reference Microsoft.Extensions.Caching.Memory
+
+       // Requires to reference Microsoft.Extensions.Caching.SqlServer
+       options.ConnectionString = @"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=TestCache;Integrated Security=True;Connect Timeout=30;Encrypt=False;TrustServerCertificate=False;ApplicationIntent=ReadWrite;MultiSubnetFailover=False";
+       options.SchemaName = "dbo";
+       options.TableName = "TestCache";
+
+       // You don't want the SQL token cache to be purged before the access token has expired. Usually
+       // access tokens expire after 1 hour (but this can be changed by token lifetime policies), whereas
+       // the default sliding expiration for the distributed SQL database is 20 mins. 
+       // Use a value which is above 60 mins (or the lifetime of a token in case of longer lived tokens)
+       options.DefaultSlidingExpiration = TimeSpan.FromMinutes(90);
+      });
+     });
+
+     // Or 
+
+     // Redis token cache
+     app.UseDistributedTokenCaches(services =>
+     {
+       // Requires to reference Microsoft.Extensions.Caching.StackExchangeRedis
+       services.AddStackExchangeRedisCache(options =>
+       {
+         options.Configuration = "localhost";
+         options.InstanceName = "Redis";
+       });
+      });
+
+      // Or
+
+      // Cosmos DB token cache
+      app.UseDistributedTokenCaches(services =>
+      {
+        // Requires to reference Microsoft.Extensions.Caching.Cosmos (preview)
+        services.AddCosmosCache((CosmosCacheOptions cacheOptions) =>
+        {
+          cacheOptions.ContainerName = Configuration["CosmosCacheContainer"];
+          cacheOptions.DatabaseName = Configuration["CosmosCacheDatabase"];
+          cacheOptions.ClientBuilder = new CosmosClientBuilder(Configuration["CosmosConnectionString"]);
+          cacheOptions.CreateIfNotExists = true;
+        });
+       });
+
      return clientapp;
   }
 ```
 
-with
-```CSharp
-private static IServiceProvider serviceProvider;
 
-private static IMsalTokenCacheProvider CreateTokenCacheSerializer()
-{
- if (serviceProvider == null)
- {
-  // In memory token cache. Other forms of serialization are possible.
-  // See https://github.com/AzureAD/microsoft-identity-web/wiki/asp-net 
-  IServiceCollection services = new ServiceCollection();
-  services.AddInMemoryTokenCaches();
-
-  serviceProvider = services.BuildServiceProvider();
- }
- IMsalTokenCacheProvider msalTokenCacheProvider = serviceProvider.GetRequiredService<IMsalTokenCacheProvider>();
- return msalTokenCacheProvider;
-}
-```
 
 See [Token cache serialization](token-cache-serialization) for details on the other token cache providers/serializers
 
