@@ -1,4 +1,4 @@
-## How to get an OBO token in an event handler
+## How to get an OBO token in an event handler or a long running process
 
 Sometimes your web API will do long running processes on behalf of the user (think of OneDrive which creates albums for you). To achieve that, the idea is :
 - Before you start your long running process, store the access token that was used to call your web API in some kind of cache, so that you are able to retrieve it with a key.
