@@ -1,6 +1,6 @@
 This article is for ASP.NET Core using the AddMicrosoftIdentityWebXX methods. If you want to use MSAL.NET directly, see [Token cache serialization for MSAL.NET](https://github.com/AzureAD/microsoft-identity-web/wiki/asp-net#token-cache-serialization-for-msalnet)
 
-## ASP.NET Core web apps and APIs
+## ASP.NET Core web apps and APIs using AddMicrosoftIdentityWebApp / AddMicrosoftIdentityWebApi
 
 For web apps that call web APIs and web APIs that call downstream APIs, the library provides several token cache serialization methods:
 
