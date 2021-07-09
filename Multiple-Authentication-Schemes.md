@@ -110,3 +110,22 @@ In `_Layout.cshtml`:
 ```
 
 Now, I can support both AAD and AAD B2C login with the same ASP.NET Core web app. 
+
+## Troubleshooting
+
+In some cases developers have reported that they needed to use cookie authentication as the default authentication scheme, and then pass-in `null` as the `cookieScheme` parameters in AddMicrosoftIdentityWebApp(). Thanks to @sven5 for sharing their findings.
+
+The code is then as follows:
+
+```csharp
+services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie(options =>
+{
+        options.ExpireTimeSpan = new TimeSpan(7, 0, 0, 0);
+});
+
+services.AddAuthentication()
+       .AddMicrosoftIdentityWebApp(Configuration.GetSection("AzureAd"), Microsoft.Identity.Web.Constants.AzureAd, null);
+
+services.AddAuthentication()
+       .AddMicrosoftIdentityWebApp(Configuration.GetSection("AzureAdB2C"), Microsoft.Identity.Web.Constants.AzureAdB2C, null);
+```
