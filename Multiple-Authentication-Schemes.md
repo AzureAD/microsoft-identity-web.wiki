@@ -113,6 +113,8 @@ Now, I can support both AAD and AAD B2C login with the same ASP.NET Core web app
 
 ## Troubleshooting
 
+### Cookie schemes
+
 In the case of Blazor server @sven5 reported that they needed to use cookie authentication as the default authentication scheme, and then pass-in `null` as the `cookieScheme` parameters in AddMicrosoftIdentityWebApp(). For details see [#549](https://github.com/AzureAD/microsoft-identity-web/issues/549#issuecomment-875566884). Thanks to @sven5 for sharing their findings.
 
 The code is then as follows:
@@ -128,4 +130,36 @@ services.AddAuthentication()
 
 services.AddAuthentication()
        .AddMicrosoftIdentityWebApp(Configuration.GetSection("AzureAdB2C"), Microsoft.Identity.Web.Constants.AzureAdB2C, null);
+```
+
+### Backward compatibility
+
+Support for multiple authentication schemes was introduced in Microsoft.Identity.Web 1.11.0. We've taken a lot of precautions to ensure the backward compatibility, but we didn't think of one scenario:
+
+If you were injecting `IOptions<MicrosoftIdentityOptions>` in a controller before Microsoft.Identity.Web 1.11.0
+
+```CSharp
+ public OnboardingController(SampleDbContext dbContext, 
+                             IOptions<MicrosoftIdentityOptions> microsoftIdentityOptions, 
+                             IConfiguration configuration)
+ {
+  this.dbContext = dbContext;
+  this.microsoftIdentityOptions = microsoftIdentityOptions.Value;
+  this.configuration = configuration;
+ }
+```
+
+you'll now need to inject an `IOptionsMonitor<MicrosoftIdentityOptions>`, and get the value corresponding to the authentication scheme (usually `OpenIdConnectDefaults.AuthenticationScheme` for web apps and `JwtBearerDefaults.AuthenticationScheme` for web APIs)
+
+Therefore we need to have:
+
+```CSharp
+ public OnboardingController(SampleDbContext dbContext, 
+                             IOptionsMonitor<MicrosoftIdentityOptions> microsoftIdentityOptions,
+                             IConfiguration configuration)
+ {
+  this.dbContext = dbContext;
+  this.microsoftIdentityOptions = microsoftIdentityOptions.Get(OpenIdConnectDefaults.AuthenticationScheme);
+  this.configuration = configuration;
+ }
 ```
