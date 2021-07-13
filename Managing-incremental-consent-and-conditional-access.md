@@ -11,7 +11,7 @@ In that case, you'll get an `MsalUiRequiredException`, which is expected. This a
 - [in Razor pages](#in-razor-pages)
 - [in Blazor server](#in-blazor-server)
 
-Tihs article also explains how to handle, in the very same way incremental consent and conditional access.
+This article also explains how to handle, in the very same way incremental consent and conditional access.
 
 ### Incremental consent and static permissions
 
@@ -311,3 +311,7 @@ Note that in some cases (Blazor applications, SignalR), `ReplyForbiddenWithWwwAu
  }
 }
 ```
+
+## Clearing the authentication cookie instead?
+
+It's recommended that you let Microsoft.Identity.Web handle this exception as seen in this article. However, if you really want to remove the sign-in session cookie when the cache is empty, see the code snippet proposed in [clear session auth cookie if cache is missing account](https://github.com/AzureAD/microsoft-identity-web/issues/13#issuecomment-878528492)
