@@ -110,7 +110,7 @@ services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
             options.Events.OnTokenValidated = async context =>
             {
              // Let Microsoft.Identity.Web process the token
-             await onTokenValidatedHandler(context).ConfigureAwait(false);
+             await previousOnTokenValidatedHandler(context).ConfigureAwait(false);
 
              // Calls method to process groups overage claim.
              var overageGroupClaims = await GraphHelper.GetSignedInUsersGroups(context);             
