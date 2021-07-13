@@ -106,10 +106,14 @@ services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
            {
             Configuration.Bind("AzureAd", options);
             options.Events = new OpenIdConnectEvents();
+            var previousOnTokenValidatedHandler = options.Events.OnTokenValidated;
             options.Events.OnTokenValidated = async context =>
             {
+             // Let Microsoft.Identity.Web process the token
+             await onTokenValidatedHandler(context).ConfigureAwait(false);
+
              // Calls method to process groups overage claim.
-             var overageGroupClaims = await GraphHelper.GetSignedInUsersGroups(context);
+             var overageGroupClaims = await GraphHelper.GetSignedInUsersGroups(context);             
             };
            })
            .EnableTokenAcquisitionToCallDownstreamApi(options => Configuration.Bind("AzureAd", options), initialScopes)
