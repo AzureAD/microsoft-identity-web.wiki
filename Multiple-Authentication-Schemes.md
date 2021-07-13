@@ -59,13 +59,13 @@ In the `appsettings.json` you can now have two authentication schemes. In this e
 In `Startup.cs` in `ConfigureServices`, we have two sections for `.AddAuthentication`, one for `AzureAd` and one for `AzureAdB2C`. Please note that `.AddAuthentication()` has no default scheme defined.
 
 ```csharp
-services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
+services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme) // This means default scheme is "OpenIdConnect"
         .AddMicrosoftIdentityWebApp(Configuration.GetSection("AzureAd"), OpenIdConnectDefaults.AuthenticationScheme)
             .EnableTokenAcquisitionToCallDownstreamApi(Configuration.GetValue<string>("DownstreamApi:Scopes")?.Split(' '))
                 .AddMicrosoftGraph(Configuration.GetSection("DownstreamApi"))
                 .AddInMemoryTokenCaches();
 
-services.AddAuthentication()
+services.AddAuthentication() // Note that we don't provide the default scheme (there is only one default)
         .AddMicrosoftIdentityWebApp(Configuration.GetSection("AzureAdB2C"), "B2C", "cookiesB2C")
             .EnableTokenAcquisitionToCallDownstreamApi(Configuration.GetValue<string>("DownstreamB2CApi:Scopes")?.Split(' '))
                 .AddDownstreamWebApi("DownstreamB2CApi", Configuration.GetSection("DownstreamB2CApi"));
@@ -75,10 +75,12 @@ For the AAD sign-in, the web app will call Microsoft Graph, and for AzureAD B2C,
 
 ### Controllers
 
-For the test app, there are two Home controllers. The one for B2C will now specify the authentication scheme in the Authorize attribute, as this is not the default authorization scheme, and it will pass-in the authentication scheme to the methods acquiring tokens or calling the downstream API (`IDownstreamWebApi`)
+#### Example 
+
+For the [MultipleAuthSchemes](https://github.com/AzureAD/microsoft-identity-web/tree/master/tests/MultipleAuthSchemes) test app, there are two Home controllers. The one for B2C will now specify the authentication scheme in the Authorize attribute, as this is not the default authorization scheme, and it will pass-in the authentication scheme to the methods acquiring tokens or calling the downstream API (`IDownstreamWebApi`)
 
 ```csharp
- [Authorize(AuthenticationSchemes = "B2C")]
+    [Authorize(AuthenticationSchemes = "B2C")]
     public class HomeB2CController : Controller
     {
         private readonly ILogger<HomeController> _logger;
@@ -110,6 +112,85 @@ In `_Layout.cshtml`:
 ```
 
 Now, I can support both AAD and AAD B2C login with the same ASP.NET Core web app. 
+
+
+Note that the home controller (AAD) doesn't need to specify the auth scheme, as it's using the default auth scheme
+
+```
+    [Authorize]
+    public class HomeController : Controller
+    {
+        private readonly ILogger<HomeController> _logger;
+
+        private readonly GraphServiceClient _graphServiceClient;
+
+        public HomeController(ILogger<HomeController> logger, GraphServiceClient graphServiceClient)
+        {
+             _logger = logger;
+            _graphServiceClient = graphServiceClient;
+       }
+
+        [AuthorizeForScopes(ScopeKeySection = "DownstreamApi:Scopes"]
+        public async Task<IActionResult> Index()
+        {
+            var user = await _graphServiceClient.Me.Request().GetAsync();
+            ViewData["ApiResult"] = user.DisplayName;
+
+            return View();
+        }
+```
+
+#### Variation of the sample
+
+If you don't specify any default scheme in the Startup.cs, all your controllers will need to specify the authentication scheme. For instance
+
+```csharp
+services.AddAuthentication() // No default scheme
+        .AddMicrosoftIdentityWebApp(Configuration.GetSection("AzureAd"), "openid2")
+            .EnableTokenAcquisitionToCallDownstreamApi(Configuration.GetValue<string>("DownstreamApi:Scopes")?.Split(' '))
+                .AddMicrosoftGraph(Configuration.GetSection("DownstreamApi"))
+                .AddInMemoryTokenCaches();
+
+services.AddAuthentication() // No default scheme either
+        .AddMicrosoftIdentityWebApp(Configuration.GetSection("AzureAdB2C"), "B2C", "cookiesB2C")
+            .EnableTokenAcquisitionToCallDownstreamApi(Configuration.GetValue<string>("DownstreamB2CApi:Scopes")?.Split(' '))
+                .AddDownstreamWebApi("DownstreamB2CApi", Configuration.GetSection("DownstreamB2CApi"));
+```
+
+Then in the AAD controller, you'll need to:
+1. Specify the scheme to use in the `[Authorize]` attribute
+2. Use the authentication scheme explicitly when:
+   - calling IDownstreamWebApi methods (using the authenticationScheme parameter). See [example](https://github.com/AzureAD/microsoft-identity-web/blob/master/tests/MultipleAuthSchemes/Controllers/HomeB2CController.cs#L27)
+   - calling the GraphServiceClient requests (using the `.WithAuthenticationScheme` method on the request). See [example](https://github.com/AzureAD/microsoft-identity-web/blob/4668bb3198f9002528eea11e66d2fa43dd645835/tests/MultipleAuthSchemes/Controllers/HomeController.cs#L30)
+   - acquiring a token with the ITokenAcquisition methods (using the `authenticationScheme` parameter)
+
+Here is a variation of our test app above, where the authentication scheme is explicitly set for the AAD controller calling Microsoft Graph.
+
+```CSharp 
+    [Authorize(AuthenticationSchemes = "openid2")]
+    public class HomeController : Controller
+    {
+        private const string OpenIdScheme = "openid2";
+        private readonly ILogger<HomeController> _logger;
+
+        private readonly GraphServiceClient _graphServiceClient;
+
+        public HomeController(ILogger<HomeController> logger, GraphServiceClient graphServiceClient)
+        {
+             _logger = logger;
+            _graphServiceClient = graphServiceClient;
+       }
+
+        [AuthorizeForScopes(ScopeKeySection = "DownstreamApi:Scopes", AuthenticationScheme = OpenIdScheme)]
+        public async Task<IActionResult> Index()
+        {
+            var user = await _graphServiceClient.Me.Request()
+                .WithAuthenticationScheme(OpenIdScheme).GetAsync();
+            ViewData["ApiResult"] = user.DisplayName;
+
+            return View();
+        }
+```
 
 ## Troubleshooting
 
