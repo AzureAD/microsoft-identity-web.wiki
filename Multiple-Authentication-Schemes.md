@@ -116,7 +116,7 @@ Now, I can support both AAD and AAD B2C login with the same ASP.NET Core web app
 
 Note that the home controller (AAD) doesn't need to specify the auth scheme, as it's using the default auth scheme
 
-```
+```CSharp
     [Authorize]
     public class HomeController : Controller
     {
