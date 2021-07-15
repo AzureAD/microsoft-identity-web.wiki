@@ -58,6 +58,7 @@ Date | Release | Blog post| Main features
 *(Not Started)* | *Microsoft Identity Web vFuture* | |
 *(Next/In progress)* | [See milestones](https://github.com/AzureAD/microsoft-identity-web/milestones) | |
 *Releases* | [All releases](https://github.com/AzureAD/microsoft-identity-web/releases) |   |
+July 15th | [1.14.1](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.14.1) | | Bug fixes, stress improvement in daemon apps
 June 23rd | [1.14.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.14.0) | | [Improve cache extensions for net framework](https://github.com/AzureAD/microsoft-identity-web/wiki/asp-net#token-cache-serialization-for-msalnet), [support long running process with OBO](https://github.com/AzureAD/microsoft-identity-web/wiki/get-token-in-event-handler), include ccs routing hint on calls to AAD.
 June 15th | [1.13.1](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.13.1) | | Fix regression from 1.12 with `LegacyCacheCompatibilityEnabled`.
 June 11th | [1.13.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.13.0) | | 
