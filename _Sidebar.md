@@ -36,6 +36,7 @@
 - [web API protected by ACLs instead of app roles](1.2.0#support-for-web-api-protected-by-acls-and-called-by-daemon-apps)
 - [gRPC apps](grpc)
 - [Azure Functions](Azure-Functions)
+- [Long running processes in web APIs](get-token-in-event-handler)
 
 #### Daemon scenario
 - [Daemon scenarios](daemon-scenarios)
