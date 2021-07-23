@@ -2,7 +2,7 @@
 
 ### Enable logging
 
-See how to enable[Logging].
+See how to enable [Logging](Logging)
 
 ### Enable web app events diagnostics
 
