@@ -14,10 +14,7 @@ To troubleshoot your web app, you can set the `subscribeToOpenIdConnectMiddlewar
 
 ### Did you think of adding a redirect URI?
 
-When you develop your application locally, and then deploy it somewhere (for instance to app services), you need to add a new redirect URI for your application as deployed. For instance if you deployed your app to app services, add a redirect URI in your app registration (Azure portal) for the deployed application by replacing `localhost:port` by the URL where your app is deployed in app service?
-
-something like https://<your app service name>.azurewebsites.net/signin-oidc
-
+When you develop your application locally, and then deploy it somewhere (for instance to app services), you need to add a new redirect URI for your application as deployed. For instance if you deployed your app to app services, add a redirect URI in your app registration (Azure portal) for the deployed application by replacing `localhost:port` by the URL where your app is deployed in app service, that is something like `https://<your app service name>.azurewebsites.net/signin-oidc`
 
 ### If you enabled EasyAuth and get a GraphServiceException InvalidAuthenticationToken
 
