@@ -26,3 +26,7 @@ Message: CompactToken parsing failed with error code: 80049217
 ```
 
 make sure you've gone through this step: https://docs.microsoft.com/en-us/azure/app-service/scenario-secure-app-access-microsoft-graph-as-user?tabs=azure-resource-explorer%2Ccommand-line#configure-app-service-to-return-a-usable-access-token
+
+### If your app is in a container, or behind proxys or load balancers
+
+If your app uses app-proxy, app services in containers with linux, load balancers etc ..., see [troubleshooting container, proxys, load balancers](Deploying-Web-apps-to-App-services-as-Linux-containers)
