@@ -55,10 +55,11 @@ When using the token cache serializers from Microsoft Identity Web in .NET Frame
 ```csharp
 // more code here
      app.AddDistributedTokenCache(services =>
-            {
+     {
                 services.AddDistributedMemoryCache();
                 services.AddLogging(configure => configure.AddConsole())
                         .Configure<LoggerFilterOptions>(options => options.MinLevel = Microsoft.Extensions.Logging.LogLevel.Debug);
+     });
 // more code here
 ```
 
