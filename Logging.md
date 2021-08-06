@@ -48,6 +48,24 @@ To enable Pii logs in Microsoft.Identity.Web, in `appsettings.json` in the `Azur
 
 By default, this value is set to false.
 
+## Logging in .NET Framework or .NET Core
+
+When using the token cache serializers from Microsoft Identity Web in .NET Framework or .NET Core, you can still benefit from the detailed token cache logs by adding the following code:
+
+```csharp
+// more code here
+     app.AddDistributedTokenCache(services =>
+            {
+                services.AddDistributedMemoryCache();
+                services.AddLogging(configure => configure.AddConsole())
+                        .Configure<LoggerFilterOptions>(options => options.MinLevel = Microsoft.Extensions.Logging.LogLevel.Debug);
+// more code here
+```
+
+Setting the `LogLevel` to `Debug` will provide you with the most verbose MSAL.NET and Microsoft Identity Web logs around the token cache.
+
+[Sample](https://github.com/Azure-Samples/active-directory-dotnet-v1-to-v2/blob/master/ConfidentialClientTokenCache/Program.cs) on using the Microsoft Identity Web token cache serializers.
+
 ## Correlation ID
 
 Logs help understand MSAL .NET's behavior on the client side.
