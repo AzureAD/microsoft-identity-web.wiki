@@ -110,3 +110,11 @@ See [Question - Recommended expiration setting](https://github.com/AzureAD/micro
 ### Compatibility with ADAL cache
 
 Microsoft.Identity.Web uses MSAL.NET. ADAL.NET was the previous generation of authentication library, and MSAL.NET is capable of reading ADAL cache for migration scenarios. From Microsoft.Identity.Web 1.7.O, reading/writing the ADAL cache is disabled by default, so that your apps are more performant. If you really need to have compatibility with ADAL, just set the `LegacyCacheCompatibilityEnabled` property of `MicrosoftIdentityOptions` to `true` in your configuration.
+
+## InMemory vs DistributedMemory cache options
+
+A key difference between the [MemoryCache](https://docs.microsoft.com/en-us/aspnet/core/performance/caching/memory?view=aspnetcore-5.0) and the [DistributedMemory](https://docs.microsoft.com/en-us/aspnet/core/performance/caching/distributed?view=aspnetcore-5.0#distributed-memory-cache) cache is that the DistributedMemory cache will not be cleared when the app stops. In this case, the cached items are stored by the app instance on the server where the app is running.
+
+If using Microsoft.Identity.Web, the `InMemoryCache` will grow depending on which option you define in the [`MemoryCacheOptions`](https://docs.microsoft.com/en-us/aspnet/core/performance/caching/memory?view=aspnetcore-5.0#use-setsize-size-and-sizelimit-to-limit-cache-size). The memory cache will not grow beyond that limit, but also will not automatically remove any cached items. You can also set the `AbsoluteExpirationRelativeToNow`, default is 14 days, to help with cache eviction. Depending on your traffic and scenario, you might have to see which combination works best for your service.
+
+By using the `DistributedMemory` cache, you get the benefits of a more performant [L1/L1 cache](https://github.com/AzureAD/microsoft-identity-web/wiki/L1-Cache-in-Distributed-(L2)-Token-Cache). Note that when using the `DistributedMemory` cache from Microsoft Identity Web, the memory cache (L1) has a default limit of 500 MB, which can also be configured with the `MsalDistributedTokenCacheAdapterOptions`.
