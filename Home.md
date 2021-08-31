@@ -57,7 +57,10 @@ Date | Release | Blog post| Main features
 ------| ------- | ---------| ---------
 *(Not Started)* | *Microsoft Identity Web vFuture* | |
 *(Next/In progress)* | [See milestones](https://github.com/AzureAD/microsoft-identity-web/milestones) | |
-*Releases* | [All releases](https://github.com/AzureAD/microsoft-identity-web/releases) |   |
+*Releases* | [All releases](https://github.com/AzureAD/microsoft-identity-web/releases) |   | DisableL1Cache option, OIDC provider DisplayName, bug fixes
+Aug 18th | [1.16.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.16.0) | | Bug fixes
+July 30th | [1.15.2](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.15.2) | | Bug fixes
+July 26th | [1.15.1](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.15.0) | | encryption strategy for the Distributed token cache, delegating handler for token acquisition
 July 15th | [1.14.1](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.14.1) | | Bug fixes, stress improvement in daemon apps
 June 23rd | [1.14.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.14.0) | | [Improve cache extensions for net framework](https://github.com/AzureAD/microsoft-identity-web/wiki/asp-net#token-cache-serialization-for-msalnet), [support long running process with OBO](https://github.com/AzureAD/microsoft-identity-web/wiki/get-token-in-event-handler), include ccs routing hint on calls to AAD.
 June 15th | [1.13.1](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.13.1) | | Fix regression from 1.12 with `LegacyCacheCompatibilityEnabled`.
