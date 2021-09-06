@@ -58,6 +58,7 @@ Date | Release | Blog post| Main features
 *(Not Started)* | *Microsoft Identity Web vFuture* | |
 *(Next/In progress)* | [See milestones](https://github.com/AzureAD/microsoft-identity-web/milestones) | |
 *Releases* | [All releases](https://github.com/AzureAD/microsoft-identity-web/releases) |   | 
+Sept 6th | [1.16.1](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.16.1) | | Bug fixes
 Aug 18th | [1.16.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.16.0) | | DisableL1Cache option, OIDC provider DisplayName, bug fixes
 July 30th | [1.15.2](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.15.2) | | Bug fixes
 July 26th | [1.15.1](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.15.0) | | encryption strategy for the Distributed token cache, delegating handler for token acquisition
