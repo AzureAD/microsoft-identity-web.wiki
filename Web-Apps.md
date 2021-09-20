@@ -66,7 +66,7 @@ To enable users to sign in with the Microsoft identity platform:
      public void ConfigureServices(IServiceCollection services)
      {
       ...
-         services.AddAuthentication(AzureADDefaults.AuthenticationScheme)
+         services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
                  .AddMicrosoftIdentityWebApp(Configuration);
       ...
      }
