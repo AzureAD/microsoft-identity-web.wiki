@@ -1,11 +1,15 @@
-# Support for ASP.NET classic and more generally .NET 4.7.2
+# Support for ASP.NET classic, .NET 4.7.2, and .NET Standard 2.0
 
-Microsoft.Identity.Web is mostly aimed at ASP.NET Core. However, some of its classes are also available for ASP.NET. These are:
+Starting with version 1.17+, you have the option of using either Microsoft.Identity.Web, which brings specific ASP.NET Core dependencies, or one or both of the following:
+
+**Microsoft.Identity.Web.TokenCache**
 - Token cache serializers and adapters for MSAL.NET
-- Helper methods to load certificates
-- Constants. See [Contants.cs](https://github.com/AzureAD/microsoft-identity-web/blob/master/src/Microsoft.Identity.Web/Constants/Constants.cs)
 - ClaimsPrincipalExtension which add extensions methods to a ClaimsPrincipal. See [Utility classes](utility-classes)
 
+**Microsoft.Identity.Web.Certificate**
+- Helper methods to load certificates
+
+By using the **Microsoft.Identity.Web.TokenCache** or **Microsoft.Identity.Web.Certificate** NuGet packages, you have the advantage of fewer dependencies and .NET Standard 2.0 support.
 
 ## Token cache serialization for MSAL.NET
 
