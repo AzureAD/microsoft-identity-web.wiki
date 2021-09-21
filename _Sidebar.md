@@ -8,6 +8,7 @@
    - [Get a token in an event handler](get-token-in-event-handler)
 - [Using certificates](Certificates)
 - [Minimal support for .NET FW Classic](asp-net)
+   - [Package references](NuGet-package-references)
 - [Logging](Logging)
 - [Azure AD B2C limitations](b2c-limitations)
 
