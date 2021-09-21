@@ -9,7 +9,7 @@ Starting with version 1.17+, you have the option of using either Microsoft.Ident
 **Microsoft.Identity.Web.Certificate**
 - Helper methods to load certificates
 
-By using the **Microsoft.Identity.Web.TokenCache** or **Microsoft.Identity.Web.Certificate** NuGet packages, you have the advantage of fewer dependencies and .NET Standard 2.0 support.
+By using the **Microsoft.Identity.Web.TokenCache** or **Microsoft.Identity.Web.Certificate** NuGet packages, you have the advantage of fewer dependencies and .NET Standard 2.0 support. See [package dependencies](https://github.com/AzureAD/microsoft-identity-web/wiki/NuGet-package-references) for more info.
 
 ## Token cache serialization for MSAL.NET
 
