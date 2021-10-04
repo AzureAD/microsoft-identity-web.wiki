@@ -39,7 +39,7 @@ To enable users to sign in with the Microsoft identity platform:
      public void ConfigureServices(IServiceCollection services)
      {
       ...
-      services.AddAuthentication(AzureADDefaults.AuthenticationScheme)
+      services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
            .AddAzureAdBearer(options => Configuration.Bind("AzureAd", options));
       ...
      }
