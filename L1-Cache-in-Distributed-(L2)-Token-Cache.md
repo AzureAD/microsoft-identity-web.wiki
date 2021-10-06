@@ -60,3 +60,15 @@ services.Configure<MsalDistributedTokenCacheAdapterOptions>(options =>
 ## Handling L2 cache eviction
 
 See [handle L2 cache eviction](Handle-L2-cache-eviction) for details.
+
+## Data encryption
+
+When using a distributed cache and you encrypt it, you want to share the encryption keys between the instance of your app (which might run on different machines)
+
+See [Key encryption at rest in Windows and Azure using ASP.NET Core](https://docs.microsoft.com/aspnet/core/security/data-protection/implementation/key-encryption-at-rest)
+
+```CSharp
+services.AddDataProtection()
+        .PersistKeysToAzureBlobStorage(new Uri("<blobUriWithSasToken>"))
+        .ProtectKeysWithAzureKeyVault("<keyIdentifier>", "<clientId>", "<clientSecret>");
+```
