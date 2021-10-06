@@ -58,6 +58,7 @@ Date | Release | Blog post| Main features
 *(Not Started)* | *Microsoft Identity Web vFuture* | |
 *(Next/In progress)* | [See milestones](https://github.com/AzureAD/microsoft-identity-web/milestones) | |
 *Releases* | [All releases](https://github.com/AzureAD/microsoft-identity-web/releases) |   | 
+Oct 5th | [1.18.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.18.0) | | Change RequiredScope to be based on policies and bug fixes.
 Sept 20th | [1.17.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.17.0) | | Publish Microsoft.Identity.Web.TokenCache and Microsoft.Identity.Web.Certificate for ASP.NET Framework and .NET Core apps. See [package dependencies](https://github.com/AzureAD/microsoft-identity-web/wiki/NuGet-package-references) for more info.
 Sept 6th | [1.16.1](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.16.1) | | Bug fixes
 Aug 18th | [1.16.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.16.0) | | DisableL1Cache option, OIDC provider DisplayName, bug fixes
