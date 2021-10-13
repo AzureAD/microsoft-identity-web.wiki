@@ -27,6 +27,16 @@ services.Configure<MsalDistributedTokenCacheAdapterOptions>(options =>
 
 ```
 
+## Encrypt or not
+
+
+```csharp
+services.Configure<MsalDistributedTokenCacheAdapterOptions>(options =>
+{
+     options.Encrypt = false; // or true;
+}
+
+```
 ## Handling an L2 cache Failure
 
 When the L2 cache fails, Microsoft Identity Web will log an error, but proceed with the L1 cache. However, you might want to handle the error as soon as possible, so as to make sure persistence happens even if the app restarts. The error you'll see in the logs is similar to this one:
