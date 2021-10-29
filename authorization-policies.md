@@ -18,7 +18,7 @@ public class Controller : ApiController
 }
 ```
 
- 
+### Authentication policies
 
 ```csharp
   services.AddAuthorization(options =>
