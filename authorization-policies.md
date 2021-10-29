@@ -47,6 +47,8 @@ public void ConfigureServices(IServiceCollection services)
   });
 ```
 
+Instead of adding a requirement you can also use `RequireScope`
+
 ```csharp
   policy="MyPolicy";
   services.AddAuthorization(options =>
