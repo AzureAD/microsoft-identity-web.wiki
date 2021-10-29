@@ -38,6 +38,7 @@
 - [gRPC apps](grpc)
 - [Azure Functions](Azure-Functions)
 - [Long running processes in web APIs](get-token-in-event-handler)
+- [Authorization policies](authorization-policies)
 
 #### Daemon scenario
 - [Daemon scenarios](daemon-scenarios)
