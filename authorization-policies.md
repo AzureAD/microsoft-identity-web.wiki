@@ -4,9 +4,9 @@
 
 You have several ways of specifying that scopes are required to call a web API:
 - using the `RequiredScopes` on a controller, or a controller action
-- defining authentication policies at the level of your application, and enforcing them for the app, or on any `[Authorize]` attribute (using the Policy= property of that attribute)
+- defining ASP.NET Core [authorization policies](https://docs.microsoft.com/aspnet/core/security/authorization/policies) at the level of your application, and enforcing them for the app, or on any `[Authorize]` attribute (using the Policy= property of that attribute). Alternatively you can define this policy as the default policy and it would apply to all `[Authorize]` without specifying a particular policy
 
-### Required scopes attribute
+### With the RequiredScopes attribute
 
 The `RequiredScopes` have two exclusive parameters:
 - scopes (passed directly in the constructor of the attribute
@@ -14,6 +14,7 @@ The `RequiredScopes` have two exclusive parameters:
 
 This code snippet expresses that the controller requires
 ```csharp
+[Authorize]
 [RequiredScopes("access_as_user")]
 public class MyController : ApiController
 {
@@ -21,13 +22,14 @@ public class MyController : ApiController
 ```
 
 ```csharp
+[Authorize]
 [RequiredScope(RequiredScopesConfigurationKey="AzureAd:Scopes")]
 public class MyController : ApiController
 {
 }
 ```
 
-### Authentication policies
+### With authorization policies
 
 ```csharp
 public void ConfigureServices(IServiceCollection services)
@@ -63,13 +65,13 @@ public class MyController : ApiController
 }
 ```
 
-If you choose to have the policy as a default policy, you don't need to specify the policy in the Authorize attribute.
+If you choose to set the policy as a default policy, you don't need to specify the policy in the Authorize attribute.
 
 ```charp
-  policy="MyPolicy";
+  policyName="MyPolicy";
   services.AddAuthorization(options =>
   {
-   options.AddPolicy(policy, policyBuilder => {
+   options.AddPolicy(policyName, policyBuilder => {
      policyBuilder.RequireScope(scopes?.Split(' '));
     });
    builder.DefaultPolicy = builder.GetPolicy(policyName);
