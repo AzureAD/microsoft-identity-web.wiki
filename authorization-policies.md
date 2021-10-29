@@ -68,7 +68,7 @@ public class MyController : ApiController
 
 If you choose to set the policy as a default policy, you don't need to specify the policy in the Authorize attribute.
 
-```charp
+```csharp
   policyName="MyPolicy";
   services.AddAuthorization(options =>
   {
