@@ -1,32 +1,4 @@
-## Filtering tenants
 
-The recommendation is to use the ASP.NET Core [authorization policies](https://docs.microsoft.com/aspnet/core/security/authorization/policies). The following code snippet shows how to ensure that all the request are filtered for users belonging to particular tenants.
-
-```csharp
-public void ConfigureServices(IServiceCollection services)
-{
-  services.AddAuthentication(...)
-  /// ...
-
- // To add authorization
- services.AddAuthorization(builder =>
- {
-  string policyName = "user belongs to specific tenant";
-  string[] allowedTenants = 
-  {
-   "14c2f153-90a7-4689-9db7-9543bf084dad",
-   "af8cc1a0-d2aa-4ca7-b829-00d361edb652",
-   "979f4440-75dc-4664-b2e1-2cafa0ac67d1",
-  };
-
-  builder.AddPolicy(policyName, b => {
-    b.RequireClaim("http://schemas.microsoft.com/identity/claims/tenantid",
-                   allowedTenants);
-                });
-  builder.DefaultPolicy = builder.GetPolicy(policyName);
- });
-}
-```
 
 ## Validating scopes
 
@@ -107,5 +79,35 @@ If you choose to have the policy as a default policy, you don't need to specify 
 [Authorize]
 public class MyController : ApiController
 {
+}
+```
+
+## Filtering tenants
+
+The recommendation is to use the ASP.NET Core [authorization policies](https://docs.microsoft.com/aspnet/core/security/authorization/policies). The following code snippet shows how to ensure that all the request are filtered for users belonging to particular tenants.
+
+```csharp
+public void ConfigureServices(IServiceCollection services)
+{
+  services.AddAuthentication(...)
+  /// ...
+
+ // To add authorization
+ services.AddAuthorization(builder =>
+ {
+  string policyName = "user belongs to specific tenant";
+  string[] allowedTenants = 
+  {
+   "14c2f153-90a7-4689-9db7-9543bf084dad",
+   "af8cc1a0-d2aa-4ca7-b829-00d361edb652",
+   "979f4440-75dc-4664-b2e1-2cafa0ac67d1",
+  };
+
+  builder.AddPolicy(policyName, b => {
+    b.RequireClaim("http://schemas.microsoft.com/identity/claims/tenantid",
+                   allowedTenants);
+                });
+  builder.DefaultPolicy = builder.GetPolicy(policyName);
+ });
 }
 ```
