@@ -13,6 +13,7 @@ The `RequiredScopes` have two exclusive parameters:
 - configuration entry pointing to scopes. You use the `RequiredScopesConfigurationKey` property.
 
 This code snippet expresses that the controller requires
+
 ```csharp
 [Authorize]
 [RequiredScopes("access_as_user")]
