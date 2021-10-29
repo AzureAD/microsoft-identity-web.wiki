@@ -1,7 +1,6 @@
 ## Filtering tenants
 
-The recommendation is to use the ASP.NET Core [authorization policies](https://docs.microsoft.com/aspnet/core/security/authorization/policies). The following shows how to ensure that all
-the request are filtered for users belonging to particular tenants.
+The recommendation is to use the ASP.NET Core [authorization policies](https://docs.microsoft.com/aspnet/core/security/authorization/policies). The following code snippet shows how to ensure that all the request are filtered for users belonging to particular tenants.
 
 ```csharp
 public void ConfigureServices(IServiceCollection services)
