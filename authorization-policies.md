@@ -21,6 +21,7 @@ public class Controller : ApiController
 ### Authentication policies
 
 ```csharp
+  policy="MyPolicy";
   services.AddAuthorization(options =>
   {
    options.AddPolicy(policy, policyBuilder => {
@@ -30,10 +31,20 @@ public class Controller : ApiController
 ```
 
 ```csharp
+  policy="MyPolicy";
   services.AddAuthorization(options =>
   {
    options.AddPolicy(policy, policyBuilder => {
      policyBuilder.RequireScope(scopes?.Split(' '));
     });
   });
+```
+
+and then on the controller or controller action:
+
+```csharp
+[Authorize(Policy="MyPolicy")}
+public class Controller : ApiController
+{
+}
 ```
