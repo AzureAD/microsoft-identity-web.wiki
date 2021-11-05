@@ -51,6 +51,8 @@ The principle is the same as in ASP.NET Core.
      app.UseInMemoryTokenCaches();
 ```
 
+#### In memory token cache with 
+
 #### Distributed in memory token cache
 
 ```CSharp 
