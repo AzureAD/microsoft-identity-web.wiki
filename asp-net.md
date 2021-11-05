@@ -51,7 +51,21 @@ The principle is the same as in ASP.NET Core.
      app.UseInMemoryTokenCaches();
 ```
 
-#### In memory token cache with 
+#### In memory token cache with MemoryCacheOptions
+
+Available in Microsoft.Identity.Web 1.20, to handle eviction and size options.
+
+```CSharp
+    // In memory token caches (App and User caches)
+    app.AddInMemoryTokenCache(services =>
+    {
+        // Configure the memory cache options
+        services.Configure<MemoryCacheOptions>(options =>
+        {
+             options.SizeLimit = 5000000; // in bytes (5 Mb)
+         });
+     });
+```
 
 #### Distributed in memory token cache
 
