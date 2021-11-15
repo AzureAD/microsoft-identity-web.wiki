@@ -516,3 +516,7 @@ For more details on the end to end scenario, see:
 In web APIs, Microsoft.Identity.Web leverages the following OAuth 2.0 protocols:
 - [OAuth 2.0 On-Behalf-Of flow](https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-oauth2-on-behalf-of-flow) and [Token refresh](https://docs.microsoft.com/azure/active-directory/develop/v2-oauth2-auth-code-flow#refresh-the-access-token) for GetTokenForUser.
 - [OAuth 2.0 client credentials flow](https://docs.microsoft.com/azure/active-directory/develop/v2-oauth2-client-creds-grant-flow) for GetTokenForApp.
+
+## See also
+
+- [Secure a backend web API for multitenant applications](https://docs.microsoft.com/azure/architecture/multitenant-identity/web-api)
