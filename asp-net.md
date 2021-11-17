@@ -48,7 +48,7 @@ The principle is the same as in ASP.NET Core.
 
 ```CSharp 
      // Add an in-memory token cache
-     app.UseInMemoryTokenCaches();
+     app.AddInMemoryTokenCache();
 ```
 
 #### In memory token cache with MemoryCacheOptions
