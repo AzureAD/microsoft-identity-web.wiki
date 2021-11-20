@@ -4,8 +4,8 @@
 
 Sometimes your web API will do long running processes on behalf of the user (think of OneDrive which creates albums for you). To achieve that, the idea is :
 1. Initiate the long running process by setting the `LongRunningWebApiSessionKey` property of `TokenAcquisitionOptions` while acquire a token with the user methods of `ITokenAcquisition` or `IDownstreamWebApi`. You can set it to:
-  - TokenAcquisitionOptions.LongRunningWebApiSessionKeyAuto ("AllocateForMe") if you if you want Microsoft.Identity.Web to allocate a session key for you.
-  - Your own string that you can associate with the user, or the request, or something else (like an identifier for Microsoft Graph web hooks)
+  - TokenAcquisitionOptions.LongRunningWebApiSessionKeyAuto ("AllocateForMe") if you want Microsoft.Identity.Web to allocate a session key for you.
+  - Your own string that you can associate with the user, or the request, or something else (like an identifier for Microsoft Graph web hooks).
 
 2. When the call is done, and you have your token, if you had set `LongRunningWebApiSessionKey` to `TokenAcquisitionOptions.LongRunningWebApiSessionKeyAuto`, retrieve back the key provided by Microsoft.Identity.Web (really MSAL.NET), and store it for later.
  
@@ -38,7 +38,7 @@ namespace TodoListService.Controllers
     public class TodoListController : Controller
     {
         private readonly ITokenAcquisition _tokenAcquisition; // do not remove
-        // The Web API will only accept tokens 1) for users, and 2) having the access_as_user scope for this API
+        // The web API will only accept tokens 1) for users, and 2) having the access_as_user scope for this API
         // In-memory TodoList
         private static readonly Dictionary<int, Todo> TodoStore = new Dictionary<int, Todo>();
   
@@ -112,7 +112,7 @@ The content of `RegisterPeriodicCallbackForLongProcessing` is the following. It 
 ```
 
 
-Here is the second controller: `Controllers/CallbackController.cs`, which uses the long running process key. in ITokenAcquisition, IDownstreamWebApi or the graph service client to get a token even long after the initial token was acquired.
+Here is the second controller: `Controllers/CallbackController.cs`, which uses the long running process key. in `ITokenAcquisition`, `IDownstreamWebApi` or the Graph service client to get a token even long after the initial token was acquired.
 
 ```CSharp
 using System;
