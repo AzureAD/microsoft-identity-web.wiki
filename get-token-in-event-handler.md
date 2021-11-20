@@ -1,10 +1,18 @@
 ## How to get an OBO token in an event handler or a long running process
 
-Sometimes your web API will do long running processes on behalf of the user (think of OneDrive which creates albums for you). To achieve that, the idea is :
-- Before you start your long running process, store the access token that was used to call your web API in some kind of cache, so that you are able to retrieve it with a key.
-- Use this token to call the web API itself (in the example below a different controller after the callback
+### Principle
 
-For instance, you could use a concept of LongRunningProcessContext:
+Sometimes your web API will do long running processes on behalf of the user (think of OneDrive which creates albums for you). To achieve that, the idea is :
+1. Initiate the long running process by setting the `LongRunningWebApiSessionKey` property of `TokenAcquisitionOptions` while acquire a token with the user methods of `ITokenAcquisition` or `IDownstreamWebApi`. You can set it to:
+  - TokenAcquisitionOptions.LongRunningWebApiSessionKeyAuto ("AllocateForMe") if you if you want Microsoft.Identity.Web to allocate a session key for you.
+  - Your own string that you can associate with the user, or the request, or something else (like an identifier for Microsoft Graph web hooks)
+
+2. When the call is done, and you have your token, if you had set `LongRunningWebApiSessionKey` to `TokenAcquisitionOptions.LongRunningWebApiSessionKeyAuto`, retrieve back the key provided by Microsoft.Identity.Web (really MSAL.NET), and store it for later.
+ 
+3. Later (for instance when you are called back from a timer, of a web hook or ...), use the long running process key like in 1. to acquire a token. Token acquisitions achieved with a non-null long running process key will have a refresh token, that enables the web API to call downstream APIs even after the token used to call the web API has expired.
+
+
+### Example
 
 ```CSharp
 using System;
