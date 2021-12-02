@@ -116,3 +116,7 @@ public void ConfigureServices(IServiceCollection services)
  });
 }
 ```
+
+## Other forms of authorization
+
+See [Claims-based authorization in ASP.NET Core](https://docs.microsoft.com/aspnet/core/security/authorization/claims), [Policy-based authorization in ASP.NET Core](https://docs.microsoft.com/aspnet/core/security/authorization/policies)
