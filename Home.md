@@ -58,6 +58,7 @@ Date | Release | Blog post| Main features
 *(Not Started)* | *Microsoft Identity Web vFuture* | |
 *(Next/In progress)* | [See milestones](https://github.com/AzureAD/microsoft-identity-web/milestones) | |
 *Releases* | [All releases](https://github.com/AzureAD/microsoft-identity-web/releases) |   | 
+Dec 3rd | [1.21.1](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.21.1) | | Dependent packages updates. 
 Nov 19th | [1.21.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.21.0) | | Bug fixes and support long running process for OBO. 
 Nov 4th | [1.20.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.20.0) | | Update to Microsoft.IdentityModel.Validators 6.14.1, provide `MemoryCacheOptions` for `InMemoryCache` on .NET Framework. 
 Nov 1st | [1.19.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.19.0) | | Release with AadIssuerValidator package from Microsoft.IdentityModel and support for authentication handlers outside JwtBearer. 
