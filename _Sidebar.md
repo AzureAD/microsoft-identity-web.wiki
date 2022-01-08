@@ -22,10 +22,10 @@
 - [Web apps](web-apps)
 - [Web app samples](web-app-samples)
 - [Web app template](web-app-template)
+- [Call an API from a web app](adding-call-api-to-web-app)
 - [Managing incremental consent and conditional access](Managing-incremental-consent-and-conditional-access)
 - [Web app troubleshooting](web-app-troubleshooting)
 - [Deploy to App Services Linux containers or with proxies](Deploying-Web-apps-to-App-services-as-Linux-containers)
-- [Call an API from a web app](adding-call-api-to-web-app)
 - [SameSite cookies](SameSite-Cookies)
 
 #### Web APIs 
