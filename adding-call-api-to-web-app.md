@@ -7,9 +7,16 @@ Your startup.cs has the following content:
 ```CSharp
 public void ConfigureServices(IServiceCollection services)
 {
+// For a web app
+ services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+   .AddMicrosoftIdentityWebApp(Configuration, "AzureAd");
+ /// More
+
+// For a web API
  services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
    .AddMicrosoftIdentityWebApi(Configuration, "AzureAd");
- /// 
+ /// More
+
 }
 ```
 
@@ -22,8 +29,6 @@ The appsettings.json is like the following:
         "Domain": "msidentitysamplestesting.onmicrosoft.com",
         "TenantId": "7f58f645-c190-4ce5-9de4-e2b7acd2a6ab",
         "ClientId": "86699d80-dd21-476a-bcd1-7c1a3d471f75",
-        "CallbackPath": "/signin-oidc",
-        "SignedOutCallbackPath ": "/signout-callback-oidc",
 
         // To call an API
         // "ClientSecret": "[Copy the client secret added to the app from the Azure portal]",
