@@ -25,13 +25,14 @@
 - [Managing incremental consent and conditional access](Managing-incremental-consent-and-conditional-access)
 - [Web app troubleshooting](web-app-troubleshooting)
 - [Deploy to App Services Linux containers or with proxies](Deploying-Web-apps-to-App-services-as-Linux-containers)
-- [Adding support to call an API to a web app](adding-call-api-to-web-app)
+- [Call an API from a web app](adding-call-api-to-web-app)
 - [SameSite cookies](SameSite-Cookies)
 
 #### Web APIs 
 - [Web APIs](web-apis)
 - [Web API samples](web-api-samples)
 - [Web API template](web-api-template)
+- [Call an API from a web API](adding-call-api-to-web-app)
 - [Token Decryption](Token-Decryption)
 - [Web API troubleshooting](web-api-troubleshooting)
 - [web API protected by ACLs instead of app roles](1.2.0#support-for-web-api-protected-by-acls-and-called-by-daemon-apps)
