@@ -7,7 +7,7 @@ To call a web API from your web app that signs-in users or your protected web AP
 
 When you use Microsoft.Identity.Web, you have three usage options for calling an API:
 
-- Option 1: Call Microsoft Graph with the Microsoft Graph SDK
+- Option 1: Call Microsoft Graph with the Microsoft Graph SDK's `GraphServiceClient`
 - Option 2: Call a downstream web API with the helper class `IDownstreamWebApi`
 - Option 4: Call an Azure SDK using the Azure with `TokenAcquisitionTokenCredential`
 - Option 3: Call a downstream web API without the helper class, acquiring a token yourself with `ITokenAcquisition`
