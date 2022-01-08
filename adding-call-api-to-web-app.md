@@ -30,7 +30,7 @@ When using IDownstreamWebApi, you can override the Http headers by using the
 string response = await _downstreamWebApi.GetForUser<string>("DownstreamAPI",
    options => {
       options.RelativePath = "me";
-      options.CustomizeHttpRequestMessage = async message =>
+      options.CustomizeHttpRequestMessage = message =>
       {
        var headers = message.Headers;
        // Do what you want to change the HttpHeaders.
