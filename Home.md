@@ -58,7 +58,8 @@ Date | Release | Blog post| Main features
 *(Not Started)* | *Microsoft Identity Web vFuture* | |
 *(Next/In progress)* | [See milestones](https://github.com/AzureAD/microsoft-identity-web/milestones) | |
 *Releases* | [All releases](https://github.com/AzureAD/microsoft-identity-web/releases) |   | 
-Jan 7th | [1.22.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.21.1) | | Ability to set request headers in IDownstreamWebApi, proof of concept for MSI, cache improvements.
+Jan 7th | [1.22.1](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.22.1) | | Update to MSAL.NET 4.40.
+Jan 7th | [1.22.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.22.0) | | Ability to set request headers in IDownstreamWebApi, proof of concept for MSI, cache improvements.
 Dec 3rd | [1.21.1](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.21.1) | | Dependent packages updates. 
 Nov 19th | [1.21.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.21.0) | | Bug fixes and support long running process for OBO. 
 Nov 4th | [1.20.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.20.0) | | Update to Microsoft.IdentityModel.Validators 6.14.1, provide `MemoryCacheOptions` for `InMemoryCache` on .NET Framework. 
