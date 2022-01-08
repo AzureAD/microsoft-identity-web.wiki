@@ -16,7 +16,7 @@ See [A web app/API that calls web APIs: Code configuration](https://docs.microso
 
 See [A web app/API that calls web APIs: Call a web API](https://docs.microsoft.com/en-us/azure/active-directory/develop/scenario-web-app-call-api-call-api?tabs=aspnetcore) for the changes to make in the controller.
 
-# Advanced scenearios
+# Advanced scenarios
 
 ## Requesting other scopes, tenant, authentication scheme when calling Microsoft Graph
 
