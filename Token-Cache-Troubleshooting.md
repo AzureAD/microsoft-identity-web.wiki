@@ -76,7 +76,9 @@ To fix this either:
 - ensure session affinity is defined in your system, i.e. the same user hits the same server
 - if not possible, it's better to disable the L1 cache. Note that L2 caches are slower, for example an L1 access is under 10ms while an L2 cache access is over 30ms. 
 
+```csharp
 services.Configure<MsalDistributedTokenCacheAdapterOptions>(options =>
 {
      options.DisableL1Cache = true;
 }
+```
