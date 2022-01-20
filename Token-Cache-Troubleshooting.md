@@ -57,4 +57,26 @@ protector.Unprotect(message); // on machine 2
 
 ## My memory cache (L1) grows too much and crashes my server
 
+App tokens are about 2KB in size. There will be a token for each tenant you need to access and for each resource you need to access. App tokens are automatically evicted.
+User tokens are about 7KB in size. There will be a token for each: (user, tenant, resource). User tokens are not automatically evicted.
+
+It is recommended to set eviction policies on both L1 and L2 caches.
+
+See https://github.com/AzureAD/microsoft-identity-web/wiki/L1-Cache-in-Distributed-(L2)-Token-Cache#control-the-inmemory-l1-cache
+
 ## My users get prompted for MFA often even after they completed MFA
+
+This can occur if your distributed system does not have session affinity. If you have 2 servers, the following can happen: 
+
+1. Request goes to server 1. MFA is needed. User is prompted. User completes MFA. New tokens with MFA claims are stored in L1 and in L2 cache.
+2. Request for the same user now goes to server 2. Server 2 reads its own L1 cache, where it finds a token without MFA claims. This leads to user being prompted for MFA again.
+
+To fix this either:
+
+- ensure session affinity is defined in your system, i.e. the same user hits the same server
+- if not possible, it's better to disable the L1 cache. Note that L2 caches are slower, for example an L1 access is under 10ms while an L2 cache access is over 30ms. 
+
+services.Configure<MsalDistributedTokenCacheAdapterOptions>(options =>
+{
+     options.DisableL1Cache = true;
+}
