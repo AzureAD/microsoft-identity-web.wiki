@@ -1,4 +1,4 @@
-## I configured an distributed (L2) cache but nothings gets written to it
+## I configured a distributed (L2) cache but nothings gets written to it
 
 This is most likely a configuration issue. When the L2 cache fails, Microsoft Identity Web will log an error, but proceed with the L1 cache. However, you might want to handle the error as soon as possible, so as to make sure persistence happens even if the app restarts. The error you'll see in the logs is similar to this one:
 
