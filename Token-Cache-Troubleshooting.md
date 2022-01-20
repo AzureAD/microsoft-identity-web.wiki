@@ -34,6 +34,13 @@ services.Configure<MsalDistributedTokenCacheAdapterOptions>(options =>
 This is most likely a configuration problem related to encryption. Be aware that distributed systems do not share encryption keys by default! See 
 [Key encryption at rest in Windows and Azure using ASP.NET Core](https://docs.microsoft.com/aspnet/core/security/data-protection/implementation/key-encryption-at-rest)
 
+```csharp
+// example key sharing 
+services.AddDataProtection()
+        .PersistKeysToAzureBlobStorage(new Uri("<blobUriWithSasToken>"))
+        .ProtectKeysWithAzureKeyVault("<keyIdentifier>", "<clientId>", "<clientSecret>");
+```
+
 To investigate encryption issues on a distributed system, try the following:
 
 ```csharp
