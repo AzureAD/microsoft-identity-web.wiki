@@ -58,6 +58,7 @@ Date | Release | Blog post| Main features
 *(Not Started)* | *Microsoft Identity Web vFuture* | |
 *(Next/In progress)* | [See milestones](https://github.com/AzureAD/microsoft-identity-web/milestones) | |
 *Releases* | [All releases](https://github.com/AzureAD/microsoft-identity-web/releases) |   | 
+Jan 30th | [1.22.2](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.22.2) | | Bug fixes.
 Jan 7th | [1.22.1](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.22.1) | | Update to MSAL.NET 4.40.
 Jan 7th | [1.22.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.22.0) | | Ability to set request headers in IDownstreamWebApi, proof of concept for MSI, cache improvements.
 Dec 3rd | [1.21.1](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.21.1) | | Dependent packages updates. 
