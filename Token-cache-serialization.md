@@ -36,7 +36,7 @@ Examples of possible distributed caches:
 // and then choose your implementation
 
 // For instance the distributed in memory cache (not cleared when you stop the app)
-services.AddDistributedMemoryCache()
+services.AddDistributedMemoryCache() // NOT RECOMMENDED FOR PRODUCTION! 
 
 // Or a Redis cache
 services.AddStackExchangeRedisCache(options =>
