@@ -28,6 +28,7 @@
 - [Web app troubleshooting](web-app-troubleshooting)
 - [Deploy to App Services Linux containers or with proxies](Deploying-Web-apps-to-App-services-as-Linux-containers)
 - [SameSite cookies](SameSite-Cookies)
+- [Hybrid SPA](Hybrid-SPA)
 
 #### Web APIs 
 - [Web APIs](web-apis)
