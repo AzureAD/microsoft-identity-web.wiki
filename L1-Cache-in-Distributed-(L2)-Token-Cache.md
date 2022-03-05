@@ -1,7 +1,7 @@
 # More performant L1/L2 token cache in Microsoft Identity Web > 1.8.0
 
 ## What?
-Starting with Microsoft Identity Web 1.8.0, when connecting to a [Distributed cache](token-cache-serialization#distributed-token-cache) (L2=Level 2) cache, such as Redis, SQL or Cosmos db, Microsoft Identity Web will enable an InMemory (L1=Level 1) cache. This enables a more reliable and much more performant cache lookup, as the L2 cache, being distributed, is slower. Moreover, the L2 cache can fail, for example, due to a connectivity issue. The L1 cache will enable your customers to continue to sign-in and call protected web APIs.
+Starting with Microsoft Identity Web 1.8.0, when connecting to a [Distributed cache](token-cache-serialization#distributed-token-cache) (L2=Level 2) cache, such as Redis, SQL or Cosmos DB, Microsoft Identity Web will enable an InMemory (L1=Level 1) cache. This enables a more reliable and much more performant cache lookup, as the L2 cache, being distributed, is slower. Moreover, the L2 cache can fail, for example, due to a connectivity issue. The L1 cache will enable your customers to continue to sign-in and call protected web APIs.
 
 ## Why?
 
@@ -40,12 +40,22 @@ services.Configure<MsalDistributedTokenCacheAdapterOptions>(options =>
 
 ### Distributed systems
 
-When using a distributed cache and you encrypt it, you want to share the encryption keys between the instance of your app (which might run on different machines)
+When using a distributed cache and you encrypt it, you want to share the encryption keys between the instance of your app (which might run on different machines). See [Key encryption at rest in Windows and Azure using ASP.NET Core](https://docs.microsoft.com/aspnet/core/security/data-protection/implementation/key-encryption-at-rest) for details and [Token Cache Troubleshooting](https://github.com/AzureAD/microsoft-identity-web/wiki/Token-Cache-Troubleshooting) for troubleshooting information.
 
-See [Key encryption at rest in Windows and Azure using ASP.NET Core](https://docs.microsoft.com/aspnet/core/security/data-protection/implementation/key-encryption-at-rest)
-
-```CSharp
+```csharp
+// key sharing using Azure
 services.AddDataProtection()
         .PersistKeysToAzureBlobStorage(new Uri("<blobUriWithSasToken>"))
         .ProtectKeysWithAzureKeyVault("<keyIdentifier>", "<clientId>", "<clientSecret>");
+```
+
+```csharp
+// key sharing and protection using certificates
+builder.Services.AddDataProtection()
+    .PersistKeysToFileSystem(new DirectoryInfo(@"\\server\share\directory\"))
+    .ProtectKeysWithCertificate(
+        new X509Certificate2("certificate.pfx", builder.Configuration["CertificatePassword"]))
+    .UnprotectKeysWithAnyCertificate(
+        new X509Certificate2("certificate_1.pfx", builder.Configuration["CertificatePassword_1"]),
+        new X509Certificate2("certificate_2.pfx", builder.Configuration["CertificatePassword_2"]));
 ```
