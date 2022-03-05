@@ -31,14 +31,36 @@ services.Configure<MsalDistributedTokenCacheAdapterOptions>(options =>
 
 ## I'm using encryption and I'm getting deserialization errors 
 
-This is most likely a configuration problem related to encryption. Be aware that distributed systems do not share encryption keys by default! See 
-[Key encryption at rest in Windows and Azure using ASP.NET Core](https://docs.microsoft.com/aspnet/core/security/data-protection/implementation/key-encryption-at-rest)
+Deserialization errors could be:
+```text
+ErrorCode: json_parse_failed
+Microsoft.Identity.Client.MsalClientException: MSAL V3 Deserialization failed to parse the cache contents. Is this possibly an earlier format needed for DeserializeMsalV2? (See https://aka.ms/msal-net-3x-cache-breaking-change).
+```
+```text
+ErrorCode: json_parse_failed
+Microsoft.Identity.Client.MsalClientException: IDW10802: Exception occurred while deserializing token cache. See https://aka.ms/msal-net-token-cache-serialization general guidance and https://aka.ms/ms-id-web/token-cache-troubleshooting for token cache troubleshooting information.
+```
+
+This is most likely a configuration problem related to encryption. **Be aware that distributed systems do not share encryption keys by default!** See 
+[Key encryption at rest in Windows and Azure using ASP.NET Core](https://docs.microsoft.com/aspnet/core/security/data-protection/implementation/key-encryption-at-rest).
 
 ```csharp
-// example key sharing 
+// Example key sharing using Azure
 services.AddDataProtection()
         .PersistKeysToAzureBlobStorage(new Uri("<blobUriWithSasToken>"))
         .ProtectKeysWithAzureKeyVault("<keyIdentifier>", "<clientId>", "<clientSecret>");
+```
+
+To help with certificate rotation, pass new and old certificate to [UnprotectKeysWithAnyCertificate](https://docs.microsoft.com/en-us/aspnet/core/security/data-protection/configuration/overview?view=aspnetcore-6.0#unprotectkeyswithanycertificate). Otherwise, if unprotecting with new certificate the data protected with the old certificate will not work and result in deserialization errors.
+```csharp
+// Example key sharing and protection using certificates
+builder.Services.AddDataProtection()
+    .PersistKeysToFileSystem(new DirectoryInfo(@"\\server\share\directory\"))
+    .ProtectKeysWithCertificate(
+        new X509Certificate2("certificate.pfx", builder.Configuration["CertificatePassword"]))
+    .UnprotectKeysWithAnyCertificate(
+        new X509Certificate2("certificate_1.pfx", builder.Configuration["CertificatePassword_1"]),
+        new X509Certificate2("certificate_2.pfx", builder.Configuration["CertificatePassword_2"]));
 ```
 
 To investigate encryption issues on a distributed system, try the following:
