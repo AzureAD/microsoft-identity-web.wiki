@@ -8,6 +8,8 @@ You have several ways of specifying that scopes are required to call a web API:
 
 ### With the RequiredScopes attribute
 
+You can use the `RequiredScopes` attribute when you have used Microsoft.Identity.Web `AddMicrosoftIdentityWebApi` as it registers the scope handler.
+
 The `RequiredScopes` have two exclusive parameters:
 - scopes (passed directly in the constructor of the attribute
 - configuration entry pointing to scopes. You use the `RequiredScopesConfigurationKey` property.
