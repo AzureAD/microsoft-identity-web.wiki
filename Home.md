@@ -60,6 +60,7 @@ Date | Release | Blog post| Main features
 *Releases* | [All releases](https://github.com/AzureAD/microsoft-identity-web/releases) |   | 
 April 26th | [1.24.1](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.24.1) | | Bug fixes.
 April 23rd| [1.24.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.24.0) | | Certless auth support.
+March 23rd| [1.23.1](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.23.1) | | Bug fixes.
 Feb 14th | [1.23.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.23.0) | | Hybrid spa support and update to MSAL.NET 4.41.
 Jan 30th | [1.22.2](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.22.2) | | Bug fixes.
 Jan 7th | [1.22.1](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.22.1) | | Update to MSAL.NET 4.40.
