@@ -238,16 +238,17 @@ A web API that accepts daemon applications needs to:
 
 ```CSharp
 [Authorize]
+[RequiredScopesOrAppPermission(AppPermission= new []{"access_as_app"})]
 public class HomeController : Controller
 {
   public async Task<IActionResult> Action()
   {
-   HttpContext.ValidateAppRole("acceptedRole1")
+   // Or HttpContext.ValidateAppRole("acceptedRole1")
    // Do the work
   }
 ```
 
-Alternatively, it can use the `[Authorize("role")]` attributes on the controller or an action (or a razor page).
+Alternatively, it can use the `[Authorize("role")]` attributes on the controller or an action (or a razor page)
 
 ```CSharp
 [Authorize("role")]
@@ -268,6 +269,11 @@ But for this, you'll need to map the Role claim to "roles" in the startup.cs
 This is not the best solution if you also need to do authorization based on groups.
 
 For details see the web app incremental tutorial on [authorization by roles and groups](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2/tree/master/5-WebApp-AuthZ).
+
+
+##### Checking for scopes or app permissions
+
+The `RequiredScopeOrAppPermission` attribute, introduced in Microsoft.Identity.Web 1.25.0 enables you to test for scopes or application permissions using both parameters of the constructor (scopes and app permissions), or their settings equivalent. If you want to test and "and" condition, you can do it by having two of these attributes.
 
 ##### To support ACL-based authorization
 
