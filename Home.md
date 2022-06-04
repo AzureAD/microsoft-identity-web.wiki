@@ -58,6 +58,7 @@ Date | Release | Blog post| Main features
 *(Not Started)* | *Microsoft Identity Web vFuture* | |
 *(Next/In progress)* | [See milestones](https://github.com/AzureAD/microsoft-identity-web/milestones) | |
 *Releases* | [All releases](https://github.com/AzureAD/microsoft-identity-web/releases) |   | 
+June 3rd | [1.25.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.25.0) | | RequiredScopeOrAppPermissionAttribute support, bug fixes.
 April 26th | [1.24.1](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.24.1) | | Bug fixes.
 April 23rd| [1.24.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.24.0) | | Certless auth support.
 March 23rd| [1.23.1](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.23.1) | | Bug fixes.
