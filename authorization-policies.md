@@ -18,7 +18,7 @@ This code snippet expresses that the controller requires
 
 ```csharp
 [Authorize]
-[RequiredScopes("access_as_user")]
+[RequiredScope("access_as_user")]
 public class MyController : ApiController
 {
 }
@@ -88,6 +88,11 @@ public class MyController : ApiController
 {
 }
 ```
+
+## Validating scopes or app permissions
+
+This is the same as for the validation of scopes, but use `RequiredScopeOrAppPermission` attribute, and the ScopeOrAppPermission requirement or policy.
+
 
 ## Filtering tenants
 
