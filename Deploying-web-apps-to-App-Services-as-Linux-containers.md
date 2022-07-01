@@ -71,3 +71,7 @@ For troubleshooting Azure front door, see also https://github.com/AzureAD/micros
 
 For troubleshooting with Azure AD Application Gateway, see https://github.com/AzureAD/microsoft-identity-web/issues/1199
 
+### If you are running in Azure ARC
+Try setting the environment variable `ASPNETCORE_FORWARDEDHEADERS_ENABLED=true` on your service. This is something done by default in the Asp.Net Core container image, but it might not be happening in the ARC containers.
+More background:
+[Forward the scheme for Linux and non-IIS reverse proxies](https://docs.microsoft.com/en-us/aspnet/core/host-and-deploy/proxy-load-balancer?view=aspnetcore-6.0#forward-the-scheme-for-linux-and-non-iis-reverse-proxies). See also https://github.com/AzureAD/microsoft-identity-web/issues/1792
