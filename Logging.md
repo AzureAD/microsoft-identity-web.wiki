@@ -20,7 +20,7 @@ To enable the MSAL .NET logs, just explicitly enable the Microsoft Identity Web 
         "LogLevel": {
             "Default": "Information",
             "Microsoft": "Warning",
-            "Microsoft.Identity.Web":  "Information"
+            "Microsoft.Identity":  "Information"
         }
 ...
 ```
