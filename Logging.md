@@ -9,8 +9,14 @@ See the web API troubleshooting [page](https://github.com/AzureAD/microsoft-iden
 
 To enable the MSAL .NET logs, just explicitly enable the Microsoft Identity Web logs, for example, in `appsettings.json`:
 
-```csharp
+```Json
+"AzureAd":
+{
+  // Change to true to see PII, but beware privacy compliance, GDPR etc ..
+  "EnablePiiLogging": false,
+},
 "Logging": {
+
         "LogLevel": {
             "Default": "Information",
             "Microsoft": "Warning",
