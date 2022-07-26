@@ -1,13 +1,13 @@
 # Logging
 
-Microsoft Identity Web integrates with the logging available in ASP .NET Core. Starting in Microsoft Identity Web v1.4.1, the MSAL .NET logs are also enabled to assist with troubleshooting and understanding any issues that may occur during token acquisition.
+Microsoft Identity Web integrates with the logging available in ASP .NET Core. Starting in Microsoft Identity Web v1.4.1, the MSAL .NET logs are also enabled to assist with troubleshooting and understanding any issues that may occur during token acquisition. The Microsoft.IdentityModel logs are useful to troubleshoot token validation issues.
 
 ## How do I subscribe to the middleware events?
 See the web API troubleshooting [page](https://github.com/AzureAD/microsoft-identity-web/wiki/Web-API-Troubleshooting).
 
 ## How do I enable the MSAL .NET logs?
 
-To enable the MSAL .NET logs, just explicitly enable the Microsoft Identity Web logs, for example, in `appsettings.json`:
+To enable the MSAL .NET logs, just explicitly enable the Microsoft Identity logs, for example, in `appsettings.json`:
 
 ```Json
 "AzureAd":
@@ -25,7 +25,7 @@ To enable the MSAL .NET logs, just explicitly enable the Microsoft Identity Web 
 ...
 ```
 
-Adding this line `"Microsoft.Identity.Web":  "Information"` will enable the MSAL .NET logs at the "information" level.
+Adding this line `"Microsoft.Identity":  "Information"` will enable the Microsoft.Identity.Web, MSAL.NET, and IdentityModel logs at the "information" level.
 
 MSAL .NET provides four [log settings](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/logging#logging-in-msalnet---detailed):
 - Info - **recommended setting** for generating key parts of the authentication flow in MSAL .NET. For debugging and development. Use with caution in production due to high volume.
