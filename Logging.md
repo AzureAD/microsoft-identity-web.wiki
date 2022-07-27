@@ -5,18 +5,17 @@ Microsoft Identity Web integrates with the logging available in ASP .NET Core. S
 ## How do I subscribe to the middleware events?
 See the web API troubleshooting [page](https://github.com/AzureAD/microsoft-identity-web/wiki/Web-API-Troubleshooting).
 
-## How do I enable the MSAL .NET logs?
-
-To enable the MSAL .NET logs, just explicitly enable the Microsoft Identity logs, for example, in `appsettings.json`:
-
+## How do I enable the Microsoft.Identity.Web logs?
+To enable logging in Microsoft.Identity.Web, add this line to the `Logging` section of _appsettings.json_:
+`"Microsoft.Identity":  "Information"`
+Example _appsettings.json_ snippet showing line location:
 ```Json
 "AzureAd":
 {
-  // Change to true to see PII, but beware privacy compliance, GDPR etc ..
+  // Change to true to see PII, but beware privacy compliance, GDPR, etc.
   "EnablePiiLogging": false,
 },
 "Logging": {
-
         "LogLevel": {
             "Default": "Information",
             "Microsoft": "Warning",
@@ -24,8 +23,9 @@ To enable the MSAL .NET logs, just explicitly enable the Microsoft Identity logs
         }
 ...
 ```
+The `"Microsoft.Identity":  "Information"` line enables the Microsoft.Identity.Web, MSAL.NET, and IdentityModel logs at the "information" level.
 
-Adding this line `"Microsoft.Identity":  "Information"` will enable the Microsoft.Identity.Web, MSAL.NET, and IdentityModel logs at the "information" level.
+## How MSAL .NET logs map to Microsoft.Identity.Web logs?
 
 MSAL .NET provides four [log settings](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/logging#logging-in-msalnet---detailed):
 - Info - **recommended setting** for generating key parts of the authentication flow in MSAL .NET. For debugging and development. Use with caution in production due to high volume.
