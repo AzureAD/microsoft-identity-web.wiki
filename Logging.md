@@ -1,62 +1,89 @@
 # Logging
 
-Microsoft Identity Web integrates with the logging available in ASP .NET Core. Starting in Microsoft Identity Web v1.4.1, the MSAL .NET logs are also enabled to assist with troubleshooting and understanding any issues that may occur during token acquisition. The Microsoft.IdentityModel logs are useful to troubleshoot token validation issues.
+Microsoft Identity Web integrates with the logging available in ASP.NET Core. Starting in Microsoft Identity Web v1.4.1, the MSAL .NET logs are also enabled to assist with troubleshooting and understanding any issues that may occur during token acquisition. The Microsoft.IdentityModel logs are useful to troubleshoot token validation issues.
 
-## How do I subscribe to the middleware events?
-See the web API troubleshooting [page](https://github.com/AzureAD/microsoft-identity-web/wiki/Web-API-Troubleshooting).
+## Subscribing to middleware events
 
-## How do I enable the Microsoft.Identity.Web logs?
-To enable logging in Microsoft.Identity.Web, add this line to the `Logging` section of _appsettings.json_:
-`"Microsoft.Identity":  "Information"`
-Example _appsettings.json_ snippet showing line location:
+For information about logging in middleware, see [Web API troubleshooting](https://github.com/AzureAD/microsoft-identity-web/wiki/Web-API-Troubleshooting).
+
+## Enable logging in Microsoft.Identity.Web
+
+To enable logging in Microsoft.Identity.Web, set a log level value for `Microsoft.Identity` in the `Logging` section of _appsettings.json_ (log levels are covered in later in this article).
+
+For example, this enables logging in Microsoft.Identity.Web and sets the log level to informational:
+
+`"Microsoft.Identity": "Information"`
+
+When you configure the `Logging` section of _appsettings.json_ with a value for `Microsoft.Identity`, you enable logging in Microsoft.Identity.Web, MSAL.NET, and IdentityModel.
+
+**Example:** `Logging` section of an _appsettings.json_ file (excerpt) that enables logging events at the informational level:
+
 ```Json
 "AzureAd":
 {
-  // Change to true to see PII, but beware privacy compliance, GDPR, etc.
+  ...
+},
+"Logging": {
+        "LogLevel": {
+            "Default": "Information",
+            "Microsoft": "Warning",
+            "Microsoft.Identity": "Information"
+        }
+...
+```
+
+## Log levels in Microsoft.Identity.Web
+
+MSAL.NET, and by extension Microsoft.Identity.Web, provides several log levels via the [LogLevel] enum, including:  [log level settings](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/logging#logging-in-msalnet---detailed):
+
+- `Info` - Recommended for debugging and development, `Info` logs the key events of an authentication flow in MSAL .NET. Use with caution in production due to high volume of log events.
+- `Verbose` - Recommended only for debugging and development, `Verbose` logs the most detailed messages. Use with extreme caution in production due to high volume of log events.
+- `Warning` - Logs abnormal or unexpected events. Typically includes conditions that don't cause the app to fail.
+- `Error` - Logs errors and exceptions.
+
+Log levels in MSAL.NET have equivalent log levels in ASP.NET as shown in the following table:
+
+| MSAL.NET | ASP.NET |
+|-----------------------------------------------|---------------------------------------------------|
+| [Microsoft.Identity.Client.LogLevel].Info       | [Microsoft.Extensions.Logging.LogLevel].Information |
+| [Microsoft.Identity.Client.LogLevel].Verbose    | [Microsoft.Extensions.Logging.LogLevel].Debug       |
+| [Microsoft.Identity.Client.LogLevel].Verbose    | [Microsoft.Extensions.Logging.LogLevel].Trace       |
+| [Microsoft.Identity.Client.LogLevel].Warning    | [Microsoft.Extensions.Logging.LogLevel].Warning     |
+| [Microsoft.Identity.Client.LogLevel].Error      | [Microsoft.Extensions.Logging.LogLevel].Error       |
+| [Microsoft.Identity.Client.LogLevel].Error      | [Microsoft.Extensions.Logging.LogLevel].Critical    |
+
+## Logging personal identifiable information (PII)
+
+By default, neither MSAL.NET nor Microsoft.Identity.Web log any PII or the organizational identifiable information (OII) it might contain. You must manually enable the logging of PII in these libraries.
+
+> :warning: **WARNING: You and your application are responsible** for complying with all applicable regulatory requirements including but not limited to those set forth by the [General Data Protection Regulation (GDPR)](https://www.microsoft.com/trust-center/privacy/gdpr-overview). Before you enable logging PII, ensure you are able to safely handle this potentially highly sensitive data.
+
+To enable logging PII in Microsoft.Identity.Web, add this line to the `AzureAd` section of _appsettings.json_:
+
+`"EnablePiiLogging": true,`
+
+**Example:** Excerpt of an _appsettings.json_ file that shows the `EnablePiiLogging` setting in the `AzureAd` section of the file and its default value of `false`.
+
+```Json
+"AzureAd":
+{
+  // WARNING: Setting this to 'true' enables logging personal identifiable information (PII) which can contain highly sensitive data.
   "EnablePiiLogging": false,
 },
 "Logging": {
         "LogLevel": {
             "Default": "Information",
             "Microsoft": "Warning",
-            "Microsoft.Identity":  "Information"
+            "Microsoft.Identity": "Information"
         }
 ...
 ```
-The `"Microsoft.Identity":  "Information"` line enables the Microsoft.Identity.Web, MSAL.NET, and IdentityModel logs at the "information" level.
 
-## How MSAL .NET logs map to Microsoft.Identity.Web logs?
+## Logging a distributed token cache in .NET Framework or .NET Core
 
-MSAL .NET provides four [log settings](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/logging#logging-in-msalnet---detailed):
-- Info - **recommended setting** for generating key parts of the authentication flow in MSAL .NET. For debugging and development. Use with caution in production due to high volume.
-- Verbose - contain the most detailed messages. For debugging and development. Use with caution in production due to high volume.
-- Warning - for abnormal or unexpected events. Typically includes conditions that don't cause the app to fail.
-- Error - for errors and exceptions.
+If you use Microsoft.Identity.Web's token cache serializers in .NET Framework or .NET Core, you can still benefit from detailed token cache logs.
 
-These log levels are mapped as follows in Microsoft.Identity.Web:
-
-| ASP .NET log level | MSAL .NET log level |
-|--------------------|---------------------|
-|Microsoft.Extensions.Logging.LogLevel.Information | Microsoft.Identity.Client.LogLevel.Info |
-|Microsoft.Extensions.Logging.LogLevel.Debug | Microsoft.Identity.Client.LogLevel.Verbose |
-|Microsoft.Extensions.Logging.LogLevel.Trace | Microsoft.Identity.Client.LogLevel.Verbose |
-|Microsoft.Extensions.Logging.LogLevel.Warning | Microsoft.Identity.Client.LogLevel.Warning |
-| Microsoft.Extensions.Logging.LogLevel.Error | Microsoft.Identity.Client.LogLevel.Error |
-| Microsoft.Extensions.Logging.LogLevel.Critical| Microsoft.Identity.Client.LogLevel.Error |
-
-
-## Enable PII logs
-### Personal Identifiable Information (PII) & Organizational Identifiable Information (OII)
-By default, MSAL.NET logging does not capture or log any PII or OII. The library allows you to turn this on (See ``PiiLoggingEnabled`` below). By turning on PII or OII, the app takes responsibility for safely handling highly-sensitive data and complying with any regulatory requirements and in particular [GDPR](https://www.microsoft.com/en-us/trustcenter/privacy/gdpr/resources).
-
-To enable Pii logs in Microsoft.Identity.Web, in `appsettings.json` in the `AzureAd` section include the following:
-`"EnablePiiLogging": true,`
-
-By default, this value is set to false.
-
-## Logging in .NET Framework or .NET Core
-
-When using the token cache serializers from Microsoft Identity Web in .NET Framework or .NET Core, you can still benefit from the detailed token cache logs by adding the following code:
+To enable detailed logging for Microsoft.Identity.Web's token cache serializers in .NET Framework or .NET Core, set the [LoggerFilterOptions.MinLevel] property to [LogLevel.Debug]:
 
 ```csharp
 // more code here
@@ -69,37 +96,42 @@ When using the token cache serializers from Microsoft Identity Web in .NET Frame
 // more code here
 ```
 
-Setting the `LogLevel` to `Debug` will provide you with the most verbose MSAL.NET and Microsoft Identity Web logs around the token cache.
+To see more sample code using Microsoft Identity Web token cache serializers, see the [ConfidentialClientTokenCache code sample](https://github.com/Azure-Samples/active-directory-dotnet-v1-to-v2/blob/master/ConfidentialClientTokenCache/Program.cs) on GitHub.
 
-[Sample](https://github.com/Azure-Samples/active-directory-dotnet-v1-to-v2/blob/master/ConfidentialClientTokenCache/Program.cs) on using the Microsoft Identity Web token cache serializers.
+## Get a correlation ID for Microsoft support
 
-## Correlation ID
+Logs can help you understand MSAL .NET's behavior on the client side, but to understand what's happening on the service side, you might need a _correlation ID_.
 
-Logs help understand MSAL .NET's behavior on the client side.
+Correlation IDs can help Microsoft Customer Support Services (CSS) and the MSAL team troubleshoot issues by enabling them to trace authentication requests through Microsoft's back-end services.
 
-To understand what's happening on the service side, the team needs a correlation ID. This traces an authentication request through the various back-end services.
+To get a correlation ID, you can:
 
-The correlation ID can be obtained in 3 ways:
+- Get the [AuthenticationResult.CorrelationId] property value after a successful authentication operation.
+- Get the [MsalServiceException.CorrelationId] property value of an exception you've caught.
+- Set your own correlation ID in Microsoft.Identity.Web's [TokenAcquisitionOptions.CorrelationId] property when you request a token.
 
-1) From a successful auth result `AuthenticationResult.CorrelationId`
-2) From a service exception `MsalServiceException.CorrelationId`
-3) Provide your own correlation ID (a GUID).
-
-You can specify your own correlation ID in Microsoft.Identity.Web, in the `TokenAcquisitionOptions`.
-
-For example:
-```csharp
-public async Task<ActionResult> Details(int id)
-{
- var value = await _downstreamWebApi.CallWebApiForUserAsync<object, Todo>(
-    ServiceName,
-    null,
-    options =>
+    For example:
+    
+    ```csharp
+    public async Task<ActionResult> Details(int id, Guid correlationId)
     {
-     options.HttpMethod = HttpMethod.Get;
-     options.RelativePath = $"api/todolist/{id}";
-     options.TokenAcquisitionOptions.CorrelationId = correlationId;
-    });
- return View(value);
-}
-```
+        var value = await _downstreamWebApi.CallWebApiForUserAsync<object, Todo>(
+        ServiceName,
+        null,
+        options =>
+        {
+            options.HttpMethod = HttpMethod.Get;
+            options.RelativePath = $"api/todolist/{id}";
+            options.TokenAcquisitionOptions.CorrelationId = correlationId;
+        });
+        return View(value);
+    }
+    ```
+
+[AuthenticationResult.CorrelationId]: https://docs.microsoft.com/dotnet/api/microsoft.identity.client.authenticationresult.correlationid
+[LoggerFilterOptions.MinLevel]:https://docs.microsoft.com/dotnet/api/microsoft.extensions.logging.loggerfilteroptions.minlevel#microsoft-extensions-logging-loggerfilteroptions-minlevel
+[LogLevel.Debug]: https://docs.microsoft.com/dotnet/api/microsoft.extensions.logging.loglevel
+[Microsoft.Extensions.Logging.LogLevel]: https://docs.microsoft.com/en-us/dotnet/api/microsoft.extensions.logging.loglevel
+[Microsoft.Identity.Client.LogLevel]: https://docs.microsoft.com/dotnet/api/microsoft.identity.client.loglevel
+[MsalServiceException.CorrelationId]: https://docs.microsoft.com/dotnet/api/microsoft.identity.client.msalserviceexception.correlationid
+[TokenAcquisitionOptions.CorrelationId]: https://docs.microsoft.com/dotnet/api/microsoft.identity.web.tokenacquisitionoptions.correlationid
