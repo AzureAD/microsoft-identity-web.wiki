@@ -12,8 +12,8 @@ If you get an error like he following when your controller calls Microsoft Graph
 | -- | -- |
 | IDownstreamWebApi.methods | `_downstreamWebApi.GetForUserAsync<Task>("apiMonitor", authenticationScheme:"AuthSchemeYouWantToUse");`
 | IDownstreamWebApi.methods | `graphServiceClient.Me.GetRequest().WithAuthenticationScheme("AuthSchemeYouWantToUse").GetAsync();`
-| ITokenAcquisition.GetAccessTokenForUserAsync| tokenAcquisition.GetTokenForUser(scopes, authenticationScheme:"AuthSchemeYouWantToUse" ) |
-| ITokenAcquisition.GetAccessTokenForAppAsync | ITokenAcquisition.GetTokenForApp(scope, authenticationScheme:"AuthSchemeYouWantToUse" )|
+| ITokenAcquisition.GetAccessTokenForUserAsync| tokenAcquisition.GetTokenForUserAsync(scopes, authenticationScheme:"AuthSchemeYouWantToUse" ) |
+| ITokenAcquisition.GetAccessTokenForAppAsync | tokenAcquisition.GetTokenForAppAsync(scope, authenticationScheme:"AuthSchemeYouWantToUse" )|
 
 The rest of the article provides more details.
 
