@@ -4,6 +4,19 @@ Microsoft Identity Web now supports multiple authentication schemes, as of **v.1
 
 This means, as an app developer, you can have several authentication schemes in the same ASP.NET Core app. Such as signing-in users with two identity providers (two Azure AD web app registration), or an Azure AD app and an Azure AD B2C app, or a web app and a web API. Basically mixing authentication schemes in the same ASP.NET Core app.
 
+## Error IDW10503
+
+If you get an error like he following when your controller calls Microsoft Graph, a downstream web API, or a token acquirer: `IDW10503: Cannot determine the cloud Instance. The provided authentication scheme was ''. Microsoft.Identity.Web inferred 'Bearer' as the authentication scheme. Available authentication schemes are 'Cookies,OpenIdConnect,Bearer'. See https://aka.ms/id-web/authSchemes`, you need to specify the authentication scheme to use to get the token (that is that maps to the right section of the appsettings.json)
+
+| Method | How to specify the authentication scheme
+| -- | -- |
+| IDownstreamWebApi.methods | `_downstreamWebApi.GetForUserAsync<Task>("apiMonitor", authenticationScheme:"AuthSchemeYouWantToUSe");`
+| IDownstreamWebApi.methods | `graphServiceClient.Me.GetRequest().WithAuthenticationScheme("AuthSchemeYouWantToUSe").GetAsync();`
+| ITokenAcquisition.GetTokenForUser | tokenAcquisition.GetTokenForUser(scopes) |
+| ITokenAcquisition.GetTokenForApp | ITokenAcquisition.GetTokenForApp(scope)|
+
+The rest of the article provides more details.
+
 ## Example
 
 See [this developer test app](https://github.com/AzureAD/microsoft-identity-web/tree/master/tests/MultipleAuthSchemes), which shows how to have both an Azure AD B2C and Azure AD sign-in in the same app. 
