@@ -10,10 +10,10 @@ If you get an error like he following when your controller calls Microsoft Graph
 
 | Method | How to specify the authentication scheme
 | -- | -- |
-| IDownstreamWebApi.methods | `_downstreamWebApi.GetForUserAsync<Task>("apiMonitor", authenticationScheme:"AuthSchemeYouWantToUSe");`
-| IDownstreamWebApi.methods | `graphServiceClient.Me.GetRequest().WithAuthenticationScheme("AuthSchemeYouWantToUSe").GetAsync();`
-| ITokenAcquisition.GetTokenForUser | tokenAcquisition.GetTokenForUser(scopes) |
-| ITokenAcquisition.GetTokenForApp | ITokenAcquisition.GetTokenForApp(scope)|
+| IDownstreamWebApi.methods | `_downstreamWebApi.GetForUserAsync<Task>("apiMonitor", authenticationScheme:"AuthSchemeYouWantToUse");`
+| IDownstreamWebApi.methods | `graphServiceClient.Me.GetRequest().WithAuthenticationScheme("AuthSchemeYouWantToUse").GetAsync();`
+| ITokenAcquisition.GetAccessTokenForUserAsync| tokenAcquisition.GetTokenForUser(scopes, authenticationScheme:"AuthSchemeYouWantToUse" ) |
+| ITokenAcquisition.GetAccessTokenForAppAsync | ITokenAcquisition.GetTokenForApp(scope, authenticationScheme:"AuthSchemeYouWantToUse" )|
 
 The rest of the article provides more details.
 
