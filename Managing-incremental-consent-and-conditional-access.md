@@ -2,7 +2,7 @@
 
 ### Session cookie and token cache in web apps
 
-Sometimes, in web apps, the user can be signed-in, but the token does not contain the token to access the web APIs. This is expected and happens, in particular if:
+Sometimes, in web apps, the user can be signed-in, but the token cache does not contain the token to access the web APIs. This is expected and happens, in particular if:
 - you are using an in-memory token cache, and have restarted your application
 - you have setup cache eviction times, which remove tokens from the cache earlier than the session cookie (which says the user is signed-in)
 
