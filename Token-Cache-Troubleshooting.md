@@ -104,3 +104,5 @@ services.Configure<MsalDistributedTokenCacheAdapterOptions>(options =>
      options.DisableL1Cache = true;
 }
 ```
+
+Note: a similar incident was reported where refresh tokens were expiring, prompting users to re-auth repeatedly.
