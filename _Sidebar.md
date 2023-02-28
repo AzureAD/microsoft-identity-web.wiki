@@ -65,7 +65,7 @@
 ### FAQ
 
 ### News
-- [Microsoft Identity Web 2.0.0-preview](v2.0)
+- [Microsoft Identity Web 2.5.0](v2.0)
 - [Microsoft Identity Web 1.9.0](1.9.0)
 - [Microsoft Identity Web 1.6.0](1.6.0)
 - [Microsoft Identity Web 1.2.0](1.2.0)
