@@ -58,7 +58,7 @@ Date | Release | Blog post| Main features
 *(Not Started)* | *Microsoft Identity Web vFuture* | |
 *(Next/In progress)* | [See milestones](https://github.com/AzureAD/microsoft-identity-web/milestones) | |
 *Releases* | [All releases](https://github.com/AzureAD/microsoft-identity-web/releases) |   | 
-March 27th|[2.5.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/2.5.0)||[Find more details here](https://github.com/AzureAD/microsoft-identity-web/wiki/v2.0), v2 brings a variety of new higher-level APIs, including support for .NET Framework (Owin), Daemon scenarios, and the new DownstreamApi.
+February 27th|[2.5.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/2.5.0)||[Find more details here](https://github.com/AzureAD/microsoft-identity-web/wiki/v2.0), v2 brings a variety of new higher-level APIs, including support for .NET Framework (Owin), Daemon scenarios, and the new DownstreamApi.
 September 19th | [2.0.0-preview](https://github.com/AzureAD/microsoft-identity-web/releases/tag/v2.0.0-preview) | | [Details here](https://github.com/AzureAD/microsoft-identity-web/wiki/v2.0).
 August | [1.25.3](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.25.3) | | package updates.
 July | [1.25.2](https://github.com/AzureAD/microsoft-identity-web/releases/tag/1.25.2) | | package updates.
