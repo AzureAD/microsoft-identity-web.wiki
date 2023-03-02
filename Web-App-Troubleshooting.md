@@ -29,4 +29,8 @@ make sure you've gone through this step: https://docs.microsoft.com/en-us/azure/
 
 ### If your app is in a container, or behind proxys or load balancers
 
-If your app uses app-proxy, app services in containers with linux, load balancers etc ..., see [troubleshooting container, proxys, load balancers](Deploying-Web-apps-to-App-services-as-Linux-containers)
+If your app uses app-proxy, app services in containers with linux, load balancers etc ..., see [troubleshooting container, proxys, load balancers](Deploying-Web-apps-to-App-services-as-Linux-containers)\
+
+## AADSTS54005: OAuth2 Authorization code was already redeemed....error
+
+If you hit the `AADSTS54005: OAuth2 Authorization code was already redeemed...` error when deploying a blazor web app, you need to add `<component type="typeof(App)" render-mode="Server" />` in the `_Host.cshtml` file, this is due to the pre-rendering done by blazor. See this [Stackoverflow post](https://stackoverflow.com/questions/60996170/blazor-scoped-service-initializing-twice) for more details.
