@@ -2,7 +2,7 @@ The Microsoft Identity Web library also enables web APIs to work with the Micros
 
 ## Why use Microsoft.Identity.Web in web APIs?
 
-Currently, ASP.NET Core 3.1 web app templates (`dot net new webapi -auth`) create web APIs that are protected with the Azure AD v1.0 endpoint, allowing users to sign in with their organizational accounts (also called *Work or school accounts*).
+Currently, ASP.NET Core 3.1 web app templates (`dotnet new webapi -auth`) create web APIs that are protected with the Azure AD v1.0 endpoint, allowing users to sign in with their organizational accounts (also called *Work or school accounts*).
 
 This library adds `ServiceCollection` and `AuthenticationBuilder` extension methods for use in the ASP.NET Core web app **Startup.cs** file. These extension methods enable the web app to sign in users with the Microsoft identity platform and, optionally, enable the web app to call APIs on behalf of the signed-in user.
 
