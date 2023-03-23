@@ -11,6 +11,7 @@
    - [Package references](NuGet-package-references)
 - [Logging](Logging)
 - [Azure AD B2C limitations](b2c-limitations)
+- [Samples](samples)
 
 #### Token cache serialization
 - [Token cache serialization](token-cache-serialization)
