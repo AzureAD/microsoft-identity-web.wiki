@@ -52,6 +52,52 @@ Like above you can add the app-registration, or use the command line tool to cre
 
 ## Add authentication to an existing web app
 
+In the Startup.cs ConfigureServices (or Program.cs since .NET 6, .NET 7)
+
+ ```CSharp
+   using Microsoft.Identity.Web;
+
+   public class Startup
+   {
+     ...
+     public void ConfigureServices(IServiceCollection services)
+     {
+      ...
+         services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
+                 .AddMicrosoftIdentityWebApp(Configuration);
+      ...
+     }
+     ...
+
+
+     services.AddRazorPages().AddMvcOptions(options =>
+     {
+      var policy = new AuthorizationPolicyBuilder()
+                    .RequireAuthenticatedUser()
+                    .Build();
+                options.Filters.Add(new AuthorizeFilter(policy));
+     }).AddMicrosoftIdentityUI();
+    }
+```
+
+in `Startup.Configure(IApplicationBuilder app, IWebHostEnvironment env)` you want to make sure that you map the controllers which are provided by Microsoft.Identity.Web.UI. 
+
+```CSharp
+    public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
+    {
+     // More code
+
+     app.UseAuthentication();
+     app.UseAuthorization();
+
+     // More code
+     app.UseEndpoints(endpoints =>
+     {
+      endpoints.MapRazorPages();  // If Razor pages
+      endpoints.MapControllers(); // Needs to be added
+     });
+    }
+```
 
 ## Migrate an ASP.NET Core 3.1 web app to use Microsoft Identity Web
 
