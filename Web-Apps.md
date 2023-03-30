@@ -1,10 +1,65 @@
-## Why use Microsoft.Identity.Web in web apps?
+## Using Microsoft.Identity.Web in ASP.NET Core web apps
 
-Currently, ASP.NET Core 3.1 web app templates (`dot net new mvc -auth`) create web apps that sign in users with the Azure AD v1.0 endpoint, allowing users to sign in with their organizational accounts (also called *Work or school accounts*).
+Microsoft identity web supports ASP.NET Core web apps that sign-in users in Azure AD, and Azure AD B2c. Optionally these apps can call downstream web APIs.
 
-This library adds `ServiceCollection` and `AuthenticationBuilder` extension methods for use in the ASP.NET Core web app **Startup.cs** file. These extension methods enable the web app to sign in users with the Microsoft identity platform and, optionally, enable the web app to call APIs on behalf of the signed-in user.
+## Create a new ASP.NET core web app
 
-> .NET Core 5.0 creates project templates using directly Microsoft.Identity.Web
+To create a new ASP.NET Core web app you can either use the command line, or the Visual Studio wizard.
+
+### Create a new ASP.NET Core web app using the command line
+
+#### Create an ASP.NET Core web app that signs-in users
+
+In a developer command prompt, type:
+
+```Shell
+mkdir myWebApp
+cd myWebApp
+dotnet new webapp --auth SingleOrg
+```
+
+you now have the code for your web app. You can now either configure the appsettings.json manually, or add a new application registration. For this, check out the [msidentity-app-sync tool](https://github.com/AzureAD/microsoft-identity-web/blob/master/tools/app-provisioning-tool/README.md)
+
+#### Create an ASP.NET Core web app that signs-in users and calls Microsoft Graph
+
+In a developer command prompt, type:
+
+```Shell
+mkdir myWebAppCallingGraph
+cd myWebAppCallingGraph
+dotnet new webapp --auth SingleOrg --calls-graph
+```
+
+Like above you can add the app-registration, or use the command line tool to create a new app, or configure your code from an existing application.
+
+
+### Create a new ASP.NET Core web app using the Visual Studio wizard
+
+1. In Visual Studio, choose **Create a new project**
+2. In the Create a new project dialog, choose ASP.NET Core web app, and press **Next**
+3. Provide a project name, a location, and a solution name, and press next
+4. in the next dialog, in the Authentication type drop down, choose "Microsoft identity platform"
+
+   ![image](https://user-images.githubusercontent.com/13203188/228958149-99c73e1e-a6e2-47f3-a340-08c35e97175c.png)
+
+   then click **Create**
+
+5. The Connected services page automatically opens in Visual Studio, and proposes you to install the donet msidentity tool, that will handle
+   the app registration for you. Click **Next**
+6. Choose a tenant where to create an application. Depending on the tenant type (AAD or B2C), your code will be updated to be an AAD or an Azure AD B2C application
+7. Create a new app, or pick an existing app.
+8. Choose if you want to call Microsoft Graph or not. The code for your application will be updated accordingly
+
+## Add authentication to an existing web app
+
+
+## Migrate an ASP.NET Core 3.1 web app to use Microsoft Identity Web
+
+See [Migrate an ASP.NET Core 3.1 web app to use Microsoft Identity Web](migrating-aspnetcore3x-webapps)
+
+
+
+
 
 ## Usage
 
@@ -12,106 +67,7 @@ This library adds `ServiceCollection` and `AuthenticationBuilder` extension meth
 
 #### With Azure AD
 
-##### Migrating from previous versions / adding authentication
-Assuming you have a similar configuration in `appsettings.json` to enable the web app:
 
-```Json
-{
-  "AzureAd": {
-    "Instance": "https://login.microsoftonline.com/",
-    "Domain": "msidentitysamplestesting.onmicrosoft.com",
-    "TenantId": "7f58f645-c190-4ce5-9de4-e2b7acd2a6ab",
-    "ClientId": "86699d80-dd21-476a-bcd1-7c1a3d471f75",
-    "CallbackPath": "/signin-oidc",
-    "SignedOutCallbackPath ": "/signout-callback-oidc",
-
-    // Only if you want to call an API
-    "ClientSecret": "[Copy the client secret added to the app from the Azure portal]"
-  },
-...
-}
-```
-
-To enable users to sign in with the Microsoft identity platform:
-
-1. Add the Microsoft.Identity.Web and Microsoft.Identity.Web.UI NuGet packages (currently in Preview)
-2. Remove the AzureAD.UI and AzureADB2C.UI NuGet packages
-3. Replace this code in your web application's *Startup.cs* file:
-
-   ```CSharp
-   using Microsoft.Identity.Web;
-
-   public class Startup
-   {
-     ...
-     public void ConfigureServices(IServiceCollection services)
-     {
-      ...
-      services.AddAuthentication(AzureADDefaults.AuthenticationScheme)
-           .AddAzureAD(options => Configuration.Bind("AzureAd", options));
-      ...
-     }
-     ...
-   }
-   ```
-
-   ... by the following code:
-
-   ```CSharp
-   using Microsoft.Identity.Web;
-
-   public class Startup
-   {
-     ...
-     public void ConfigureServices(IServiceCollection services)
-     {
-      ...
-         services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
-                 .AddMicrosoftIdentityWebApp(Configuration);
-      ...
-     }
-     ...
-   }
-
-   ```
-
-##### Using the sign-in/sign-out UI
-
-   This method adds authentication with the Microsoft identity platform. This includes validating the token in all scenarios (single- and multi-tenant applications) in the Azure public and national clouds.
-
-
-You also need to call AddMicrosoftIdentityUI() if you want to benefit from the sign-in / sign-out.
-
-For instance for Razor pages, you'd want something like the following in `Startup.ConfigureServices(IServiceCollection services)`:
-
-```CSharp
-  services.AddRazorPages().AddMvcOptions(options =>
-  {
-   var policy = new AuthorizationPolicyBuilder()
-                    .RequireAuthenticatedUser()
-                    .Build();
-                options.Filters.Add(new AuthorizeFilter(policy));
-  }).AddMicrosoftIdentityUI();
-```
-
-Finally, in `Startup.Configure(IApplicationBuilder app, IWebHostEnvironment env)` you want to make sure that you map the controllers which are provided by Microsoft.Identity.Web.UI. 
-
-```CSharp
-    public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
-    {
-     // More code
-
-     app.UseAuthentication();
-     app.UseAuthorization();
-
-     // More code
-     app.UseEndpoints(endpoints =>
-     {
-      endpoints.MapRazorPages();  // If Razor pages
-      endpoints.MapControllers(); // Needs to be added
-     });
-    }
-```
 
 ##### Enabling sign-up experience
 You can enable your web app to allow users to sign up and create a new guest account. First, set up your tenant and the app as described in [Add a self-service sign-up user flow to an app](https://aka.ms/msal-net-prompt-create). Next, set `Prompt` property in `OpenIdConnectOptions` (or in `MicrosoftIdentityOptions` which inherits from it) to `"create"` to trigger the sign-up experience. Your app can have a **Sign up** button linking to an Action which sets the `Prompt` property, like in the example below. After the user goes through the sign-up process, they will be logged into the app.
@@ -211,44 +167,6 @@ See also:
 - [ASP.NET Core Web app incremental tutorial](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2/tree/master/1-WebApp-OIDC/1-1-MyOrg) chapter 1.1, *Sign in users in your organization*
 - [Web App that signs-in users](https://docs.microsoft.com/azure/active-directory/develop/scenario-web-app-sign-user-overview) scenario overview in the Microsoft identity platform documentation, and related articles
 
-#### With Azure AD B2C
-
-The principle is the same, except that the appsettings.json has generally a section named "AzureAdB2C" (but you can choose the name you want, provided it's consistent with what you use in the `AddMicrosoftIdentityWebApp` method, and you need to declare policies.
-
-```json
-{
-  "AzureAdB2C": {
-    "Instance": "https://fabrikamb2c.b2clogin.com",
-    "ClientId": "fdb91ff5-5ce6-41f3-bdbd-8267c817015d",
-    "Domain": "fabrikamb2c.onmicrosoft.com",
-    "SignedOutCallbackPath": "/signout/B2C_1_susi",
-    "SignUpSignInPolicyId": "b2c_1_susi",
-    "ResetPasswordPolicyId": "b2c_1_reset",
-    "EditProfilePolicyId": "b2c_1_edit_profile", // Optional profile editing policy
-```
-
-The startup.cs file is then:
-
-```CSharp
-using Microsoft.Identity.Web;
-
-public class Startup
-{
-  ...
-  public void ConfigureServices(IServiceCollection services)
-  {
-   ...
-   services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
-      .AddMicrosoftIdentityWebApp(Configuration, "AzureAdB2C");
-   ...
-  }
-  ...
-}
-```
-
-See also:
-
-- [ASP.NET Core Web app incremental tutorial](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2/tree/master/1-WebApp-OIDC/1-5-B2C) chapter 1.5, *Sign in users with Azure AD B2C*
 
 #### Programmatically invoke a B2C journey
 
