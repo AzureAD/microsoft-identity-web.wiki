@@ -41,24 +41,23 @@ When the command line runs, you 'll have the code for your web app. You now need
 
 ## Add authentication to an existing web app
 
-In the Program.cs file
+1. Add the nuget Microsoft.Identity.Web NuGet package
+1. Add the following usings at the top of the file
 
- ```CSharp
+   ```csharp
+   using Microsoft.AspNetCore.Authentication.OpenIdConnect;
    using Microsoft.Identity.Web;
+   ```
 
-   public class Startup
-   {
-     ...
-     public void ConfigureServices(IServiceCollection services)
-     {
-      ...
-         services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
-                 .AddMicrosoftIdentityWebApp(Configuration);
-      ...
-     }
-     ...
+1. In the Program.cs file, after `var app = builder.Build();`, add:
+   ```csharp
+   builder.Services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
+          .AddMicrosoftIdentityWebApp(builder.Configuration.GetSection("AzureAd"));
+   ```
 
+1. Replace `services.AddRazorPages()` by:
 
+   ```csharp
      services.AddRazorPages().AddMvcOptions(options =>
      {
       var policy = new AuthorizationPolicyBuilder()
@@ -67,15 +66,11 @@ In the Program.cs file
                 options.Filters.Add(new AuthorizeFilter(policy));
      }).AddMicrosoftIdentityUI();
     }
-```
+   ```
 
-in `Startup.Configure(IApplicationBuilder app, IWebHostEnvironment env)` you want to make sure that you map the controllers which are provided by Microsoft.Identity.Web.UI. 
+1. After `app.UseAuthentication()`, use:
 
-```CSharp
-    public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
-    {
-     // More code
-
+   ```csharp
      app.UseAuthentication();
      app.UseAuthorization();
 
@@ -86,7 +81,7 @@ in `Startup.Configure(IApplicationBuilder app, IWebHostEnvironment env)` you wan
       endpoints.MapControllers(); // Needs to be added
      });
     }
-```
+   ```
 
 ## Migrate an ASP.NET Core 3.1 web app to use Microsoft Identity Web
 
@@ -96,15 +91,9 @@ See [Migrate an ASP.NET Core 3.1 web app to use Microsoft Identity Web](migratin
 
 
 
-## Usage
+#### Advanced scenarios
 
-### Web apps that sign in users - Startup.cs
-
-#### With Azure AD
-
-
-
-##### Enabling sign-up experience
+##### Enabling a sign-up experience
 You can enable your web app to allow users to sign up and create a new guest account. First, set up your tenant and the app as described in [Add a self-service sign-up user flow to an app](https://aka.ms/msal-net-prompt-create). Next, set `Prompt` property in `OpenIdConnectOptions` (or in `MicrosoftIdentityOptions` which inherits from it) to `"create"` to trigger the sign-up experience. Your app can have a **Sign up** button linking to an Action which sets the `Prompt` property, like in the example below. After the user goes through the sign-up process, they will be logged into the app.
 
 ```csharp
@@ -125,10 +114,7 @@ public IActionResult SignUp([FromRoute] string scheme)
 }
 ```
 
-
-#### Advanced scenarios
-
-##### Using delegate events
+##### Using delegate events instead of the configuration section
 
 `AddMicrosoftIdentityWebApp` (applied to authentication builders) has another override, which takes delegates instead of a configuration section. The override with
 a configuration section actually calls the override with delegates. See the source code for [AddMicrosoftIdentityWebApp with configuration section](https://github.com/AzureAD/microsoft-identity-web/blob/2f133d17230bf753acbd7b70ceb5a0a3378adaba/src/Microsoft.Identity.Web/WebAppExtensions/WebAppAuthenticationBuilderExtensions.cs#L36)
@@ -178,21 +164,9 @@ authentication scheme (here using the default authentication scheme, which makes
 snippet equivalent to the previous one)
 
 ```CSharp
-using Microsoft.Identity.Web;
-
-public class Startup
-{
-  ...
-  public void ConfigureServices(IServiceCollection services)
-  {
-   ...
       services.AddAuthentication("MyAuthenticationScheme")
               .AddMicrosoftIdentityWebApp(Configuration, 
                  openIdConnectAuthenticationScheme: "MyAuthenticationScheme");
-   ...
-  }
-  ...
-}
 ```
 
 ### Additional resources to sign-in user to a web app with Microsoft identity platform
