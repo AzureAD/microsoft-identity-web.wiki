@@ -58,6 +58,7 @@ Date | Release | Blog post| Main features
 *(Not Started)* | *Microsoft Identity Web vFuture* | |
 *(Next/In progress)* | [See milestones](https://github.com/AzureAD/microsoft-identity-web/milestones) | |
 *Releases* | [All releases](https://github.com/AzureAD/microsoft-identity-web/releases) |   | 
+March 30th | [2.7.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/2.7.0) | | `MicrosoftIdentityAppCallsWebApiAuthenticationBuilder` is now available on netstandard2.0, Id Web now supports expressing the cache key used for serializing/deserializing, bug fixes.
 March 23rd | [2.6.1](https://github.com/AzureAD/microsoft-identity-web/releases/tag/2.6.1) | | `GetClientAssertion` is now public, Id Web now uses `TryAdd` instead of `Add` in the InMemory and Distributed caches, Id Web now supports MsAuth10ATPop, bug fixes.
 February 27th|[2.5.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/2.5.0)||[Find more details here](https://github.com/AzureAD/microsoft-identity-web/wiki/v2.0), v2 brings a variety of new higher-level APIs, including support for .NET Framework (Owin), Daemon scenarios, and the new DownstreamApi.
 September 19th | [2.0.0-preview](https://github.com/AzureAD/microsoft-identity-web/releases/tag/v2.0.0-preview) | | [Details here](https://github.com/AzureAD/microsoft-identity-web/wiki/v2.0).
