@@ -1,8 +1,8 @@
 # Using certificates with Microsoft.Identity.Web
 
-Microsoft.Identity.Web uses certificates in two situations:
+Apps leveraging MSAL or Microsoft.Identity.Web use certificates in two situations:
 
-- In web apps and web APIs, to prove the identity of the application, instead of using a client secret.
+- In web apps, web APIs, and daemon application, to prove the identity of the application, instead of using a client secret. Other options are available as client credentials
 - In web APIs, to decrypt tokens if the web API opted to get encrypted tokens.
 
 Also certificates can be specified both by configuration, in the configuration file, or programmatically. 
@@ -34,13 +34,13 @@ They can prove their identity to Azure AD or Azure AD B2C by three means:
 | ------------------- | ----------------------------------- |
 | Client secrets      | Yes                                 |
 | Client certificates | Yes                                 |
-| Client assertions   | Not yet                             |
+| Client assertions   | Yes                                 |
 
  Microsoft.Identity.Web supports specifying client certificates. The configuration property to specify the client certificates is **ClientCertificates**. It's an array of certificate descriptions. There are several ways of describing certificates. see [Specifying certificates](#specifying-certificates) below.
 
 ### Describing client certificates to use by configuration
 
-You can express the client certificates in the **ClientCertificates** property. **ClientCertificates** and **ClientSecret** are mutually exclusive.
+You can express the client certificates in the **ClientCredentials** property. **ClientCredentials** can contain certificate descriptions, but also a client secret, or other forms of credentials (workload identity federation, ...).
 
 ```Json
 {
@@ -49,7 +49,7 @@ You can express the client certificates in the **ClientCertificates** property. 
     "Domain": "msidentitysamplestesting.onmicrosoft.com",
     "TenantId": "7f58f645-c190-4ce5-9de4-e2b7acd2a6ab",
     "ClientId": "86699d80-dd21-476a-bcd1-7c1a3d471f75",
-    "ClientCertificates": [
+    "ClientCredentials": [
       {
         "SourceType": "KeyVault",
         "KeyVaultUrl": "https://msidentitywebsamples.vault.azure.net",
@@ -81,7 +81,7 @@ public class Startup
     .AddMicrosoftIdentityWebApp(microsoftIdentityOptions=>
     {
       Configuration.Bind("AzureAd", microsoftIdentityOptions);
-      microsoftIdentityOptions.ClientCertificates = new CertificateDescription[] {
+      microsoftIdentityOptions.ClientCredentials = new CredentialDescription[] {
         CertificateDescription.FromKeyVault("https://msidentitywebsamples.vault.azure.net",
                                             "MicrosoftIdentitySamplesCert")};
     })
@@ -94,7 +94,7 @@ public class Startup
 }
 ```
 
-For a web API, the code snippet, becomes:
+For a web API accepting encrypted tokens, the code snippet, becomes:
 
 ```CSharp
 using Microsoft.Identity.Web;
