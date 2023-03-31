@@ -1,4 +1,4 @@
-## Using Microsoft.Identity.Web in ASP.NET Core web apps
+## Using Microsoft.Identity.Web to protect ASP.NET Core web apps
 
 Microsoft identity web supports ASP.NET Core web apps that sign-in users in Azure AD, and Azure AD B2c. Optionally these apps can call downstream web APIs.
 
