@@ -15,6 +15,11 @@ You can create a web app that sign-in users. You can also add the capability of 
 | Azure AD     | `dotnet new webapp --auth SingleOrg`     | `--calls-graph` | `--called-api-scopes <scopes> --called-api-url <url>` |
 | Azure AD B2C | `dotnet new webapp --auth IndividualB2C` |       N/A       | `--called-api-scopes <scopes> --called-api-url <url>` |
 
+ex:
+```shell
+dotnet new webapp --auth SingleOrg --calls-graph
+```
+
 You can also replace `webapp` by:
 - `razor` to have a web app with razor pages, instead of MVC controllers
 - `blazorserver` to have a web app with blazor pages.
