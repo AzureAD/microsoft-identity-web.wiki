@@ -21,11 +21,12 @@ dotnet new webapp --auth SingleOrg --calls-graph
 ```
 
 You can also replace `webapp` by:
-- `razor` to have a web app with razor pages, instead of MVC controllers
+- `mvc` to have controllers and views instead of razor pages
+- `razor` (which is the same as webapp)
 - `blazorserver` to have a web app with blazor pages.
 From the authentication point of view things will be the same.
 
-When the command line runs, you 'll have the code for your web app. You now need to map the configuration of this code (in the appsettings.json file) to a app registration in Azure AD (new or existing). For this, check out the [msidentity-app-sync tool](https://github.com/AzureAD/microsoft-identity-web/blob/master/tools/app-provisioning-tool/README.md)
+AFter the command line runs, you 'll have the code for your web app. You now need to map the configuration of this code (in the appsettings.json file) to a app registration in Azure AD (new or existing). For this, check out the [msidentity-app-sync tool](https://github.com/AzureAD/microsoft-identity-web/blob/master/tools/app-provisioning-tool/README.md)
 
 ### Create a new ASP.NET Core web app using the Visual Studio wizard
 
