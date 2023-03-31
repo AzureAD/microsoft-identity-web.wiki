@@ -87,13 +87,9 @@ When the command line runs, you 'll have the code for your web app. You now need
 
 See [Migrate an ASP.NET Core 3.1 web app to use Microsoft Identity Web](migrating-aspnetcore3x-webapps)
 
+## Advanced scenarios
 
-
-
-
-#### Advanced scenarios
-
-##### Enabling a sign-up experience
+### Enabling a sign-up experience
 You can enable your web app to allow users to sign up and create a new guest account. First, set up your tenant and the app as described in [Add a self-service sign-up user flow to an app](https://aka.ms/msal-net-prompt-create). Next, set `Prompt` property in `OpenIdConnectOptions` (or in `MicrosoftIdentityOptions` which inherits from it) to `"create"` to trigger the sign-up experience. Your app can have a **Sign up** button linking to an Action which sets the `Prompt` property, like in the example below. After the user goes through the sign-up process, they will be logged into the app.
 
 ```csharp
@@ -114,7 +110,7 @@ public IActionResult SignUp([FromRoute] string scheme)
 }
 ```
 
-##### Using delegate events instead of the configuration section
+### Using delegate events instead of the configuration section
 
 `AddMicrosoftIdentityWebApp` (applied to authentication builders) has another override, which takes delegates instead of a configuration section. The override with
 a configuration section actually calls the override with delegates. See the source code for [AddMicrosoftIdentityWebApp with configuration section](https://github.com/AzureAD/microsoft-identity-web/blob/2f133d17230bf753acbd7b70ceb5a0a3378adaba/src/Microsoft.Identity.Web/WebAppExtensions/WebAppAuthenticationBuilderExtensions.cs#L36)
@@ -157,7 +153,7 @@ services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
 
 This override also allows you to set an optional delegate to initialize the `CookiesAuthenticationOptions`.
 
-##### Specify the authentication scheme
+#### Specify the authentication scheme
 
 In more advanced scenarios, for instance if you use several IdPs, you might want to specify an
 authentication scheme (here using the default authentication scheme, which makes this code
