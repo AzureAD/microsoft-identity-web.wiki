@@ -19,7 +19,7 @@ This library is for specific usage with:
 
 ### Getting started with Microsoft Identity Web
 
-See [Why use Microsoft.Identity.Web?](Microsoft-Identity-Web-basics) ?
+See [Why use Microsoft.Identity.Web?](Microsoft-Identity-Web-basics)
 
 #### Microsoft.Identity.Web NuGet package
 
