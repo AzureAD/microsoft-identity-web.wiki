@@ -7,7 +7,7 @@
 - Instead of doing it yourself, your web API will call a service (another web API) that will handle all this.
 
 For instance, assuming this generic service is running on https://localhost:7156:
-- to call a downstream Web API which is described in the configuration as "Api2", with the JSon content: `{ "property": "value"}`
+- to call a downstream Web API which is described in the configuration as "Api2", with the Json content: `{ "property": "value"}`
 
   ```curl
    curl -X 'GET' \
