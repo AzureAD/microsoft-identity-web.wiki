@@ -4,9 +4,15 @@
 
 - You have a web API written in any language
 - Your web API receives a token and wants to validate it, and call downstream web APIs
-- Instead of doing it yourself, your web API will call a service (another web API) that will handle all this for you web API.
+- Instead of doing it yourself, your web API will call a service (another web API) that will handle all this.
 
-This article explains how you can implement such a service, using Microsoft.Identity.Web 2.x
+For instance, assuming this generic service is running on https://localhost:7156:
+- to call a downstream Web API which is described in the configuration as "Api2", with the JSon content: `{ "property": "value"}`
+  `https://localhost:7156/DownstreamApi?serviceName=Api2&input=%7B%22property%22%3A%20%22value%22%7D`
+- to get an authorization header for the API described in the configuration as "Api2":
+  `https://localhost:7156/AuthorizationHeader?serviceName=Api2`
+
+This article explains how you can implement such a service, using Microsoft.Identity.Web 2.x.
 
 ## Generic service
 
