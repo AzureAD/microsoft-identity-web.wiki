@@ -69,7 +69,8 @@ The program.cs is a classical .NET 7 program.cs for a web API with a couple of a
   builder.Configuration.GetSection("DownstreamApis").Bind(downstreamApiOptions);
   foreach (var options in downstreamApiOptions)
   {
-    builder.Services.AddDownstreamApi(options.Key, builder.Configuration.GetSection($"DownstreamApis:{options.Key}"));
+    builder.Services.AddDownstreamApi(options.Key, 
+                                      builder.Configuration.GetSection($"DownstreamApis:{options.Key}"));
   }
   ```
 
@@ -96,7 +97,8 @@ Dictionary<string, DownstreamApiOptions> downstreamApiOptions = new Dictionary<s
 builder.Configuration.GetSection("DownstreamApis").Bind(downstreamApiOptions);
 foreach (var options in downstreamApiOptions)
 {
-    builder.Services.AddDownstreamApi(options.Key, builder.Configuration.GetSection($"DownstreamApis:{options.Key}"));
+    builder.Services.AddDownstreamApi(options.Key,
+                                      builder.Configuration.GetSection($"DownstreamApis:{options.Key}"));
 }
 
 builder.Services.AddControllers();
@@ -151,7 +153,7 @@ public class DownstreamApi : ControllerBase
     private readonly IDownstreamApi _downstreamApi;
 
     public DownstreamApi(ILogger<DownstreamApi> logger,
-                                     IDownstreamApi downstreamApi)
+                         IDownstreamApi downstreamApi)
     {
         _logger = logger;
         _downstreamApi = downstreamApi;
@@ -168,15 +170,18 @@ public class DownstreamApi : ControllerBase
     [HttpGet(Name = "CallDownstreamWebApi")]
     public async Task<string> CallDownstreamWebApi(string serviceName, string input)
     {
-        using var response = await _downstreamApi.CallApiAsync(serviceName, content:new StringContent(input)).ConfigureAwait(false);
+        using var response = await _downstreamApi.CallApiAsync(serviceName, 
+                                                               content:new StringContent(input)).ConfigureAwait(false);
         if (response.StatusCode == System.Net.HttpStatusCode.OK)
         {
-            var apiResult = await response.Content.ReadAsStringAsync().ConfigureAwait(false);
+            var apiResult = await response.Content.ReadAsStringAsync()
+                                                  .ConfigureAwait(false);
             return apiResult;
         }
         else
         {
-            var error = await response.Content.ReadAsStringAsync().ConfigureAwait(false);
+            var error = await response.Content.ReadAsStringAsync()
+                                              .ConfigureAwait(false);
             throw new HttpRequestException($"Invalid status code in the HttpResponseMessage: {response.StatusCode}: {error}");
         }
     }
