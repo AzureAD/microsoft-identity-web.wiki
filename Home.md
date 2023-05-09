@@ -58,6 +58,7 @@ Date | Release | Blog post| Main features
 *(Not Started)* | *Microsoft Identity Web vFuture* | |
 *(Next/In progress)* | [See milestones](https://github.com/AzureAD/microsoft-identity-web/milestones) | |
 *Releases* | [All releases](https://github.com/AzureAD/microsoft-identity-web/releases) |   | 
+May 5th | [2.10.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/2.10.0) | | Improved logging in downstream API, CIAM updates, and OBO support for composite tokens, plus update to Wilson 6.30.
 April 14th | [2.9.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/2.9.0) | | A workaround to address a [breaking change in ASP.NET Core 6](https://github.com/dotnet/razor/issues/7577) with the Razor pages & update to MSAL.NET 4.53 and Wilson 6.29.
 April 14th | [2.8.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/2.8.0) | | ID Web works with Authority in place of Tenant ID and Domain, ID Web now supports CIAM authorities.
 March 30th | [2.7.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/2.7.0) | | `MicrosoftIdentityAppCallsWebApiAuthenticationBuilder` is now available on netstandard2.0, Id Web now supports expressing the cache key used for serializing/deserializing, bug fixes.
