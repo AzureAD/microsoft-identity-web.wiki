@@ -238,7 +238,7 @@ A web API that accepts daemon applications needs to:
 
 ```CSharp
 [Authorize]
-[RequiredScopesOrAppPermission(AppPermission= new []{"access_as_app"})]
+[RequiredScopeOrAppPermission(AppPermission= new []{"access_as_app"})]
 public class HomeController : Controller
 {
   public async Task<IActionResult> Action()
