@@ -19,7 +19,7 @@ The rest of the article provides more details.
 
 ## Example
 
-See [this developer test app](https://github.com/AzureAD/microsoft-identity-web/tree/master/tests/MultipleAuthSchemes), which shows how to have both an Azure AD B2C and Azure AD sign-in in the same app. 
+See [this developer test app](https://github.com/AzureAD/microsoft-identity-web/tree/master/tests/DevApps/MultipleAuthSchemes), which shows how to have both an Azure AD B2C and Azure AD sign-in in the same app. 
 
 ### appsettings.json
 
@@ -90,7 +90,7 @@ For the AAD sign-in, the web app will call Microsoft Graph, and for AzureAD B2C,
 
 #### Example 
 
-For the [MultipleAuthSchemes](https://github.com/AzureAD/microsoft-identity-web/tree/master/tests/MultipleAuthSchemes) test app, there are two Home controllers. The one for B2C will now specify the authentication scheme in the Authorize attribute, as this is not the default authorization scheme, and it will pass-in the authentication scheme to the methods acquiring tokens or calling the downstream API (`IDownstreamWebApi`)
+For the [MultipleAuthSchemes](https://github.com/AzureAD/microsoft-identity-web/tree/master/tests/DevApps/MultipleAuthSchemes) test app, there are two Home controllers. The one for B2C will now specify the authentication scheme in the Authorize attribute, as this is not the default authorization scheme, and it will pass-in the authentication scheme to the methods acquiring tokens or calling the downstream API (`IDownstreamWebApi`)
 
 ```csharp
     [Authorize(AuthenticationSchemes = "B2C")]
