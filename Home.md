@@ -58,6 +58,7 @@ Date | Release | Blog post| Main features
 *(Not Started)* | *Microsoft Identity Web vFuture* | |
 *(Next/In progress)* | [See milestones](https://github.com/AzureAD/microsoft-identity-web/milestones) | |
 *Releases* | [All releases](https://github.com/AzureAD/microsoft-identity-web/releases) |   | 
+June 15th | [2.12.2](https://github.com/AzureAD/microsoft-identity-web/releases/tag/2.12.2) | | Support for MS Graph SDK v5 via Microsoft.Identity.Web.GraphServiceClient and Microsoft.Identity.Web.GraphServiceClientBeta. See [Readme.md](https://github.com/AzureAD/microsoft-identity-web/blob/master/src/Microsoft.Identity.Web.GraphServiceClient/Readme.md) for details.
 May 15th | [2.11.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/2.11.0) | | Support for [trimming](https://learn.microsoft.com/en-us/dotnet/core/deploying/trimming/trim-self-contained), Update to MSAL.NET 4.54.0
 May 5th | [2.10.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/2.10.0) | | Improved logging in downstream API, CIAM updates, and OBO support for composite tokens, plus update to Wilson 6.30.
 April 14th | [2.9.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/2.9.0) | | A workaround to address a [breaking change in ASP.NET Core 6](https://github.com/dotnet/razor/issues/7577) with the Razor pages & update to MSAL.NET 4.53 and Wilson 6.29.
