@@ -40,7 +40,7 @@ Audience: users to sign-in:
 
 | Application   | Audience                                     | Dotnet new command                     |
 |---------------|----------------------------------------------|----------------------------------------|
-| Web API       | AAD - single tenant      | `dotnet new webapi2 --auth SingleAuth`    |
+| Web API       | AAD - single tenant      | `dotnet new webapi2 --auth SingleOrg`    |
 | Web API       | B2C             | `dotnet new webapi2 --auth IndividualB2C` |
 | Razor Web app | AAD - single tenant      | `dotnet new webapp2 --auth SingleOrg`     |
 | Razor Web app | AAD + MSA | `dotnet new webapp2 --auth MultiOrg`      |
