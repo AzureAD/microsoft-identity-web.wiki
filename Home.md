@@ -56,8 +56,9 @@ For details see [Web app templates](web-app-template) and [Web API templates](we
 Date | Release | Blog post| Main features
 ------| ------- | ---------| ---------
 *(Not Started)* | *Microsoft Identity Web vFuture* | |
-*(Next/In progress)* | [See milestones](https://github.com/AzureAD/microsoft-identity-web/milestones) | |
+*(Next/In progress)* | [See milestones](https://github.com/AzureAD/microsoft-identity-web/milestones) | | Update to Abstractions 5.0.0 and Bug fixes
 *Releases* | [All releases](https://github.com/AzureAD/microsoft-identity-web/releases) |   | 
+September 21st | [3.14.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/3.14.0) | | Bug fixes and package updates
 September 7th | [2.13.4](https://github.com/AzureAD/microsoft-identity-web/releases/tag/2.13.4) | | Bug fixes and package updates
 August 16th | [2.13.3](https://github.com/AzureAD/microsoft-identity-web/releases/tag/2.13.3) | | Addressed issues [#2351](https://github.com/AzureAD/microsoft-identity-web/issues/2351) and [#2371](https://github.com/AzureAD/microsoft-identity-web/issues/2371), updated Wilson to 7.0.0-preview2, and ASP.NET Core 3.1 as well as Net 5+ now use the DefaultTokenAcquisitionHost instead of the Asp.NET specific corollary.
 June 15th | [2.12.2](https://github.com/AzureAD/microsoft-identity-web/releases/tag/2.12.2) | | Support for MS Graph SDK v5 via Microsoft.Identity.Web.GraphServiceClient and Microsoft.Identity.Web.GraphServiceClientBeta. See [Readme.md](https://github.com/AzureAD/microsoft-identity-web/blob/master/src/Microsoft.Identity.Web.GraphServiceClient/Readme.md) for details.
