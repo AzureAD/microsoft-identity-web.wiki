@@ -426,6 +426,47 @@ microsoftIdentityOptions.ClientCertificates = new CertificateDescription[] {
 </tr>
 </table>
 
+### Observing client certificates
+
+As you probably know, if you provide a description of where Microsoft.Identity.Web can get the client certificates, instead of providing the certificate yourself, Microsoft.Identity.Web can rotate a certificate when it expires, by attempting once to get a new version from the same location.
+
+Some of you requested a way to know:
+- which client certificate is selected by Microsoft.Identity.Web token acquirer
+- when a certificate is un-selected (rotated)
+
+In Microsoft.Identity.Web 2.15.0, we introduced an experimental API (meaning to get feedback, could change in the future without taking a major version change), that provides this observability.
+
+The way to use it is:
+- Create an implementation of `ICertificatesObserver`. When Microsoft.Identity.Web selects a certificate (from the credential description collection), or un-selects one (because it was rejected by the Identity provider), the `OnClientCertificateChanged` method will be called.
+
+  ```csharp
+     void ICertificatesObserver.OnClientCertificateChanged(CertificateChangeEventArg e)
+     {
+       switch (e.Action)
+       {
+           case CerticateObserverAction.Selected:
+               currentCertificate = e.Certificate;
+               // Log what you want, or change the description
+               break;
+
+           case CerticateObserverAction.Deselected:
+               currentCertificate = null;
+                // Log what you want (from e.Certificate), or change the description (e.Description)
+               break;
+       }
+     }
+  ```
+
+- Add it to the service collection:
+  ```csharp
+  tokenAcquirerFactory.Services.AddSingleton<ICertificatesObserver>(this);
+  ```
+ 
+Here are the types used for this observability.
+
+<img width="497" alt="image" src="https://github.com/AzureAD/microsoft-identity-web/assets/13203188/93d0b1ea-1c04-4eeb-9972-27daf27fbcd6">
+
+
 ### Microsoft Identity Web classes used for certificate management
 
 This is a class diagram showing how the classes involved in certificate management in Microsoft.Identity.Web are articulated:
