@@ -23,6 +23,7 @@ Table of contents:
     - [Getting certificates from Key Vault](#getting-certificates-from-key-vault)
     - [Specifying certificates](#specifying-certificates)
     - [Microsoft Identity Web classes used for certificate management](#microsoft-identity-web-classes-used-for-certificate-management)
+  - [Observability of client certificates](https://github.com/AzureAD/microsoft-identity-web/wiki/Certificates#observing-client-certificates)
 
 ## Client certificates
 
