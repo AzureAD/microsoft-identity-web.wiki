@@ -473,3 +473,14 @@ Here are the types used for this observability.
 This is a class diagram showing how the classes involved in certificate management in Microsoft.Identity.Web are articulated:
 
   ![image](https://user-images.githubusercontent.com/13203188/84315481-06f7af00-ab6a-11ea-85fd-2aa615f79520.png)
+
+## Troubleshooting 
+
+Certificates can be expired which can result in the errors: 
+  ```text
+  IDW10501: Exception acquiring token for a confidential client. 
+  IDW10109: All client certificates passed to the configuration have expired or can't be loaded.
+  ```
+You can be logged into Visual Studio, but with expired credentials. Click "account settings" in Visual Studio to view whether your credentials have expired. You may have to re-enter your credentials to resolve this issue.
+
+![image](https://github.com/AzureAD/microsoft-identity-web/assets/69649063/4c8db38b-da3d-4a24-9a1e-b5e4b9ff4fc9)
