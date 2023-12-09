@@ -23,7 +23,7 @@ See [Why use Microsoft.Identity.Web?](Microsoft-Identity-Web-basics)
 
 #### Microsoft.Identity.Web NuGet package
 
-Microsoft.Identity.Web is available as a NuGet package ([Microsoft.Identity.Web](https://www.nuget.org/packages?q=microsoft.identity.web)) for .NET Core 3.1 and .NET 5.0. Web apps can also use the ([Microsoft.Identity.Web.UI](https://www.nuget.org/packages?q=microsoft.identity.web.ui)) NuGet package
+Microsoft.Identity.Web is available as a NuGet package ([Microsoft.Identity.Web](https://www.nuget.org/packages?q=microsoft.identity.web)) for .NET Core 3.1 and .NET 5.0+. Web apps can also use the ([Microsoft.Identity.Web.UI](https://www.nuget.org/packages?q=microsoft.identity.web.ui)) NuGet package
 
 #### ASP .NET Core web app and web API project templates
 
