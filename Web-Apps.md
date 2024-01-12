@@ -1,6 +1,6 @@
 ## Using Microsoft.Identity.Web to protect ASP.NET Core web apps
 
-Microsoft identity web supports ASP.NET Core web apps that sign-in users in Azure AD, and Azure AD B2c. Optionally these apps can call downstream web APIs.
+Microsoft identity web supports ASP.NET Core web apps that sign-in users in Microsoft Entra ID, Azure AD B2C, and Microsoft Entra External IDs. Optionally these apps can call downstream web APIs. Web apps typically run on a server and serve HTML pages.
 
 ## Create a new ASP.NET core web app
 
@@ -12,7 +12,7 @@ You can create a web app that sign-in users. You can also add the capability of 
 
 |              |                Add web app               |   calls graph   |                  call downstream API                  |
 |--------------|:----------------------------------------:|:---------------:|:-----------------------------------------------------:|
-| Azure AD     | `dotnet new webapp --auth SingleOrg`     | `--calls-graph` | `--called-api-scopes <scopes> --called-api-url <url>` |
+| Entra ID or Entra External IDs  | `dotnet new webapp --auth SingleOrg`     | `--calls-graph` | `--called-api-scopes <scopes> --called-api-url <url>` |
 | Azure AD B2C | `dotnet new webapp --auth IndividualB2C` |       N/A       | `--called-api-scopes <scopes> --called-api-url <url>` |
 
 ex:
