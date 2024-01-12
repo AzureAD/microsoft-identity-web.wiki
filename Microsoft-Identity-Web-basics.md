@@ -4,21 +4,19 @@ Microsoft Identity Web provides the glue between the ASP.NET Core middleware and
 
 Microsoft Identity Web leverages [Microsoft Authentication Library (MSAL)](https://github.com/azuread/microsoft-authentication-library-for-dotnet), which fetches the tokens and provides token cache extensibility.
 
-When you run:
+When you run the following commands:
 
    `dotnet new webapp --auth` or `dotnet new webapi --auth`
 
 the ASP.NET Core application that is produced uses Microsoft.Identity.Web
 
-> Microsoft.Identity.Web is a simpler way to use Azure AD in ASP.NET Core web apps and web APIs. It doesn't replace ASP.NET Identity in any way, it doesn't replace AddOpenIdConnect, AddJwtBearer or AddCookie or any of the lower level primitives, but it uses and configure them correctly for Azure AD. It doesn't work with non-Azure identity providers. It replaces AzureAD.UI and AzureADB2C.UI which are obsolete in .NET 5.0
+In the same way, when you use the File | New project and choose ASP.NET Core web app, or ASP.NET Core web API in Visual Studio, this produces apps that use Microsoft.Identity.Web.
 
-## Microsoft.Identity.Web provides project templates
 
-Microsoft.Identity.Web project templates bring many features that were not available in ASP.NET Core 3.1 project templates
+> Historical perspective
+> Microsoft.Identity.Web is a simpler way to use Azure AD in ASP.NET Core web apps and web APIs. It doesn't replace ASP.NET Identity in any way, it doesn't replace AddOpenIdConnect, AddJwtBearer or AddCookie or any of the lower level primitives, but it uses and configure them correctly for Azure AD. It doesn't work with non-Azure identity providers. It also replaced AzureAD.UI and AzureADB2C.UI which were obsoleted in .NET 5.0
 
-![image](https://user-images.githubusercontent.com/19942418/125811549-88eedf0f-81ab-456e-9503-3393a5ba0306.png)
-
-Here are the available project templates: 
+Here are the available project templates and options: 
 
 ![image](https://user-images.githubusercontent.com/13203188/107696478-4acf2500-6cb2-11eb-9e78-2f211cd3f6ab.png)
 
