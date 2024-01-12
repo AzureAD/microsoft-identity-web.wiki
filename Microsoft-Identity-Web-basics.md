@@ -16,7 +16,7 @@ In the same way, when you use the File | New project and choose ASP.NET Core web
 > Historical perspective
 > Microsoft.Identity.Web is a simpler way to use Azure AD in ASP.NET Core web apps and web APIs. It doesn't replace ASP.NET Identity in any way, it doesn't replace AddOpenIdConnect, AddJwtBearer or AddCookie or any of the lower level primitives, but it uses and configure them correctly for Azure AD. It doesn't work with non-Azure identity providers. It also replaced AzureAD.UI and AzureADB2C.UI which were obsoleted in .NET 5.0
 
-Here are the available project templates and options: 
+Here are the available ASP.NET Core project templates and options you can use to create applications: 
 
 ![image](https://user-images.githubusercontent.com/13203188/107696478-4acf2500-6cb2-11eb-9e78-2f211cd3f6ab.png)
 
