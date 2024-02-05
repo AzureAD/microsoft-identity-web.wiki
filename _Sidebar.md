@@ -48,6 +48,7 @@
 #### Daemon scenario
 - [Daemon scenarios](daemon-scenarios)
 - [Worker calling APIs](worker‐app‐calling‐downstream‐apis)
+- [Calling APIs with Managed Identity](calling-apis-with-managed-identity)
 
 ### Advanced topics
 - [Customization](customization)
