@@ -47,6 +47,7 @@
 
 #### Daemon scenario
 - [Daemon scenarios](daemon-scenarios)
+- [Worker](worker)
 
 ### Advanced topics
 - [Customization](customization)
