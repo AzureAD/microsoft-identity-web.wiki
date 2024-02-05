@@ -31,6 +31,7 @@ To create a worker app calling downstream APIs:
    ```
      
    2.2. Update the appsettings.json file (with the usual format for a daemon app)
+        For instance this will call the Microsoft Graph users API on behalf of the app, to get the number of users in the tenant
 
    ```json
    {
