@@ -47,7 +47,7 @@
 
 #### Daemon scenario
 - [Daemon scenarios](daemon-scenarios)
-- [Worker](worker)
+- [Worker calling APIs](worker‐app‐calling‐downstream‐apis)
 
 ### Advanced topics
 - [Customization](customization)
