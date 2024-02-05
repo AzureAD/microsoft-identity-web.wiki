@@ -30,7 +30,41 @@ To create a worker app calling downstream APIs:
    </Project>
    ```
      
-   2.2. Update the Program.cs with the authentication part:
+   2.2. Update the appsettings.json file (with the usual format for a daemon app)
+
+   ```json
+   {
+    "AzureAd": {
+      "Instance": "https://login.microsoftonline.com/",
+      "TenantId": "msidentitysamplestesting.onmicrosoft.com",
+      "ClientId": "6af093f3-b445-4b7a-beae-046864468ad6",
+      "ClientCredentials": [
+        {
+          "SourceType": "KeyVault",
+          "KeyVaultUrl": "https://webappsapistests.vault.azure.net",
+          "KeyVaultCertificateName": "Self-Signed-5-5-22"
+        }
+      ]
+    },
+
+   "MyWebApi": {
+    "BaseUrl": "https://graph.microsoft.com/v1.0",
+    "RelativePath": "/users",
+    "RequestAppToken": true,
+    "Scopes": [ "https://graph.microsoft.com/.default" ]
+   },
+
+   "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.Hosting.Lifetime": "Information"
+     }
+    }
+   }
+   ```
+
+
+   2.3. Update the Program.cs with the authentication part:
 
    ```diff
    using ContosoWorker;
@@ -64,7 +98,7 @@ To create a worker app calling downstream APIs:
    host.Run();
    ```
 
-   2.3. Inject and use IDownstreamApi and/or GraphServiceClient from the worker itself:
+   2.4. Inject and use IDownstreamApi and/or GraphServiceClient from the worker itself:
 
    ```diff
    + using Microsoft.Identity.Abstractions;
