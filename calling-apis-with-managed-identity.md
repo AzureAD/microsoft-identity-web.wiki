@@ -143,8 +143,8 @@ Console.WriteLine($"result = {result?.Count()}");
 ```
 
 
-#### with IAuthorizationProvider, TokenAcquirer, and Microsoft Graph SDK
+#### with IAuthorizationProvider, and Microsoft Graph SDK
 
-You'd do the same when using IAuthorizationProvider.GetAuthorizationProvider for app.
-With MicrosoftGraph, you would use the .WithTokenAcquisitionOptions()
+You'd do the same when using `IAuthorizationProvider.GetAuthorizationProviderForApp`.
+With MicrosoftGraph, you would use the .WithTokenAcquisitionOptions().
 
