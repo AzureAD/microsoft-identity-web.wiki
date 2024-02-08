@@ -1,10 +1,10 @@
 # Calling APIs with Managed Identity
 
-Starting from Microsoft.Identity.Web version 2.17.0, your apps can use a managed identity to acquire a security token, call a downstream API (or Microsoft Graph) using managed identity. This works with both system-assigned and user-assigned IDs. If you'd like to learn more about managed identities for Azure resources, [click here](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview).
+Starting from Microsoft.Identity.Web version 2.17.0, apps can use managed identities to acquire a security token, call a downstream API, and/or call Microsoft Graph. This works with both system-assigned and user-assigned identities. If you'd like to learn more about managed identities for Azure resources, [click here](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview).
 
-## Usual daemon app 
+## Daemon App Example Without Managed Identity 
 
-In a daemon application, you can call a downstream API on behalf you the client itself with the following code. For details see [daemon console app calling your own API](https://github.com/Azure-Samples/active-directory-dotnetcore-daemon-v2/tree/master/2-Call-OwnApi)
+The below code is for a simple daemon application to call a downstream API on behalf of the client itself. For more details see [daemon console app calling your own API](https://github.com/Azure-Samples/active-directory-dotnetcore-daemon-v2/tree/master/2-Call-OwnApi)
 
 ```csharp
 ﻿// More here ..
@@ -56,16 +56,15 @@ the appsettings.json is something like the following:
 }
 ```
 
-## Using managed identity
+## Daemon App Example With Managed Identity 
 
-If you want to access an Azure resource using managed identity, the recommended way is to use the Azure SDK. See [DefaultAzureCredentials]() for instance.
+If you want to access an Azure resource using a managed identity, the recommended way is to use the Azure SDK instead of Id Web. See [DefaultAzureCredentials]() for more information.
 
-If you use managed identity to call your own the downstream API, the API will be called no longer on behalf of the client app, but of the managed identity (associated with the Azure compute (VM, function, etc ..) running the app.
-You can specify the managed identity by configuration, or by code, and for a system assigned managed identity, or a user assigned managed identity.
+However, if you use managed identity to call your own downstream API, the API will no longer be called on behalf of the client app, but on behalf of the managed identity (associated with the Azure compute (VM, function, etc ..) running the app. In Microsoft.Identity.Web a managed identity is specified by either configuration or code as shown in the examples below.
 
 ### From the configuration
 
-To Specify to use a managed identity instead of the application itself, change the configuration file like the following:
+To use a managed identity for authentication via configuration, you'll alter the configuration file (usually appsettings.json) 
 
 #### User assigned managed identity
 
