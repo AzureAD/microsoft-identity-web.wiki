@@ -2,4 +2,98 @@
 
 From Microsoft.Identity.Web 2.17.0, you can now acquire a token for the app, or call a downstream API (or Microsoft Graph) using managed identity.
 
-See [PR 2650](https://github.com/AzureAD/microsoft-identity-web/pull/2650)
+## Usual daemon app 
+
+In a daemon application, you can call a downstream API on behalf you the client itself with the following code. For details see [daemon console app calling your own API](https://github.com/Azure-Samples/active-directory-dotnetcore-daemon-v2/tree/master/2-Call-OwnApi)
+
+```csharp
+﻿// More here ..
+
+// Get the Token acquirer factory instance. By default it reads an appsettings.json
+// file if it exists in the same folder as the app (make sure that the 
+// "Copy to Output Directory" property of the appsettings.json file is "Copy if newer").
+var tokenAcquirerFactory = TokenAcquirerFactory.GetDefaultInstance();
+
+// Create a downstream API service named 'MyApi' which comes loaded with several
+// utility methods to make HTTP calls to the DownstreamApi configurations found
+// in the "MyWebApi" section of your appsettings.json file.
+tokenAcquirerFactory.Services.AddDownstreamApi("MyApi",
+    tokenAcquirerFactory.Configuration.GetSection("MyWebApi"));
+var sp = tokenAcquirerFactory.Build();
+
+// Extract the downstream API service from the 'tokenAcquirerFactory' service provider.
+var api = sp.GetRequiredService<IDownstreamApi>();
+
+// You can use the API service to make direct HTTP calls to your API. Token
+// acquisition is handled automatically based on the configurations in your
+// appsettings.json file.
+var result = await api.GetForAppAsync<IEnumerable<TodoItem>>("MyApi");
+Console.WriteLine($"result = {result?.Count()}");
+```
+
+the appsettings.json is something like the following:
+
+```json
+{
+	"AzureAd": {
+		"Instance": "https://login.microsoftonline.com/",
+		"TenantId": "[Enter here the tenantID or domain name for your Azure AD tenant]",
+		"ClientId": "[Enter here the ClientId for your application]",
+		"ClientCredentials": [
+			{
+				"SourceType": "ClientSecret",
+				"ClientSecret": "[Enter here a client secret for your application]"
+			}
+		]
+	},
+
+	"MyWebApi": {
+		"BaseUrl": "https://localhost:44372/",
+		"RelativePath": "api/TodoList",
+		"RequestAppToken": true,
+		"Scopes": [ "[Enter here the scopes for your web API]" ]  // . E.g. 'api://<API_APPLICATION_ID>/.default'
+	}
+}
+```
+
+## Using managed identity
+
+To use managed identity, the downstream API will be called no longer on behalf of the client app, but of the managed identity (associated with the Azure compute (VM, function, etc ..) running the app.
+You can specify the managed identity by configuration, or by code, and for a system assigned managed identity, or a user assigned managed identity.
+
+### From the configuration
+
+To Specify to use a managed identity instead of the application itself, change the configuration file like the following:
+
+```diff
+{
+	"AzureAd": {
+-		"Instance": "https://login.microsoftonline.com/",
+-		"TenantId": "[Enter here the tenantID or domain name for your Azure AD tenant]",
+-		"ClientId": "[Enter here the ClientId for your application]",
+-		"ClientCredentials": [
+-			{
+-				"SourceType": "ClientSecret",
+-				"ClientSecret": "[Enter here a client secret for your application]"
+-			}
+-		]
+	},
+
+	"MyWebApi": {
+		"BaseUrl": "https://localhost:44372/",
+		"RelativePath": "api/TodoList",
+		"RequestAppToken": true,
++                "TokenAcquisitionOptions": {
++                   "ManagedIdentity: {
++                     "UserAssignedClientId": "GUID-of-the-user-assigned-managed-identity"
++                   }
++                }
+		"Scopes": [ "[Enter here the scopes for your web API]" ]  // . E.g. 'api://<API_APPLICATION_ID>/.default'
+	}
+}
+```
+
+the code itself does not change.
+
+
+
