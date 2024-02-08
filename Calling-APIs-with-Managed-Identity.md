@@ -1,6 +1,6 @@
-# Calling APIs with managed identity.
+# Calling APIs with Managed Identity
 
-From Microsoft.Identity.Web 2.17.0, you can now acquire a token for the app, or call a downstream API (or Microsoft Graph) using managed identity.
+Starting from Microsoft.Identity.Web version 2.17.0, your apps can use a managed identity to acquire a security token, call a downstream API (or Microsoft Graph) using managed identity. This works with both system-assigned and user-assigned IDs. If you'd like to learn more about managed identities for Azure resources, [click here](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview).
 
 ## Usual daemon app 
 
