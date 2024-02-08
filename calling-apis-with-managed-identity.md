@@ -35,24 +35,24 @@ the appsettings.json is something like the following:
 
 ```json
 {
-	"AzureAd": {
-		"Instance": "https://login.microsoftonline.com/",
-		"TenantId": "[Enter here the tenantID or domain name for your Azure AD tenant]",
-		"ClientId": "[Enter here the ClientId for your application]",
-		"ClientCredentials": [
-			{
-				"SourceType": "ClientSecret",
-				"ClientSecret": "[Enter here a client secret for your application]"
-			}
-		]
-	},
+ "AzureAd": {
+   "Instance": "https://login.microsoftonline.com/", 
+   "TenantId": "[Enter here the tenantID or domain name for your Azure AD tenant]",
+   "ClientId": "[Enter here the ClientId for your application]",
+   "ClientCredentials": [
+    {
+       "SourceType": "ClientSecret",
+       "ClientSecret": "[Enter here a client secret for your application]"
+    }
+   ]
+    },
 
-	"MyWebApi": {
-		"BaseUrl": "https://localhost:44372/",
-		"RelativePath": "api/TodoList",
-		"RequestAppToken": true,
-		"Scopes": [ "[Enter here the scopes for your web API]" ]  // . E.g. 'api://<API_APPLICATION_ID>/.default'
-	}
+    "MyWebApi": {
+       "BaseUrl": "https://localhost:44372/",
+       "RelativePath": "api/TodoList",
+       "RequestAppToken": true,
+       "Scopes": [ "[Enter here the scopes for your web API]" ]  // . E.g. 'api://<API_APPLICATION_ID>/.default'
+    }
 }
 ```
 
@@ -67,29 +67,29 @@ To Specify to use a managed identity instead of the application itself, change t
 
 ```diff
 {
-	"AzureAd": {
--		"Instance": "https://login.microsoftonline.com/",
--		"TenantId": "[Enter here the tenantID or domain name for your Azure AD tenant]",
--		"ClientId": "[Enter here the ClientId for your application]",
--		"ClientCredentials": [
--			{
--				"SourceType": "ClientSecret",
--				"ClientSecret": "[Enter here a client secret for your application]"
--			}
--		]
-	},
+ "AzureAd": {
+-   "Instance": "https://login.microsoftonline.com/", 
+-   "TenantId": "[Enter here the tenantID or domain name for your Azure AD tenant]",
+-   "ClientId": "[Enter here the ClientId for your application]",
+-   "ClientCredentials": [
+-    {
+-       "SourceType": "ClientSecret",
+-       "ClientSecret": "[Enter here a client secret for your application]"
+-    }
+-   ]
+    },
 
-	"MyWebApi": {
-		"BaseUrl": "https://localhost:44372/",
-		"RelativePath": "api/TodoList",
-		"RequestAppToken": true,
-+                "TokenAcquisitionOptions": {
-+                   "ManagedIdentity: {
-+                     "UserAssignedClientId": "GUID-of-the-user-assigned-managed-identity"
-+                   }
-+                }
-		"Scopes": [ "[Enter here the scopes for your web API]" ]  // . E.g. 'api://<API_APPLICATION_ID>/.default'
-	}
+    "MyWebApi": {
+       "BaseUrl": "https://localhost:44372/",
+       "RelativePath": "api/TodoList",
+       "RequestAppToken": true,
++      "TokenAcquisitionOptions": {
++         "ManagedIdentity: {
++             "UserAssignedClientId": "GUID-of-the-user-assigned-managed-identity"
++         }
++       }
+       "Scopes": [ "[Enter here the scopes for your web API]" ]  // . E.g. 'api://<API_APPLICATION_ID>/.default'
+    }
 }
 ```
 
