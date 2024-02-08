@@ -58,12 +58,29 @@ the appsettings.json is something like the following:
 
 ## Using managed identity
 
-To use managed identity, the downstream API will be called no longer on behalf of the client app, but of the managed identity (associated with the Azure compute (VM, function, etc ..) running the app.
+If you want to access an Azure resource using managed identity, the recommended way is to use the Azure SDK. See [DefaultAzureCredentials]() for instance.
+
+If you use managed identity to call your own the downstream API, the API will be called no longer on behalf of the client app, but of the managed identity (associated with the Azure compute (VM, function, etc ..) running the app.
 You can specify the managed identity by configuration, or by code, and for a system assigned managed identity, or a user assigned managed identity.
 
 ### From the configuration
 
 To Specify to use a managed identity instead of the application itself, change the configuration file like the following:
+
+#### User assigned managed identity
+
+To specify a user assigned managed identity, use the following configuration in the downstream API, or authorization header provider options.
+
+
+```json
+  "AcquireTokenOptions": {
+    "ManagedIdentity: {
+      "UserAssignedClientId": "GUID-of-the-user-assigned-managed-identity"
+    }
+  }
+```
+
+for instance, our daemon app becomes.
 
 ```diff
 {
@@ -83,7 +100,7 @@ To Specify to use a managed identity instead of the application itself, change t
        "BaseUrl": "https://localhost:44372/",
        "RelativePath": "api/TodoList",
        "RequestAppToken": true,
-+      "TokenAcquisitionOptions": {
++      "AcquireTokenOptions": {
 +         "ManagedIdentity: {
 +             "UserAssignedClientId": "GUID-of-the-user-assigned-managed-identity"
 +         }
@@ -95,5 +112,39 @@ To Specify to use a managed identity instead of the application itself, change t
 
 the code itself does not change.
 
+#### System assigned managed identity
 
+To use a system assigned managed identity, do the same as above, but don't specify the line with `UserAssignedClientId`:
+
+```json
+      "AcquireTokenOptions": {
+         "ManagedIdentity: {
+         }
+       }
+```
+
+### Specifying managed identity by code
+
+#### with IDownstreamApi
+
+```diff
+var api = sp.GetRequiredService<IDownstreamApi>();
+- var result = await api.GetForAppAsync<IEnumerable<TodoItem>>("MyApi"); 
++ var result = await api.GetForAppAsync<IEnumerable<TodoItem>>("MyApi", 
++      options => {
++          options.AcquireTokenOptions = new ()
++          {
++            ManagedIdentity = new() {
++            // UserAssignedClientId = "GUID-of-the-user-assigned-managed-identity"
++          }
++        }
++      });
+Console.WriteLine($"result = {result?.Count()}");
+```
+
+
+#### with IAuthorizationProvider, TokenAcquirer, and Microsoft Graph SDK
+
+You'd do the same when using IAuthorizationProvider.GetAuthorizationProvider for app.
+With MicrosoftGraph, you would use the .WithTokenAcquisitionOptions()
 
