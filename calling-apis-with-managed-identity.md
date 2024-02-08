@@ -135,7 +135,7 @@ var api = sp.GetRequiredService<IDownstreamApi>();
 +          options.AcquireTokenOptions = new ()
 +          {
 +            ManagedIdentity = new() {
-+            // UserAssignedClientId = "GUID-of-the-user-assigned-managed-identity"
++            // UserAssignedClientId = "GUID-of-the-user-assigned-managed-identity" if needed.
 +          }
 +        }
 +      });
@@ -143,8 +143,27 @@ Console.WriteLine($"result = {result?.Count()}");
 ```
 
 
-#### with IAuthorizationProvider, and Microsoft Graph SDK
+#### With IAuthorizationProvider, and Microsoft Graph SDK
 
-You'd do the same when using `IAuthorizationProvider.GetAuthorizationProviderForApp`.
-With MicrosoftGraph, you would use the .WithTokenAcquisitionOptions().
+You'd do the same when using [IAuthorizationProvider.GetAuthorizationProviderForApp()](https://github.com/AzureAD/microsoft-identity-abstractions-for-dotnet/blob/f3328d9b3527baefb93d1957d82ef3bc529dfa13/src/Microsoft.Identity.Abstractions/DownstreamApi/IAuthorizationHeaderProvider.cs#L48C22-L52).
+
+With MicrosoftGraph, you would use the .WithTokenAcquisitionOptions():
+
+```csharp
+var users = await _graphServiceClient.Users.GetAsync(r =>
+ {
+     r.Options.WithAuthenticationOptions(o =>
+     {
+         // Specify scopes for the request
+         o.Scopes = new string[] { "https://graph.microsoft.com/.default" };
+
+         // Specify the ASP.NET Core authentication scheme if needed (in the case
+         // of multiple authentication schemes)
+         o.AcquireTokenOptions.ManagedIdentity = new()
+         {
+           // UserAssignedClientId = "GUID-of-the-user-assigned-managed-identity"
+         }
+     });
+ });
+```
 
