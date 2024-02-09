@@ -58,17 +58,17 @@ the appsettings.json is something like the following:
 
 ## Daemon App Example With Managed Identity 
 
-If you want to access an Azure resource using a managed identity, the recommended way is to use the Azure SDK instead of Id Web. See [DefaultAzureCredentials]() for more information.
+If you want to access an Azure resource using a managed identity, the recommended way is to use the Azure SDK instead of Id Web. See [DefaultAzureCredentials](https://learn.microsoft.com/en-us/dotnet/api/azure.identity.defaultazurecredential?view=azure-dotnet) for more information.
 
 However, if you use managed identity to call your own downstream API, the API will no longer be called on behalf of the client app, but on behalf of the managed identity (associated with the Azure compute (VM, function, etc ..) running the app. In Microsoft.Identity.Web a managed identity is specified by either configuration or code as shown in the examples below.
 
 ### From the configuration
 
-To use a managed identity for authentication via configuration, you'll alter the configuration file (usually appsettings.json) 
+To use a managed identity for authentication via configuration, you'll alter the configuration file (appsettings.json) 
 
 #### User assigned managed identity
 
-To specify a user assigned managed identity, use the following configuration in the downstream API, or authorization header provider options.
+To specify a user assigned managed identity, use the following configuration in the appsettings.json file instead of the "AzureAd" section. This information will flow through to any request made using either the DownstreamApi, or AuthorizationHeaderProviderOptions class.
 
 
 ```json
@@ -79,7 +79,7 @@ To specify a user assigned managed identity, use the following configuration in 
   }
 ```
 
-for instance, our daemon app becomes.
+for instance, the daemon app becomes.
 
 ```diff
 {
@@ -113,7 +113,7 @@ the code itself does not change.
 
 #### System assigned managed identity
 
-To use a system assigned managed identity, do the same as above, but don't specify the line with `UserAssignedClientId`:
+To use a system assigned managed identity, do the same as above, but don't include the line with `UserAssignedClientId`:
 
 ```json
       "AcquireTokenOptions": {
