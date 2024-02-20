@@ -100,7 +100,7 @@ for instance, the daemon app becomes.
        "RelativePath": "api/TodoList",
        "RequestAppToken": true,
 +      "AcquireTokenOptions": {
-+         "ManagedIdentity: {
++         "ManagedIdentity": {
 +             "UserAssignedClientId": "GUID-of-the-user-assigned-managed-identity"
 +         }
 +       }
@@ -117,7 +117,7 @@ To use a system assigned managed identity, do the same as above, but don't inclu
 
 ```json
       "AcquireTokenOptions": {
-         "ManagedIdentity: {
+         "ManagedIdentity": {
          }
        }
 ```
