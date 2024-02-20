@@ -73,7 +73,7 @@ To specify a user assigned managed identity, use the following configuration in 
 
 ```json
   "AcquireTokenOptions": {
-    "ManagedIdentity: {
+    "ManagedIdentity": {
       "UserAssignedClientId": "GUID-of-the-user-assigned-managed-identity"
     }
   }
