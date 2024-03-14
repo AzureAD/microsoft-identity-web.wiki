@@ -58,6 +58,7 @@ Date | Release | Blog post| Main features
 *(Not Started)* | *Microsoft Identity Web vFuture* | |
 *(Next/In progress)* | [See milestones](https://github.com/AzureAD/microsoft-identity-web/milestones) | | 
 *Releases* | [All releases](https://github.com/AzureAD/microsoft-identity-web/releases/tag) |   | 
+March 14th, 2024 | [2.17.2](https://github.com/AzureAD/microsoft-identity-web/releases/tag/2.17.2) | | Added support for CIAM custom user domains.
 January 9th, 2024 | [2.16.1](https://github.com/AzureAD/microsoft-identity-web/releases/tag/2.16.1) | | Update IdentityAbstractions and IdentityModel dependencies, bug fixes.
 October 18th | [2.15.2](https://github.com/AzureAD/microsoft-identity-web/releases/tag/2.15.2) | | Updates IdentityModel dependencies for net8.0 rc2 target framework and bug fixes.
 October 5th | [2.15.1](https://github.com/AzureAD/microsoft-identity-web/releases/tag/2.15.1) | | Update IdentityModel dependencies, bug fixes, new TokenAquirerFactory feature, and added an experimental API.
