@@ -40,6 +40,7 @@ MSAL.NET, and by extension Microsoft.Identity.Web, provides several log levels v
 - `Verbose` - Recommended only for debugging and development, `Verbose` logs the most detailed messages. Use with extreme caution in production due to high volume of log events.
 - `Warning` - Logs abnormal or unexpected events. Typically includes conditions that don't cause the app to fail.
 - `Error` - Logs errors and exceptions.
+- `None` - Logs will not be written. To avoid losing log messages from other services, set this log level using the full namespace: `"Microsoft.Identity.Web":"None"`
 
 Log levels in MSAL.NET have equivalent log levels in ASP.NET as shown in the following table:
 
@@ -51,6 +52,7 @@ Log levels in MSAL.NET have equivalent log levels in ASP.NET as shown in the fol
 | [Microsoft.Identity.Client.LogLevel].Warning    | [Microsoft.Extensions.Logging.LogLevel].Warning     |
 | [Microsoft.Identity.Client.LogLevel].Error      | [Microsoft.Extensions.Logging.LogLevel].Error       |
 | [Microsoft.Identity.Client.LogLevel].Error      | [Microsoft.Extensions.Logging.LogLevel].Critical    |
+|                                                 | [Microsoft.Extensions.Logging.LogLevel].None        |
 
 ## Logging personal identifiable information (PII)
 
