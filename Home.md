@@ -58,6 +58,22 @@ Date | Release | Blog post| Main features
 *(Not Started)* | *Microsoft Identity Web vFuture* | |
 *(Next/In progress)* | [See milestones](https://github.com/AzureAD/microsoft-identity-web/milestones) | | 
 *Releases* | [All releases](https://github.com/AzureAD/microsoft-identity-web/releases/tag) |   | 
+July 23, 2024 | [3.0.1](https://github.com/AzureAD/microsoft-identity-web/releases/tag/3.0.1) |  | Updated Microsoft.IdentityModel.* packages to  8.0.1.
+July 18, 2024 | [3.0.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/3.0.0) |  | Updates to address [CVE-2024-30105](https://github.com/advisories/GHSA-hh2w-p6rv-4g7w). Updated Microsoft.IdentityModel.* packages to 8.0.0, Microsoft.Identity.Lab API  to 1.0.2, and Microsoft.Identity.Abstractions to 6.0.0.
+June 19, 2024 | [3.0.0-preview3](https://github.com/AzureAD/microsoft-identity-web/releases/tag/3.0.0-preview3) |  | Updated Microsoft.IdentityModel.* to 8.0.0-preview3.
+June 11, 2024 | [3.0.0-preview2](https://github.com/AzureAD/microsoft-identity-web/releases/tag/3.0.0-preview2) |  | Changed `GetSignedAssertion` API, updated to `.NET 9 Preview 4`,  updated MSAL .Net to 4.61.3, and updated Azure.Identity to 1.11.4.
+April 29, 2024 | [3.0.0-preview1](https://github.com/AzureAD/microsoft-identity-web/releases/tag/3.0.0-preview1) |  | Remove support for `netcoreapp3.1`, support for `net 5.0` in the Microsoft.Identity.Web.UI package, added support for `.net9.0-preview`, added processing for `AcceptHeader` and `ContentType`, and added target Microsoft.IdentityModel 7x in OWIN targets.
+July 20, 2024 | [2.21.1](https://github.com/AzureAD/microsoft-identity-web/releases/tag/2.21.1) |  | Updated to Microsoft.IdentityModel 7.7.1
+July 19, 2024 | [2.21.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/2.21.0) |  | Updated to Microsoft.IdentityModel 7.7.0 and package updates to address [CVE-2024-30105](https://github.com/advisories/GHSA-hh2w-p6rv-4g7w)
+June 28, 2024 | [2.20.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/2.20.0) |  | Updated to Microsoft.Identity.Abstractions 6.0.0
+June 10, 2024 | [2.19.1](https://github.com/AzureAD/microsoft-identity-web/releases/tag/2.19%2C1) |  | Updated MSAL.Net to 4.61.3 and Azure.Identity to 1.11.4
+May 29, 2024 | [2.19.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/2.19.0) |  | Added `.withUser` modifier to Microsoft Graph queries, enabled implementation of custom `IAuthorizationHeaderProvider`, added extra query parameter processing, stopped logger from initializing when log level is set to `None`, improved `GraphAuthenticationProvider` URI validation, and added processing for error code AADSTS1000502 to `TokenAcquisition`.
+May 21, 2024 | [2.18.2](https://github.com/AzureAD/microsoft-identity-web/releases/tag/2.18.2) |  | Added ability to disable `KeyVaultCertificateLoader` with an environment variable, token acquisition in `ASP.NET Core 2.x` on `net472` & `net48`, implements `ITokenAquirerFactory`, and added target Microsoft.IdentityModel 7x in OWIN targets.
+April 25, 2024 | [2.18.1](https://github.com/AzureAD/microsoft-identity-web/releases/tag/2.18.1) |  | Fix for FIC and updated to Microsoft.IdentityModel.* 7.5.1.
+April 22, 2024 | [2.18.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/2.18.0) |  | Support for managed identity with federated identity credential, improved support for registering multiple downstream APIs, made `TokenAcquirerFactory` thread-safe improving support for multi-region Azure usage, and updated Microsoft.Identity.Abstractions and Azure.Security dependencies.
+April 16, 2024 | [2.17.5](https://github.com/AzureAD/microsoft-identity-web/releases/tag/2.17.5) |  | Updated to MSAL 4.59.1.
+March 29, 2024 | [2.17.4](https://github.com/AzureAD/microsoft-identity-web/releases/tag/2.17.4) |  | Bugfix for assertions in `TokenAcquisition`.
+March 27, 2024 | [2.17.3](https://github.com/AzureAD/microsoft-identity-web/releases/tag/2.17.3) |  | Updated to Microsoft.IdentityModel.* 7.5.0.
 March 14th, 2024 | [2.17.2](https://github.com/AzureAD/microsoft-identity-web/releases/tag/2.17.2) | | Added support for CIAM custom user domains.
 January 9th, 2024 | [2.16.1](https://github.com/AzureAD/microsoft-identity-web/releases/tag/2.16.1) | | Update IdentityAbstractions and IdentityModel dependencies, bug fixes.
 October 18th | [2.15.2](https://github.com/AzureAD/microsoft-identity-web/releases/tag/2.15.2) | | Updates IdentityModel dependencies for net8.0 rc2 target framework and bug fixes.
