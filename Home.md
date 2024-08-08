@@ -63,7 +63,7 @@ July 18, 2024 | [3.0.0](https://github.com/AzureAD/microsoft-identity-web/releas
 June 19, 2024 | [3.0.0-preview3](https://github.com/AzureAD/microsoft-identity-web/releases/tag/3.0.0-preview3) |  | Updated Microsoft.IdentityModel.* to 8.0.0-preview3.
 June 11, 2024 | [3.0.0-preview2](https://github.com/AzureAD/microsoft-identity-web/releases/tag/3.0.0-preview2) |  | Changed `GetSignedAssertion` API, updated to `.NET 9 Preview 4`,  updated MSAL .Net to 4.61.3, and updated Azure.Identity to 1.11.4.
 April 29, 2024 | [3.0.0-preview1](https://github.com/AzureAD/microsoft-identity-web/releases/tag/3.0.0-preview1) |  | Remove support for `netcoreapp3.1`, support for `net 5.0` in the Microsoft.Identity.Web.UI package, added support for `.net9.0-preview`, added processing for `AcceptHeader` and `ContentType`, and added target Microsoft.IdentityModel 7x in OWIN targets.
-July 20, 2024 | [2.21.1](https://github.com/AzureAD/microsoft-identity-web/releases/tag/2.21.1) |  | Updated to Microsoft.IdentityModel 7.7.1
+July 20, 2024 | 2.21.1 |  | Updated to Microsoft.IdentityModel 7.7.1
 July 19, 2024 | [2.21.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/2.21.0) |  | Updated to Microsoft.IdentityModel 7.7.0 and package updates to address [CVE-2024-30105](https://github.com/advisories/GHSA-hh2w-p6rv-4g7w)
 June 28, 2024 | [2.20.0](https://github.com/AzureAD/microsoft-identity-web/releases/tag/2.20.0) |  | Updated to Microsoft.Identity.Abstractions 6.0.0
 June 10, 2024 | [2.19.1](https://github.com/AzureAD/microsoft-identity-web/releases/tag/2.19%2C1) |  | Updated MSAL.Net to 4.61.3 and Azure.Identity to 1.11.4
