@@ -32,6 +32,26 @@ When you configure the `Logging` section of _appsettings.json_ with a value for 
 ...
 ```
 
+
+## If you want to disable detailed logging.
+
+To disable detailed logging you can set `Logging:LogLevel:Microsoft.Identity.Web` to `None` in the configuration.
+
+```Json
+"AzureAd":
+{
+  ...
+},
+"Logging": {
+        "LogLevel": {
+            "Default": "Information",
+            "Microsoft": "Warning",
+            "Microsoft.Identity.Web": "None"
+        }
+...
+```
+
+
 ## Log levels in Microsoft.Identity.Web
 
 MSAL.NET, and by extension Microsoft.Identity.Web, provides several log levels via the [LogLevel] enum, including:  [log level settings](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/logging#logging-in-msalnet---detailed):
