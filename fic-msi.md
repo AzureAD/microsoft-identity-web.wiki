@@ -25,12 +25,30 @@ Setting up a Federated Identity Credential (FIC) with a Managed Service Identity
      ```
 
 4. **Code Integration**:
-   - In your application code, use the `Microsoft.Identity.Web` library to acquire tokens and call downstream APIs. Here’s a basic example:
+   - In your application code, use the `Microsoft.Identity.Web` library to acquire tokens and call downstream APIs. Here’s a basic example for a web app:
      ```csharp
-     services.AddMicrosoftIdentityWebAppAuthentication(Configuration, "AzureAd")
+     services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
+          .AddMicrosoftIdentityWebApp(Configuration, "AzureAd")
              .EnableTokenAcquisitionToCallDownstreamApi()
              .AddInMemoryTokenCaches();
      ```
+
+     or, for a web API:
+
+     ```csharp
+     services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
+          .AddMicrosoftIdentityWebApi(Configuration, "AzureAd")
+             .EnableTokenAcquisitionToCallDownstreamApi()
+             .AddInMemoryTokenCaches();
+     ```
+
+    or, for a daemon app:
+
+    ```csharp
+    var tokenAcquirerFactory = TokenAcquirerFactory.GetDefaultInstance();
+    tokenAcquirerFactory.Services.AddMicrosoftGraph();
+    var sp = tokenAcquirerFactory.Build();
+    ```
 
 5. **Testing and Validation**:
    - Ensure your application can successfully acquire tokens and access the required resources using the configured managed identity.
