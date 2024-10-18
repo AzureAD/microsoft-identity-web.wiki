@@ -56,6 +56,7 @@
 - [Calling graph with specific scopes/tenant](calling-graph)
 - [Multiple Authentication Schemes](multiple-authentication-schemes)
 - [Utility classes](utility-classes)
+- [Setting FIC+MSI](fic-msi)
 - [Mixing web app and web API](Mixing-web-app-and-web-api-in-the-same-ASP.NET-core-app)
 - [Deploying to Azure App Services](deploying-to-app-services)
 - [Azure AD B2C issuer claim support](Azure-AD-B2C-issuer-claim-support)
