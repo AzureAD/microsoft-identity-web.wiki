@@ -1,9 +1,10 @@
-[Microsoft Identity Web](https://www.nuget.org/packages/Microsoft.Identity.Web) is a library which contains a set of reusable classes used in conjunction with ASP.NET Core for integrating with the [Microsoft identity platform](https://docs.microsoft.com/en-us/azure/active-directory/develop/) (formerly *Azure AD v2.0 endpoint*) and [AAD B2C](https://docs.microsoft.com/en-us/azure/active-directory-b2c/).
+[Microsoft Identity Web](https://www.nuget.org/packages/Microsoft.Identity.Web) is a library which contains a set of reusable classes used in conjunction with ASP.NET Core, or OWIN for integrating with the [Microsoft identity platform](https://learn.microsoft.com/azure/active-directory/develop/) (formerly *Azure AD v2.0 endpoint*), [AAD B2C](https://learn.microsoft.com/azure/active-directory-b2c/), and [Microsoft Entra External ID](https://www.microsoft.com/security/business/identity-access/microsoft-entra-external-id)
 
 This library is for specific usage with:
 
 - [Web applications](web-apps), which sign in users and, optionally, call web APIs
 - [Protected web APIs](web-apis), which optionally call protected downstream web APIs
+- [Daemon scenarios](daemon-scenarios), where an apps calls a protected API on behalf of itself (not a user)
 
 
  [Conceptual documentation](#conceptual-documentation)
@@ -23,13 +24,11 @@ See [Why use Microsoft.Identity.Web?](Microsoft-Identity-Web-basics)
 
 #### Microsoft.Identity.Web NuGet package
 
-Microsoft.Identity.Web is available as a NuGet package ([Microsoft.Identity.Web](https://www.nuget.org/packages?q=microsoft.identity.web)) for .NET Core 3.1 and .NET 5.0+. Web apps can also use the ([Microsoft.Identity.Web.UI](https://www.nuget.org/packages?q=microsoft.identity.web.ui)) NuGet package
+Microsoft.Identity.Web is available as a set of NuGet packages ([Microsoft.Identity.Web](https://www.nuget.org/packages?q=microsoft.identity.web)) for .NET 6+ and OWIN. Web apps can also use the ([Microsoft.Identity.Web.UI](https://www.nuget.org/packages?q=microsoft.identity.web.ui)) NuGet package, and there are packages to help you call Microsoft Graph ([Microsoft.Identity.Web.GraphServiceClient](https://www.nuget.org/packages?q=microsoft.identity.web.graphserviceclient) or a downstream API ([Microsoft.Identity.Web.DownstreamApi](https://www.nuget.org/packages?q=microsoft.identity.web.downstreamapi). Microsoft.Identity.Web also brings solutions for client credentials (certificates, and federation identity credentials), and decrypt credentials.
 
 #### ASP .NET Core web app and web API project templates
 
 You can create new web apps and web APIs using the Microsoft identity platform (formerly Azure AD v2.0) or Azure AD B2C, and leveraging Microsoft.Identity.Web. For this:
-
-- [Build and install](https://github.com/AzureAD/microsoft-identity-web/wiki/build-and-test#package-the-project-templates) the Nuget package containing these project templates.
 - use the following `dotnet new` commands.
 
 Audience: users to sign-in:
@@ -40,16 +39,14 @@ Audience: users to sign-in:
 
 | Application   | Audience                                     | Dotnet new command                     |
 |---------------|----------------------------------------------|----------------------------------------|
-| Web API       | AAD - single tenant      | `dotnet new webapi2 --auth SingleOrg`    |
-| Web API       | B2C             | `dotnet new webapi2 --auth IndividualB2C` |
-| Razor Web app | AAD - single tenant      | `dotnet new webapp2 --auth SingleOrg`     |
-| Razor Web app | AAD + MSA | `dotnet new webapp2 --auth MultiOrg`      |
-| Razor Web app | B2C              | `dotnet new webapp2 --auth IndividualB2C` |
-| MVC Web app | AAD - single tenant      | `dotnet new mvc2 --auth SingleOrg`     |
-| MVC Web app | AAD + MSA | `dotnet new mvc2 --auth MultiOrg`      |
-| MVC Web app | B2C             | `dotnet new mvc2 --auth IndividualB2C` |
-
-For details see [Web app templates](web-app-template) and [Web API templates](web-api-template).
+| Web API       | AAD - single tenant      | `dotnet new webapi --auth SingleOrg`    |
+| Web API       | B2C             | `dotnet new webapi --auth IndividualB2C` |
+| Razor Web app | AAD - single tenant      | `dotnet new webapp --auth SingleOrg`     |
+| Razor Web app | AAD + MSA | `dotnet new webapp --auth MultiOrg`      |
+| Razor Web app | B2C              | `dotnet new webapp --auth IndividualB2C` |
+| MVC Web app | AAD - single tenant      | `dotnet new mvc --auth SingleOrg`     |
+| MVC Web app | AAD + MSA | `dotnet new mvc --auth MultiOrg`      |
+| MVC Web app | B2C             | `dotnet new mvc --auth IndividualB2C` |
 
 ## Roadmap
 
