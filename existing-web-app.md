@@ -41,3 +41,5 @@
      });
     }
    ```
+
+1. In the controllers, add an `[Authorize]` attribute.
