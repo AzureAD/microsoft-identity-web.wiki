@@ -8,7 +8,7 @@ To create a new ASP.NET Core web app you can either use the command line, or the
 
 ### Create a new ASP.NET Core web app using the command line
 
-You can create a web app that sign-in users. You can also add the capability of calling Microsoft Graph, or any downstream API. Based on what you want to have, use the following commands, from a developer prompt.
+You can create a web app that sign-in users. You can also add the capability for your web app to call Microsoft Graph, or any downstream API. Based on what you want to have, use the following commands, from a developer prompt.
 
 |              |                Add web app               |   calls graph   |                  call downstream API                  |
 |--------------|:----------------------------------------:|:---------------:|:-----------------------------------------------------:|
@@ -16,9 +16,17 @@ You can create a web app that sign-in users. You can also add the capability of 
 | Azure AD B2C | `dotnet new webapp --auth IndividualB2C` |       N/A       | `--called-api-scopes <scopes> --called-api-url <url>` |
 
 ex:
+The following command creates a new web app that calls Microsoft graph
 ```shell
 dotnet new webapp --auth SingleOrg --calls-graph
 ```
+
+The following command creates a new web app that calls a downstream API located at "https://localhost:12345/" accepting a scope "https://myapp.mydomain.com/read"
+```shell
+dotnet new webapp --auth SingleOrg --called-api-scopes https://myapp.mydomain.com/read --called-api-url https://localhost:12345/
+```
+
+
 
 You can also replace `webapp` by:
 - `mvc` to have controllers and views instead of razor pages
