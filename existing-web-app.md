@@ -10,6 +10,7 @@
      "TenantId" : "GUID"
      "ClientId" : "your application ID from the Entra ID app registration"
     }
+   }
    ```
 
 1. Add the nuget Microsoft.Identity.Web NuGet package
