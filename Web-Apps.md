@@ -3,7 +3,7 @@
 Microsoft identity web supports ASP.NET Core web apps that sign-in users in Microsoft Entra ID, Azure AD B2C, and Microsoft Entra External IDs. Optionally these apps can call downstream web APIs. Web apps typically run on a server and serve HTML pages.
 
 See:
-- [Create a new ASP.NET Core web app](new-web-app)
+- [Create a new ASP.NET Core web app](new-web-app) using the command line, or the Visual Studio wizard.
 - [Add authentication to an existing web app](existing-web-app)
 - [Migrate an ASP.NET Core 3.1 web app to use Microsoft Identity Web](migrating-aspnetcore3x-webapps)
 
