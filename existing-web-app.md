@@ -1,5 +1,17 @@
 # Add authentication to an existing web app
 
+1. Add an `"AzureAd"` section in the appsettings.json:
+
+   ```json
+   {
+    "AzureAd" :
+    {
+     "Instance" : "https://login.microsoftonline.com",
+     "TenantId" : "GUID"
+     "ClientId" : "your application ID from the Entra ID app registration"
+    }
+   ```
+
 1. Add the nuget Microsoft.Identity.Web NuGet package
 1. Add the following usings at the top of the file
 
