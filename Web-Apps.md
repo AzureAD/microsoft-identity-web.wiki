@@ -4,11 +4,8 @@ Microsoft identity web supports ASP.NET Core web apps that sign-in users in Micr
 
 See:
 - [Create a new ASP.NET Core web app](new-web-app)
-
-
-## Migrate an ASP.NET Core 3.1 web app to use Microsoft Identity Web
-
-See [Migrate an ASP.NET Core 3.1 web app to use Microsoft Identity Web](migrating-aspnetcore3x-webapps)
+- [Add authentication to an existing web app](existing-web-app)
+- [Migrate an ASP.NET Core 3.1 web app to use Microsoft Identity Web](migrating-aspnetcore3x-webapps)
 
 ## Advanced scenarios
 
