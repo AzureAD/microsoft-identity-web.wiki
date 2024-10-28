@@ -21,13 +21,11 @@ The following command creates a new web app that calls Microsoft graph
 dotnet new webapp --auth SingleOrg --calls-graph
 ```
 
-The following command creates a new web app that calls a downstream API located at **https://localhost:12345/** accepting a scope **https://myapp.mydomain.com/read**
+The following command creates a new web app that calls a downstream API located at `https://localhost:12345/` accepting a scope `https://myapp.mydomain.com/read`
 
 ```shell
 dotnet new webapp --auth SingleOrg --called-api-scopes https://myapp.mydomain.com/read --called-api-url https://localhost:12345/
 ```
-
-
 
 You can also replace `webapp` by:
 - `mvc` to have controllers and views instead of razor pages
