@@ -3,7 +3,7 @@
 - [Why use Microsoft Identity Web?](Microsoft-Identity-Web-basics)
 - [Web apps](web-apps)
   - [Create a new web app](new-web-app)
-  - [Add Entra authentication to existing web app](existing-web-app)
+  - [Add Entra authentication to an existing web app](existing-web-app)
 - [Web APIs](web-apis)
    - [gRPC services](grpc)
    - [Azure Functions](Azure-Functions)
