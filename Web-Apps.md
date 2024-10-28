@@ -5,49 +5,6 @@ Microsoft identity web supports ASP.NET Core web apps that sign-in users in Micr
 See:
 - [Create a new ASP.NET Core web app](new-web-app)
 
-## Add authentication to an existing web app
-
-1. Add the nuget Microsoft.Identity.Web NuGet package
-1. Add the following usings at the top of the file
-
-   ```csharp
-   using Microsoft.AspNetCore.Authentication.OpenIdConnect;
-   using Microsoft.Identity.Web;
-   ```
-
-1. In the Program.cs file, after `var app = builder.Build();`, add:
-   ```csharp
-   builder.Services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
-          .AddMicrosoftIdentityWebApp(builder.Configuration.GetSection("AzureAd"));
-   ```
-
-1. Replace `services.AddRazorPages()` by:
-
-   ```csharp
-     services.AddRazorPages().AddMvcOptions(options =>
-     {
-      var policy = new AuthorizationPolicyBuilder()
-                    .RequireAuthenticatedUser()
-                    .Build();
-                options.Filters.Add(new AuthorizeFilter(policy));
-     }).AddMicrosoftIdentityUI();
-    }
-   ```
-
-1. After `app.UseAuthentication()`, use:
-
-   ```csharp
-     app.UseAuthentication();
-     app.UseAuthorization();
-
-     // More code
-     app.UseEndpoints(endpoints =>
-     {
-      endpoints.MapRazorPages();  // If Razor pages
-      endpoints.MapControllers(); // Needs to be added
-     });
-    }
-   ```
 
 ## Migrate an ASP.NET Core 3.1 web app to use Microsoft Identity Web
 
