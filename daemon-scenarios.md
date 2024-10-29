@@ -1,8 +1,15 @@
 # Daemon scenarios
 
-Microsoft.Identity.Web supports daemon scenarios, that is a web app or web API can call a downstream API on behalf of itself instead of on behalf of a user. To support these scenarios, your controller action will use ITokenAcquisition.GetAccessTokenForAppAsync or IDownstreamWebApi.CallWebApiForAppAsync
+Microsoft.Identity.Web supports daemon scenarios, that is a console app or worker role, or web app or web API can call a downstream API on behalf of itself instead of on behalf of a user.
 
-## ITokenAcquisition.GetAccessTokenForAppAsync
+## Samples
+
+The following samples show an application that accesses the Microsoft Graph API with its own identity (with no user).
+
+> | Language /<br/>Platform | Code sample(s) <br/>on GitHub | Auth <br/>libraries | Auth flow |
+> | ----------------------- | ----------------------------- | ------------------- | --------- |
+> | .NET Core | &#8226; [Call Microsoft Graph](https://github.com/Azure-Samples/active-directory-dotnetcore-daemon-v2/tree/master/1-Call-MSGraph) <br/> &#8226; [Call web API](https://github.com/Azure-Samples/active-directory-dotnetcore-daemon-v2/tree/master/2-Call-OwnApi) <br/> &#8226; [Using managed identity to call MSGraph](https://github.com/Azure-Samples/active-directory-dotnetcore-daemon-v2/tree/master/5-Call-MSGraph-ManagedIdentity) <br/> &#8226; [Using managed identity to call an API](https://github.com/Azure-Samples/active-directory-dotnetcore-daemon-v2/tree/master/6-Call-OwnApi-ManagedIdentity) | Microsoft.Identity.Web | Client credentials grant|
+
 
 ```CSharp
 public async Task<string> ITokenAcquisition.GetAccessTokenForAppAsync(string scope, string? tenant = null)
