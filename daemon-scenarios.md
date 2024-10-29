@@ -4,7 +4,7 @@ Microsoft.Identity.Web supports daemon scenarios, that is a console app or worke
 
 ## Samples
 
-The following samples show an application that accesses the Microsoft Graph API with its own identity (with no user).
+The following samples demonstrate applications that accesses the Microsoft Graph API or a downstream API with its own identity (with no user).
 
 > | Language /<br/>Platform | Code sample(s) <br/>on GitHub | Auth <br/>libraries | Auth flow |
 > | ----------------------- | ----------------------------- | ------------------- | --------- |
