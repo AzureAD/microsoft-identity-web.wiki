@@ -126,7 +126,7 @@ For a user to use your extension two things need to happen.
 
 ### Second: call your custom IServiceCollection extension from the TokenAcquirerFactory
   - Be sure to call it before building the factory.
-  - In the sample this is done in the test file [here](https://github.com/AzureAD/microsoft-identity-web/blob/master/tests/E2E%20Tests/CustomSignedAssertionProviderTests/CustomSignedAssertionProviderExtensibilityTests.cs)
+  - In the sample this is done as part of a test [here](https://github.com/AzureAD/microsoft-identity-web/blob/master/tests/E2E%20Tests/CustomSignedAssertionProviderTests/CustomSignedAssertionProviderExtensibilityTests.cs)
 
 
    ```csharp
