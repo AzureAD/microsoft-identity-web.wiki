@@ -109,12 +109,15 @@ Building an extension to go on top of Microsoft Identity Web can be done with ju
    ```csharp
     namespace MyCustomExtension
     {
-        public static IServiceCollection AddCustomSignedAssertionProvider(
-           this IServiceCollection services)
-       {
-           services.AddSingleton<ICustomSignedAssertionProvider, MyCustomSignedAssertionLoader>();
-           return services;
-       }
+        public static class CustomSignedAssertionProviderExtensions
+        {
+            public static IServiceCollection AddCustomSignedAssertionProvider(
+               this IServiceCollection services)
+           {
+               services.AddSingleton<ICustomSignedAssertionProvider, MyCustomSignedAssertionLoader>();
+               return services;
+           }
+        }
     }
    ```
 
