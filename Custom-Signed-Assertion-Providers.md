@@ -15,7 +15,6 @@ Building an extension to go on top of Microsoft Identity Web can be done with ju
 
    ```csharp
     namespace MyCustomExtension
-
     {
         internal class MyCustomSignedAssertionProvider : ClientAssertionProviderBase
         {
@@ -54,7 +53,6 @@ Building an extension to go on top of Microsoft Identity Web can be done with ju
 
    ```csharp
     namespace MyCustomExtension
-
     {
         internal class MyCustomSignedAssertionLoader : ICustomSignedAssertionProvider
         {
@@ -109,12 +107,15 @@ Building an extension to go on top of Microsoft Identity Web can be done with ju
    **Example:**
 
    ```csharp
-      public static IServiceCollection AddCustomSignedAssertionProvider(
-         this IServiceCollection services)
-     {
-         services.AddSingleton<ICustomSignedAssertionProvider, MyCustomSignedAssertionLoader>();
-         return services;
-     }
+    namespace MyCustomExtension
+    {
+        public static IServiceCollection AddCustomSignedAssertionProvider(
+           this IServiceCollection services)
+       {
+           services.AddSingleton<ICustomSignedAssertionProvider, MyCustomSignedAssertionLoader>();
+           return services;
+       }
+    }
    ```
 
 ## Using Your Custom Extension
