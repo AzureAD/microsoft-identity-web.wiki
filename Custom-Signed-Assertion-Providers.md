@@ -1,6 +1,6 @@
 Microsoft Identity Web allows the use of custom credential sources providers by enabling extensions of the built-in credential loaders with your own custom SDK implementation. You bring the signed credential; we do the rest.
 
-A working sample can be found [here](https://github.com/AzureAD/microsoft-identity-web/tree/master/tests/E2E%20Tests/CustomSignedAssertionProviderTests) in the Microsoft Identity Web repo which doubles as an integration test for this feature (The test file would not be part of the extension, but shows the code that developers using your extension would do to use it)
+A working sample can be found [here](https://github.com/AzureAD/microsoft-identity-web/tree/master/tests/E2E%20Tests/CustomSignedAssertionProviderTests) in the Microsoft Identity Web repo which doubles as an integration test for this feature (The test file would not be part of the extension, but shows the code that developers using your extension would write to use it)
 
 ## Creating Your Custom Extension
 Building an extension to go on top of Microsoft Identity Web can be done with just three steps (3 files likely to be added to a new project: your extension project):
