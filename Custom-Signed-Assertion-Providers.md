@@ -1,13 +1,13 @@
-Microsoft Identity Web allows the use of custom credential sources/identity providers by enabling extension of the built-in credential loaders with your own custom SDK implementation. You bring the signed credential; we do the rest.
+Microsoft Identity Web allows the use of custom credential sources providers by enabling extensions of the built-in credential loaders with your own custom SDK implementation. You bring the signed credential; we do the rest.
 
-A working sample can be found [here](https://github.com/AzureAD/microsoft-identity-web/tree/master/tests/E2E%20Tests/CustomSignedAssertionProviderTests) in the Microsoft Identity Web repo which doubles as an integration test for this feature.
+A working sample can be found [here](https://github.com/AzureAD/microsoft-identity-web/tree/master/tests/E2E%20Tests/CustomSignedAssertionProviderTests) in the Microsoft Identity Web repo which doubles as an integration test for this feature (The test file would not be part of the extension, but shows the code that developers using your extension would do to use it)
 
 ## Creating Your Custom Extension
-Building an extension to go on top of Microsoft Identity Web can be done with just three steps:
+Building an extension to go on top of Microsoft Identity Web can be done with just three steps (3 files likely to be added to a new project: your extension project):
 
 ### Step 1: Create an assertion provider class deriving from [ClientAssertionProviderBase](https://github.com/AzureAD/microsoft-identity-web/blob/master/src/Microsoft.Identity.Web.Certificateless/ClientAssertionProviderBase.cs).
   - Your assertion provider takes in the properties and options needed to request a signed assertion from your custom source.
-  - Your assertion provider then receives the signed assertion from your custom source and returns it.
+  - Your assertion provider then receives the signed assertion from your custom source and returns it. Microsoft.Identity.Web takes care of caching.
   - The sample file can be found [here](https://github.com/AzureAD/microsoft-identity-web/blob/master/tests/E2E%20Tests/CustomSignedAssertionProviderTests/MyCustomSignedAssertionProvider.cs).
 
 
@@ -21,7 +21,7 @@ Building an extension to go on top of Microsoft Identity Web can be done with ju
             public MyCustomSignedAssertionProvider(Dictionary<string, object>? properties)
             {
                 // Here you would implement the logic to extract what you need from the properties passed in
-                // the configuration
+                // the configuration. You could have other parameters to your constructor too (see below)
             }
             protected override Task<ClientAssertion> GetClientAssertionAsync(AssertionRequestOptions? assertionRequestOptions)
             {
@@ -29,7 +29,7 @@ Building an extension to go on top of Microsoft Identity Web can be done with ju
                 // to be a call to a service. This call can be parameterized by the parameters in the properties
                 // of the constructor.
   
-                // In this sample code we just create an empty signed assertion and return it.
+                // In this sample code we just create a fake signed assertion and return it, with its expiry
                 var clientAssertion = new ClientAssertion("FakeAssertion", DateTimeOffset.Now);
                 return Task.FromResult(clientAssertion);
             }
@@ -44,7 +44,8 @@ Building an extension to go on top of Microsoft Identity Web can be done with ju
   - Your loader will need to call GetSignedAssertionAsync from your provider in order to get the signed assertion.
   - If you successfully obtain a signed assertion, set the CredentialDescription.CachedValue to the new MyCustomSignedAssertionProvider.
   - If there is an exception, set the skip value in the credential description to true to avoid trying to get the same credential again.
-  - It is ok to not get a credential, not all credentials are available in all contexts a given program runs in.
+  - It is ok to not get a credential, not all credentials are available in all contexts a given program runs in (for instance Managed Identity
+    is only available on Azure computes)
   - *Important*: only throw the exception if you want the Microsoft Identity Web library to also throw the exception, likely crashing the program.
   - The sample file can be found [here](https://github.com/AzureAD/microsoft-identity-web/blob/master/tests/E2E%20Tests/CustomSignedAssertionProviderTests/MyCustomSignedAssertionLoader.cs).
 
@@ -128,9 +129,10 @@ For a user to use your extension two things need to happen.
   - In the example below this is done using the call to tokenAcquirerFactory.Services.Configure<MicrosoftIdentityApplicationOptions>
   - This can instead be done in the appsettings.json which you can find an example of in the sample [here](https://github.com/AzureAD/microsoft-identity-web/blob/master/tests/E2E%20Tests/CustomSignedAssertionProviderTests/appsettings.json)
 
-### Second: call your custom IServiceCollection extension from the TokenAcquirerFactory
-  - Be sure to call it before building the factory.
-  - In the sample this is done as part of a test [here](https://github.com/AzureAD/microsoft-identity-web/blob/master/tests/E2E%20Tests/CustomSignedAssertionProviderTests/CustomSignedAssertionProviderExtensibilityTests.cs)
+### Second: call your custom IServiceCollection extension (in the service initialization on ASP.NET Core or from the TokenAcquirerFactory.Services elsewhere)
+  - If you are not on ASP.NET Core, be sure to call it before building the TokenAcquirerFactory.
+  - Never use the TokenAcquirerFactory on ASP.NET Core: you already have a service collection.
+  - In the sample this is done as part of an end to end test [here](https://github.com/AzureAD/microsoft-identity-web/blob/master/tests/E2E%20Tests/CustomSignedAssertionProviderTests/CustomSignedAssertionProviderExtensibilityTests.cs)
 
 
    ```csharp
@@ -140,8 +142,14 @@ For a user to use your extension two things need to happen.
                 options.Instance = "https://login.microsoftonline.com/";
                 options.TenantId = "msidlab4.onmicrosoft.com";
                 options.ClientId = "f6b698c0-140c-448f-8155-4aa9bf77ceba";
-                options.ClientCredentials = [ new CredentialDescription() { SourceType = CredentialSource.CustomSignedAssertion,
-                CustomSignedAssertionProviderName = "MyCustomExtension"}];
+                options.ClientCredentials = [ 
+                 new CredentialDescription() 
+                 { 
+                    SourceType = CredentialSource.CustomSignedAssertion,
+                    CustomSignedAssertionProviderName = "MyCustomExtension",
+                    CustomSignedAssertionProviderData = { {"key", "value"} }
+                 }
+                 ];
             });
             tokenAcquirerFactory.Services.AddCustomSignedAssertionProvider();
             var serviceProvider = tokenAcquirerFactory.Build();
