@@ -6,8 +6,8 @@ A working sample can be found [here](https://github.com/AzureAD/microsoft-identi
 Building an extension to go on top of Microsoft Identity Web can be done with just three steps:
 
 ### Step 1: Create an assertion provider class deriving from [ClientAssertionProviderBase](https://github.com/AzureAD/microsoft-identity-web/blob/master/src/Microsoft.Identity.Web.Certificateless/ClientAssertionProviderBase.cs).
-  - The assertion provider takes in the properties and options needed to request a signed assertion from your custom source.
-  - The assertion provider then receives the signed assertion from your custom source and returns it.
+  - Your assertion provider takes in the properties and options needed to request a signed assertion from your custom source.
+  - Your assertion provider then receives the signed assertion from your custom source and returns it.
   - The sample file can be found [here](https://github.com/AzureAD/microsoft-identity-web/blob/master/tests/E2E%20Tests/CustomSignedAssertionProviderTests/MyCustomSignedAssertionProvider.cs).
 
 
