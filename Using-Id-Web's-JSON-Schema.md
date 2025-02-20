@@ -4,7 +4,7 @@ Adding the schema to your appsettings.json file makes configuration easier by en
 
 ## How to implement
 
-Add this line at the top of your appsettings.json, in the main block:
+Add this line at the top of your appsettings.json in the main block, to enable the functionality:
 
     "$schema": "https://raw.githubusercontent.com/AzureAD/microsoft-identity-web/refs/heads/master/JsonSchemas/microsoft-identity-web.json",
 
