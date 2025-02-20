@@ -13,6 +13,7 @@ This library is for specific usage with:
     - [Details on calling protected web APIs](web-apis)
     - [Details on token cache serialization](token-cache-serialization)
     - [Create a ASP .NET Core web API template with Microsoft Identity Web](#asp-net-core-web-api-template)
+    - [Add the Id Web JSON schema to your configuration doc aka appsettings.json](#Using-Id-Web's-JSON-Schema)
 - [Roadmap](#roadmap)
 - [Samples](#samples)
 
