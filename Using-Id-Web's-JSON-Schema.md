@@ -1,4 +1,6 @@
-The appsettings.json file offers a convenient way to configure Microsoft.Identity.Web authentication. To improve this experience, we've created a JSON schema you can import into your appsettings file. This makes configuration easier by enabling you to see required and optional fields when editing in an IDE as well as valid values when choosing from a pre-defined set of options as seen below.
+The appsettings.json file offers a convenient way to configure Microsoft.Identity.Web authentication. To improve this experience, we've created a JSON schema you can import into your appsettings.json file. 
+
+Adding the schema to your appsettings.json file makes configuration easier by enabling you to see required and optional fields when editing in an IDE as well as valid values when choosing from a pre-defined set of options as seen below.
 
 ## How to implement
 
