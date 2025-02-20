@@ -13,7 +13,7 @@ This library is for specific usage with:
     - [Details on calling protected web APIs](web-apis)
     - [Details on token cache serialization](token-cache-serialization)
     - [Create a ASP .NET Core web API template with Microsoft Identity Web](#asp-net-core-web-api-template)
-    - [Add the Id Web JSON schema to your configuration doc aka appsettings.json](#Using-Id-Web's-JSON-Schema)
+    - [Use JSON schema to make configuration easier](use-json-schema-to-make-configuration-easier)
 - [Roadmap](#roadmap)
 - [Samples](#samples)
 
@@ -26,6 +26,10 @@ See [Why use Microsoft.Identity.Web?](Microsoft-Identity-Web-basics)
 #### Microsoft.Identity.Web NuGet package
 
 Microsoft.Identity.Web is available as a set of NuGet packages ([Microsoft.Identity.Web](https://www.nuget.org/packages?q=microsoft.identity.web)) for .NET 6+ and OWIN. Web apps can also use the ([Microsoft.Identity.Web.UI](https://www.nuget.org/packages?q=microsoft.identity.web.ui)) NuGet package, and there are packages to help you call Microsoft Graph ([Microsoft.Identity.Web.GraphServiceClient](https://www.nuget.org/packages?q=microsoft.identity.web.graphserviceclient) or a downstream API ([Microsoft.Identity.Web.DownstreamApi](https://www.nuget.org/packages?q=microsoft.identity.web.downstreamapi). Microsoft.Identity.Web also brings solutions for client credentials (certificates, and federation identity credentials), and decrypt credentials.
+
+#### Use JSON schema to make configuration easier
+
+Using an appsettings.json file is the easiest way to configure your authentication. [Adding the Microsoft.Identity.Web JSON schema](https://github.com/AzureAD/microsoft-identity-web/wiki/Using-Id-Web's-JSON-Schema) to your appsettings.json file further improves ease of configuration.
 
 #### ASP .NET Core web app and web API project templates
 
