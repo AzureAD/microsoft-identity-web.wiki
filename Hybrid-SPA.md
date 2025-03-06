@@ -6,6 +6,8 @@ Today, applications using this architecture will first interactively authenticat
 
 For more information on hybrid SPA, see [the documentation here](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/SPA-Authorization-Code).
 
+For more information on how to configure your hybrid spa to call protected downstream apis see [the documentation here](https://learn.microsoft.com/en-us/entra/identity-platform/scenario-web-app-call-api-app-configuration?tabs=aspnetcore).
+
 ## How to enable hybrid spa in Microsoft.Identity.Web?
 
 First, in your Startup.cs, add the following:
