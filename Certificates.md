@@ -142,7 +142,7 @@ This saves the application admin from the need to explicitly manage the certific
 
 Using this send x5c method does also require that the manifest for the Azure app is configured with the certificate subjectName (example below).
 
-To specify to send the x5c claim, set the boolean `SendX5C` property of the options to true either by configuration
+To specify to send the x5c claim, set the boolean `SendX5C` property of the options to true either by configuration in the appsettings file
 or programmatically.
 
 ```Json
