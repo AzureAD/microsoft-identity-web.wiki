@@ -140,6 +140,8 @@ so that Azure AD can use it to validate the subject name based on a trusted issu
 This saves the application admin from the need to explicitly manage the certificate rollover
 (either via portal or PowerShell/CLI operation). For details see https://aka.ms/msal-net-sni.
 
+Using this send x5c method does also require that the manifest for the Azure app is configured with the certificate subjectName (example below).
+
 To specify to send the x5c claim, set the boolean `SendX5C` property of the options to true either by configuration
 or programmatically.
 
@@ -161,6 +163,19 @@ or programmatically.
   }
 }
 ```
+
+To configure the Azure application to enable easy cert rotation add the trusted certificate subject names to the app manifest
+
+```Json
+  "trustedCertificateSubjects": [
+        {
+            "authorityId": "00000000-0000-0000-0000-000000000001",
+            "subjectName": "value-in-your-CN-in-the-cert",
+            "revokedCertificateIdentifiers": []
+        }
+    ]
+```
+
 
 ## Decryption certificates
 
