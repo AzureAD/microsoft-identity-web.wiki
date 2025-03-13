@@ -8,12 +8,16 @@
    - [gRPC services](grpc)
    - [Azure Functions](Azure-Functions)
    - [Get a token in an event handler](get-token-in-event-handler)
-- [Using certificates](Certificates)
 - [Minimal support for .NET FW Classic](asp-net)
    - [Package references](NuGet-package-references)
 - [Logging](Logging)
 - [Azure AD B2C limitations](b2c-limitations)
 - [Samples](samples)
+
+#### Credentials
+   - [Certificates](Certificates)   
+   - [Managed Identity as Federated Credential](https://github.com/AzureAD/microsoft-identity-web/wiki/Federated-Identity-Credential-(FIC)-with-a-Managed-Service-Identity-(MSI))
+   - [Bring your own credential](https://github.com/AzureAD/microsoft-identity-web/wiki/Custom-Signed-Assertion-Providers)   
 
 #### Token cache serialization
 - [Token cache serialization](token-cache-serialization)
