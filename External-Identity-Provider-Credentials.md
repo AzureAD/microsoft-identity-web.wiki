@@ -53,7 +53,7 @@ See [the Entra docs](https://learn.microsoft.com/entra/workload-id/workload-iden
 + tokenAcquirerFactory.Services.AddOidcFic();
 ```
 
-4. Get tokens or call downstream APIs as usual
+4. Get the authroization header or call downstream APIs as usual
 
 ## Further reading
 
