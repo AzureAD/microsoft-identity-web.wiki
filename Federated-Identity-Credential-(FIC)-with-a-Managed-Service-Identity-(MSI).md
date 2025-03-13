@@ -14,7 +14,7 @@ This guide assumes you have setup a Federated Identity Credential with Managed I
 
 You then configure your credential in your `appsettings.json` file. Here’s a sample configuration:
 
-     ```json
+```json
      {
        "AzureAd": {
          "Instance": "https://login.microsoftonline.com/",
@@ -29,7 +29,7 @@ You then configure your credential in your `appsettings.json` file. Here’s a s
          ]
        }
      }
-     ```
+```
 
 
 
