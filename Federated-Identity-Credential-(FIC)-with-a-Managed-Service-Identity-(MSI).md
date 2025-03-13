@@ -1,10 +1,29 @@
+# Federated Identity Credentials
+
+
+
+## Scenario
+
+
+
+## Setup 
+
 Setting up a Federated Identity Credential (FIC) with a Managed Service Identity (MSI) using Microsoft Identity Web involves several steps. Here's a high-level overview to get you started:
 
 1. **Create a User-Assigned Managed Identity**:
    - In the Azure portal, navigate to your resource group and create a new user-assigned managed identity.
 
 2. **Configure Federated Identity Credential**:
-   - Go to the Microsoft Entra ID (formerly Azure AD) and configure a federated identity credential for your managed identity. This involves setting up the issuer and subject values to establish a trust relationship with your external identity provider. For details see [Configure a user-assigned managed identity to trust an external identity provider](https://learn.microsoft.com/en-us/entra/workload-id/workload-identity-federation-create-trust-user-assigned-managed-identity)
+   - Go to the Microsoft Entra ID (formerly Azure AD) and configure a federated identity credential for your managed identity. This involves setting up the issuer, subject and audience values to establish a trust relationship with your external identity provider. For details see [Configure a user-assigned managed identity to trust an external identity provider](https://learn.microsoft.com/en-us/entra/workload-id/workload-identity-federation-create-trust-user-assigned-managed-identity)
+
+>[!NOTE]
+>The `api://AzureADTokenExchange` audience is only available for **public clouds**. If you're using non-public clouds, the following values can be relied on instead:
+>
+>- **USGov**: `api://AzureADTokenExchangeUSGov`
+>- **China**: `api://AzureADTokenExchangeChina`
+>
+>If you use a non-public cloud, you'll also need to ensure that you are **configuring the correct audience in your FIC settings when assigning the Managed Identity to your application**.
+
 
 3. **Set Up Microsoft Identity Web**:
    - In your .NET application, use Microsoft.Identity.Web to handle authentication. You can configure it in your `appsettings.json` file. Here’s a sample configuration:
@@ -18,6 +37,7 @@ Setting up a Federated Identity Credential (FIC) with a Managed Service Identity
            {
              "SourceType": "SignedAssertionFromManagedIdentity",
              "ManagedIdentityClientId": "your-managed-identity-client-id"
+             "TokenExchangeUrl": "api://AzureADTokenExchange" // default to api://AzureADTokenExchange, change for other clouds
            }
          ]
        }
