@@ -33,7 +33,7 @@ They can prove their identity to Azure AD or Azure AD B2C by three means:
 
 | Method              | Supported in Microsoft.Identity.Web |
 | ------------------- | ----------------------------------- |
-| Client secrets      | Yes                                 |
+| Client secrets      | Yes, but not recommended!           |
 | Client certificates | Yes                                 |
 | Client assertions   | Yes                                 |
 
