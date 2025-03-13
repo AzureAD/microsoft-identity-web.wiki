@@ -17,7 +17,8 @@
 #### Credentials
    - [Certificates](Certificates)   
    - [Managed Identity as Federated Credential](https://github.com/AzureAD/microsoft-identity-web/wiki/Federated-Identity-Credential-(FIC)-with-a-Managed-Service-Identity-(MSI))
-   - [Bring your own credential](https://github.com/AzureAD/microsoft-identity-web/wiki/Custom-Signed-Assertion-Providers)   
+   - [Federated Credentials from other Identity Provider](https://github.com/AzureAD/microsoft-identity-web/wiki/[Custom-Signed-Assertion-Providers](https://github.com/AzureAD/microsoft-identity-web/wiki/Federated-Credentials-from-other-Identity-Providers))
+   - **Extensibility**: [Bring your own credential](https://github.com/AzureAD/microsoft-identity-web/wiki/Custom-Signed-Assertion-Providers)   
 
 #### Token cache serialization
 - [Token cache serialization](token-cache-serialization)
