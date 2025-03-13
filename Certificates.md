@@ -131,7 +131,7 @@ See [Specifying certificates](#specifying-certificates) below for all the ways t
 
 ### Helping certificate rotation by sending x5c
 
-If a certificate expires, Microsoft.Identity.Web will attempt to reload it once, helping certificate rotation in the case where the certificate description references KeyVault and a new version of the certificate is available.
+This is a legacy setup that is not available to 3rd parties. Please use Managed Identity or Federated Identity Credentials instead.
 
 It's also possible to specify if the *x5c* claim (public key of the certificate) should be sent to Azure AD each
 time the web app or web API calls Azure AD. Sending the x5c enables application developers to achieve easy certificate
