@@ -9,8 +9,8 @@ Federated Identity Credentials provide a way to avoid managing secrets or certif
 
 This guide assumes you have setup a Federated Identity Credential with Managed Identity, as per the [Entra docs](https://learn.microsoft.com/entra/workload-id/workload-identity-federation-config-app-trust-managed-identity?tabs=microsoft-entra-admin-center )
 
-> [!IMPORTANT]  
-> Only User Assigned Managed Identity can used to issue a credential. System Assigned Managed Identity will not work.
+> [!NOTE]  
+> It is strongly recommended to use only User Assigned Managed Identity for issuing credentials. 
 
 You then configure your credential in your `appsettings.json` file. Here’s a sample configuration:
 
