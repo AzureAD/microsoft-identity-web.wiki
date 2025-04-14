@@ -31,7 +31,8 @@ See [the Entra docs](https://learn.microsoft.com/entra/workload-id/workload-iden
     },
 
     "CredentialSection": {
-        "Authority": "external_idp_authority",
+        "Instance":    "https://login.microsoftonline.com/"           // Use Instance + TenantID for Entra and "Authority" for other Identity Providers
+        "TenantId": "Entra_tenent_id"
         "ClientId": "external_idp_client_id",
         "ClientCredentials": [  // the external IdP still needs a credential
             {
