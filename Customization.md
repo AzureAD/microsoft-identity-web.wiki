@@ -198,3 +198,78 @@ Adding a `Areas/MicrosoftIdentity/Pages/Account/SignedOut.cshtml` file will enab
 Also, to override the markup of the `SignedOut.html` page, the page can be overridden, as shown [here](https://docs.microsoft.com/en-us/aspnet/core/razor-pages/ui-class?view=aspnetcore-3.1&tabs=visual-studio#override-views-partial-views-and-pages). 
 
 See also the discussions in issue [#758](https://github.com/AzureAD/microsoft-identity-web/issues/758)
+
+
+# Customization to Sign in experience
+
+Microsoft Identity Web has been enhanced with the ability to pass optional login and domain hints to Azure Active Directory during authentication flows. These parameters significantly streamline the sign-in experience by allowing applications to pre-suggest user accounts and direct authentication requests to specific organizational tenants. When implemented, these hints can reduce authentication steps, minimize user input requirements, and provide a more personalized authentication journey.
+
+## Overview
+
+Two new optional parameters have been added:
+
+- **loginHint**: Pre-populates the username/email field in the authentication UI
+- **domainHint**: Directs the authentication to a specific tenant's login page
+
+## Implementation Example
+Here is an example controller
+```csharp
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Identity.Web;
+
+namespace WebApp_OpenIDConnect_DotNet.Controllers
+{
+    public class AuthDemoController : Controller
+    {
+        [HttpGet] // Basic sign-in without hints
+        public IActionResult StandardSignIn()
+        {
+            return RedirectToAction("SignIn", "Account", new 
+            { 
+                area = "MicrosoftIdentity", 
+                redirectUri = "/AuthDemo/Profile" 
+            });
+        }
+
+        [HttpGet] // Pre-populate the email field with a specific account
+        public IActionResult SignInWithLoginHint()
+        {
+            return RedirectToAction("SignIn", "Account", new 
+            { 
+                area = "MicrosoftIdentity", 
+                redirectUri = "/AuthDemo/Profile",
+                loginHint = "user@contoso.com" 
+            });
+        }
+
+        [HttpGet] // Direct to a specific organization's login page
+        public IActionResult SignInWithDomainHint()
+        {
+            return RedirectToAction("SignIn", "Account", new 
+            { 
+                area = "MicrosoftIdentity", 
+                redirectUri = "/AuthDemo/Profile",
+                domainHint = "contoso.com" 
+            });
+        }
+
+        [HttpGet] // Both pre-populate email and direct to specific tenant
+        public IActionResult SignInWithBothHints()
+        {
+            return RedirectToAction("SignIn", "Account", new 
+            { 
+                area = "MicrosoftIdentity", 
+                redirectUri = "/AuthDemo/Profile",
+                loginHint = "user@contoso.com",
+                domainHint = "contoso.com"
+            });
+        }
+
+        [HttpGet] // Page to show after successful sign-in
+        public IActionResult Profile()
+        {
+            return View();
+        }
+    }
+}
+```
