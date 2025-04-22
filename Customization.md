@@ -200,15 +200,15 @@ Also, to override the markup of the `SignedOut.html` page, the page can be overr
 See also the discussions in issue [#758](https://github.com/AzureAD/microsoft-identity-web/issues/758)
 
 
-# Customization to Sign in experience
+# Customization to sign in experience
 
-Microsoft Identity Web has been enhanced with the ability to pass optional login and domain hints to Azure Active Directory during authentication flows. These parameters significantly streamline the sign-in experience by allowing applications to pre-suggest user accounts and direct authentication requests to specific organizational tenants. When implemented, these hints can reduce authentication steps, minimize user input requirements, and provide a more personalized authentication journey.
+Microsoft Identity Web has the ability to pass optional login and domain hints to Azure Active Directory during authentication flows. These parameters streamline the sign-in experience by allowing applications to pre-suggest user accounts and direct authentication requests to specific organizational tenants. When implemented, these hints can reduce authentication steps, minimize user input requirements, and provide a more personalized user experience.
 
 ## Overview
 
 Two new optional parameters have been added:
 
-- **loginHint**: Pre-populates the username/email field in the authentication UI
+- **loginHint**: Pre-populates the username/email field in the authentication UI and URI
 - **domainHint**: Directs the authentication to a specific tenant's login page
 
 ## Implementation Example
