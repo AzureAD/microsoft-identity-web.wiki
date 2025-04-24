@@ -273,3 +273,91 @@ namespace WebApp_OpenIDConnect_DotNet.Controllers
     }
 }
 ```
+Here is a sample view for using the above controller.
+```html
+@{
+    ViewData["Title"] = "Authentication Demo";
+}
+
+<div class="container">
+    <h1 class="mb-4">Authentication Experience Demo</h1>
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h2>Customized Sign-in Options</h2>
+                </div>
+                <div class="card-body">
+                    <p class="lead">Choose a sign-in method to test different authentication experiences:</p>
+                    
+                    <div class="list-group">
+                        <a asp-action="StandardSignIn" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <h5 class="mb-1">Standard Sign In</h5>
+                                <p class="mb-1">Default sign-in experience without any hints</p>
+                            </div>
+                            <span class="badge bg-primary rounded-pill">Try</span>
+                        </a>
+                        
+                        <a asp-action="SignInWithLoginHint" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <h5 class="mb-1">Sign In with Login Hint</h5>
+                                <p class="mb-1">Pre-populates the username field with user@contoso.com</p>
+                            </div>
+                            <span class="badge bg-primary rounded-pill">Try</span>
+                        </a>
+                        
+                        <a asp-action="SignInWithDomainHint" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <h5 class="mb-1">Sign In with Domain Hint</h5>
+                                <p class="mb-1">Directs to contoso.com organization login page</p>
+                            </div>
+                            <span class="badge bg-primary rounded-pill">Try</span>
+                        </a>
+                        
+                        <a asp-action="SignInWithBothHints" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <h5 class="mb-1">Sign In with Both Hints</h5>
+                                <p class="mb-1">Pre-populates username and directs to specific organization</p>
+                            </div>
+                            <span class="badge bg-primary rounded-pill">Try</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h3>About this demo</h3>
+                </div>
+                <div class="card-body">
+                    <p>This demo showcases Microsoft Identity Web's ability to customize the sign-in experience by passing optional parameters:</p>
+                    <ul>
+                        <li><strong>loginHint</strong> - Pre-populates the username/email field in the authentication UI</li>
+                        <li><strong>domainHint</strong> - Directs the authentication request to a specific tenant's login page</li>
+                    </ul>
+                    <p>These features help streamline authentication flows and reduce sign-in friction for users.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h3>How it works</h3>
+                </div>
+                <div class="card-body">
+                    <p>When you select any option:</p>
+                    <ol>
+                        <li>The controller redirects to Microsoft Identity's sign-in action</li>
+                        <li>Authentication parameters are passed in the redirect</li>
+                        <li>After successful authentication, you're redirected to the Profile page</li>
+                    </ol>
+                    <hr>
+                    <p class="text-muted small">Note: For demonstration purposes, this uses "contoso.com" as the example domain.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+```
