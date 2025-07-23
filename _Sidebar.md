@@ -14,7 +14,7 @@
 - [Azure AD B2C limitations](b2c-limitations)
 - [Samples](samples)
 
-#### Credentials
+#### [Credentials](Client-Credentials)
    - [Certificates](Certificates)   
    - [Managed Identity as Federated Credential](https://github.com/AzureAD/microsoft-identity-web/wiki/Federated-Identity-Credential-(FIC)-with-a-Managed-Service-Identity-(MSI))
    - [Federated Credentials from other Identity Provider](https://github.com/AzureAD/microsoft-identity-web/wiki/Federated-Credentials-from-other-Identity-Providers)
