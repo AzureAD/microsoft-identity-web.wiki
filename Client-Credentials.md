@@ -16,5 +16,5 @@ Entra supports [3 types of credentials](https://learn.microsoft.com/entra/identi
 | **Certificate** <br> | Certificate in Windows Certificate Store | Applications not hosted on Azure | • More secure than secrets • Only the public key is exposed | Certificate rotation can be cumbersome |
 | **Federated Credentials** <br> | Credentials issued by another provider | For federation with other Identity Providers (e.g. GitHub) or federation with Azure Managed Identity | • Eliminates the need to an extra credential • When federating with Managed Identity, 0 credential setup | Ideal for apps hosted on Azure |
 
-The preferred credential to use in production are [Federated Credentials with Managed Identity](https://github.com/AzureAD/microsoft-identity-web/wiki/Federated-Identity-Credential-(FIC)-with-a-Managed-Service-Identity-(MSI)). 
+The preferred credential to use in production is [Federated Credential with Managed Identity](https://github.com/AzureAD/microsoft-identity-web/wiki/Federated-Identity-Credential-(FIC)-with-a-Managed-Service-Identity-(MSI)). 
 
