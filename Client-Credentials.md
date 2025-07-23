@@ -14,7 +14,7 @@ Entra supports [3 types of credentials](https://learn.microsoft.com/entra/identi
 |----------------|------------|-------------|------------|----------------|
 | **Secret** <br>  | Simple shared secret string | • Development/testing<br>• Basic security requirements | • Simple to use<br>• Easy to configure | **Not for production:**<br>• Less secure<br>• No auto-rotation<br>• Easy to expose |
 | **Certificate** <br> | Certificate in Windows Certificate Store | Applications not hosted on Azure | • More secure than secrets • Only the public key is exposed | Certificate rotation can be cumbersome |
-| **Federated Credentials** <br> | Credentials issued by another provider | For federation with other Identity Providers (e.g. GitHub) or federation with Azure Managed Identity | • Eliminates the need to an extra credential • When federating with Managed Identity, 0 credential setup | Improves security and focus |
+| **Federated Credentials** <br> | Credentials issued by another provider | For federation with other Identity Providers (e.g. GitHub) or federation with Azure Managed Identity | • Eliminates the need to an extra credential • When federating with Managed Identity, 0 credential setup | |
 
 
 
