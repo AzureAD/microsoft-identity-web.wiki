@@ -26,7 +26,7 @@ To use the in-memory token cache, update `Startup.cs`:
 ### Distributed token cache
 
 > [!IMPORTANT]  
-> Encryption at rest and secure access to the distributed cache are the responsibility of the application. See (encryption)[https://github.com/AzureAD/microsoft-identity-web/wiki/L1-Cache-in-Distributed-(L2)-Token-Cache#encryption]
+> Encryption at rest and secure access to the distributed cache are the responsibility of the application. See [encryption](https://github.com/AzureAD/microsoft-identity-web/wiki/L1-Cache-in-Distributed-(L2)-Token-Cache#encryption)
 
 Examples of possible distributed caches:
 
