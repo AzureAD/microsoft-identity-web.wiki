@@ -25,6 +25,9 @@ To use the in-memory token cache, update `Startup.cs`:
 
 ### Distributed token cache
 
+> [!IMPORTANT]  
+> Encryption at rest and secure access to the distributed cache are the responsibility of the application. 
+
 Examples of possible distributed caches:
 
 ```CSharp
