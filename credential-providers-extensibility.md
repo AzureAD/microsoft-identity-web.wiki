@@ -10,7 +10,7 @@ Credential providers are used to take information from [CredentialDescription]()
     ServiceCollection services = new ServiceCollection();
             services.AddTokenAcquisition();
             services.AddHttpClient();
-            services.AddInMemoryTokenCaches();
+            services.AddInMemoryTokenCaches()
 +            services.TryAddEnumerable(ServiceDescriptor.Singleton<ICredentialSourceLoader, MyCredentialSourceLoader>());
 
             ServiceProvider serviceProvider = services.BuildServiceProvider();
@@ -26,4 +26,4 @@ Credential providers are used to take information from [CredentialDescription]()
               );
 ```
 
-See also [Custom-Signed-Assertion-Providers]
+See also [Custom-Signed-Assertion-Providers](./Custom-Signed-Assertion-Providers)
