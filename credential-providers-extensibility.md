@@ -11,7 +11,7 @@ Credential providers are used to take information from [CredentialDescription]()
             services.AddTokenAcquisition();
             services.AddHttpClient();
             services.AddInMemoryTokenCaches();
-+            services.TryAddEnumerable(ServiceDescriptor.Singleton<ICredentialSourceLoader>(new DefaultCertificateLoaderTests.MockCredentialSourceLoader(CredentialSource.ManagedCertificate, "e2e-mock")));
++            services.TryAddEnumerable(ServiceDescriptor.Singleton<ICredentialSourceLoader, MyCredentialSourceLoader>());
 
             ServiceProvider serviceProvider = services.BuildServiceProvider();
             var credentialLoader = serviceProvider.GetRequiredService<ICredentialsLoader>();
