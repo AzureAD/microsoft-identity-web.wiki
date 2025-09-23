@@ -75,6 +75,9 @@
 - [Back channel proxys](1.2.0#support-for-back-channel-proxys-for-the-issuer-validator-metadata)
 - [Client capabilities](client-capabilities)
 
+### Extensibility
+  [Credential providers](credential-providers-extensibility)
+
 ### FAQ
 
 ### News
