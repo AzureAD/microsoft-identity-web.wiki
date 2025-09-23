@@ -25,3 +25,5 @@ Credential providers are used to take information from [CredentialDescription]()
 +           }
               );
 ```
+
+See also [Custom-Signed-Assertion-Providers]
