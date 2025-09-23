@@ -18,10 +18,10 @@ Credential providers are used to take information from [CredentialDescription]()
 
             CredentialDescription? cd = await credentialLoader.LoadFirstValidCredentialsAsync(new List<CredentialDescription>
             {
- +               new CredentialDescription
- +               {
- +                   SourceType = CredentialSource.ManagedCertificate
- +               }
- +           }
++               new CredentialDescription
++               {
++                   SourceType = CredentialSource.ManagedCertificate
++               }
++           }
               );
 ```
