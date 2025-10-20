@@ -265,6 +265,49 @@ services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
 This occurs because each policy, or user flow, is a separate authorization server in AAD B2C, meaning each user flow issues their own tokens. 
 When only signing-in users, your client app only needs the ID token, which contains information about the signed in user. However, if the client secret is included in the `appsettings.json`, Microsoft Identity Web assumes the web app will eventually call a downstream API, so it requests a code and ID token. ASP .NET then receives the code, but cannot complete the authorization code flow, so MSAL .NET is invoked to redeem the code for tokens, but the ID token and the code were not provided by the same authority (for example, one for su_si policy and one for edit_profile policy), so an invalid_grant error is thrown.
 
+## Respecting B2C Token Lifetime in Your Application
+### The Problem
+By default, when using AddMicrosoftIdentityWebAppAuthentication(), the application's cookie authentication session persists independently of your Azure AD B2C token lifetime settings.
+
+This means:
+
+- Your B2C user flow might be configured for a 1-hour token lifetime
+- But the user's application session remains valid for ~14 days
+- The token expiration configured in B2C is not automatically enforced by the application
+
+###The Solution
+To make your application respect the token lifetime configured in your B2C user flow, set `UseTokenLifetime = true`:
+
+```C#
+services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
+    .AddMicrosoftIdentityWebApp(options =>
+    {
+        configuration.Bind("AzureAdB2C", options);
+        options.UseTokenLifetime = true;
+        options.GetClaimsFromUserInfoEndpoint = true;
+    });
+```
+What this does:
+
+- Ties the application session lifetime to the token's expiration
+- When the token expires, the user must re-authenticate
+- Respects the Access & ID token lifetimes value set in your Azure AD B2C user flow
+
+### Checking Token Expiration
+You can inspect the token's issue and expiry times:
+
+```C#
+AuthenticateResult authenticate = await HttpContext.AuthenticateAsync();
+DateTimeOffset? issuedUtc = authenticate.Properties.IssuedUtc;
+DateTimeOffset? expiresUtc = authenticate.Properties.ExpiresUtc;
+```
+
+When to Use This
+Use `UseTokenLifetime = true` when:
+
+- You want tight control over session duration
+- Your security policies require tokens to expire after a specific time
+- You need the application session to align with B2C token lifetime policies
 
 ## See also
 
