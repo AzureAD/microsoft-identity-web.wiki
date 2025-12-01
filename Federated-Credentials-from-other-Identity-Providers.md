@@ -21,8 +21,9 @@ See [the Entra docs](https://learn.microsoft.com/entra/workload-id/workload-iden
         "ClientId": "Entra_client_id", 
         "ClientCredentials": [  
             {
-                "SourceType": "CustomSignedAssertion",
+                "SourceType": "CustomSignedAssertion",                
                 "CustomSignedAssertionProviderName": "OidcIdpSignedAssertion",
+                "TokenExchangeUrl": "api://AzureADTokenExchange", // the audience of the federated credential, for EntraID it is different on each cloud
                 "CustomSignedAssertionProviderData": {
                     "ConfigurationSection": "CredentialSection" // reference to the section below
                 }
